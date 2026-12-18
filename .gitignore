@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+build/
+dist/
+
+# Data and large artifacts
+data/BraTS*/
+data/*.nii*
+*.nii
+*.nii.gz
+models/*.pt
+models/*.pth
+!models/.gitkeep
+!data/sample/.gitkeep
+!reports/.gitkeep
+!data/sample/*.npz

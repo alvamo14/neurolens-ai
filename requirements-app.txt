@@ -1,0 +1,5 @@
+# Minimal CPU-only dependencies for the dashboard (Hugging Face Spaces / Streamlit Cloud).
+# The app reads precomputed predictions from data/sample/*.npz, so it needs no torch/monai.
+streamlit>=1.35
+numpy>=1.24
+scipy>=1.10

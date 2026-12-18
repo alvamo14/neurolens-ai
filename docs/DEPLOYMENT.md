@@ -1,0 +1,34 @@
+# Despliegue
+
+El dashboard no necesita torch ni el modelo: lee las predicciones precalculadas de `data/sample/*.npz` (6-8 casos, float16 comprimido). Solo requiere [requirements-app.txt](../requirements-app.txt).
+
+Antes de desplegar, confirma que `data/sample/` contiene los `.npz` reales (ver [TRAINING.md](TRAINING.md)).
+
+## Hugging Face Spaces (16 GB RAM, CPU)
+Opción recomendada: Docker Space, porque funciona igual con cualquier versión de Streamlit.
+
+1. Crea un Space → SDK **Docker** → CPU basic.
+2. Sube el repo (incluye `src/`, `app/`, `data/sample/`, `requirements-app.txt` y el `Dockerfile`).
+3. Añade este bloque al principio del `README.md` **del Space** (no del repo de GitHub):
+
+```yaml
+---
+title: NeuroLens-AI
+emoji: 🧠
+sdk: docker
+app_port: 8501
+---
+```
+
+El `Dockerfile` del repo arranca `streamlit run app/streamlit_app.py` en el puerto 8501.
+
+## Streamlit Community Cloud
+1. *New app* → repo `alvamo14/neurolens-ai`, rama `main`, archivo `app/streamlit_app.py`.
+2. Python 3.11. Streamlit Cloud instala las dependencias de `requirements-app.txt` (indícalo en *Advanced settings* si detecta otro fichero).
+3. Los `.npz` deben estar en el repo (ocupan unos MB cada uno; si superan 100 MB por fichero usa Git LFS).
+
+## Local
+```bash
+pip install -r requirements-app.txt
+streamlit run app/streamlit_app.py
+```

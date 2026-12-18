@@ -1,0 +1,62 @@
+# NeuroLens-AI configuration. Nothing is hardcoded in the code: edit here.
+seed: 42
+
+paths:
+  data_root: data/BraTS2020          # folder with one sub-folder per patient
+  reports_dir: reports
+  models_dir: models
+  samples_dir: data/sample
+  splits_file: reports/splits.json
+  metrics_file: reports/metrics.json
+  weights_file: models/segresnet_best_fp16.pt
+
+data:
+  modalities: [flair, t1ce, t1, t2]  # channel order fed to the network
+  regions: [WT, TC, ET]              # output channels (overlapping regions)
+  split: {train: 0.70, val: 0.15, test: 0.15}
+  pixdim: [1.0, 1.0, 1.0]            # mm, BraTS is already isotropic 1 mm
+
+model:
+  name: SegResNet
+  init_filters: 16
+  in_channels: 4
+  out_channels: 3
+  blocks_down: [1, 2, 2, 4]
+  blocks_up: [1, 1, 1]
+  dropout_prob: 0.2
+
+train:
+  roi_size: [128, 128, 128]
+  num_samples: 2                     # patches per volume
+  batch_size: 1                      # volumes per step -> batch_size * num_samples patches
+  epochs: 100
+  lr: 2.0e-4
+  weight_decay: 1.0e-5
+  amp: true
+  num_workers: 4
+  cache_rate: 0.0                    # 0 = read from disk each epoch (Kaggle RAM is limited)
+  val_interval: 2
+  use_ema: true
+  ema_decay: 0.999
+  time_budget_hours: 8.5             # stop gracefully, keep best checkpoint
+  aug:
+    flip_prob: 0.5
+    scale_intensity: 0.1
+    shift_intensity: 0.1
+    noise_std: 0.02
+
+inference:
+  roi_size: [128, 128, 128]
+  sw_batch_size: 2
+  overlap: 0.5
+  threshold: 0.5
+  tta_flips: false                   # average over flipped inputs (slower, usually +Dice)
+  enforce_hierarchy: false           # force ET ⊂ TC ⊂ WT after thresholding
+
+eval:
+  bootstrap_resamples: 10000
+  ci: 0.95
+
+samples:
+  n_cases: 8
+  crop_margin: 24                    # voxels around the union of GT and prediction
