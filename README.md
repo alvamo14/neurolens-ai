@@ -7,6 +7,8 @@
 
 Segmentación semántica **3D** de tumores cerebrales en resonancia magnética (BraTS 2020/2021) con **SegResNet** (MONAI/PyTorch). Entrada: 4 modalidades (FLAIR, T1ce, T1, T2). Salida: 3 regiones clínicas superpuestas.
 
+<p align="center"><img src="docs/dashboard_segmentation.png" width="96%" alt="Dashboard de NeuroLens-AI: tres vistas, métricas y perfil del tumor"></p>
+
 > **Aviso médico.** Proyecto educativo y de investigación. No es un dispositivo médico y no debe usarse para diagnóstico, pronóstico ni decisiones clínicas.
 
 | Canal | Región | Etiquetas BraTS |
@@ -30,7 +32,7 @@ Test set de BraTS 2020: 56 pacientes (15 %), evaluado **una sola vez por configu
 - **HD95:** la media está dominada por pocos casos malos (WT 14.9 mm, TC 8.6 mm, ET 4.8 mm); la mediana es la cifra representativa.
 - **Volumen:** correlación de Pearson entre volumen estimado y real de 0.96 (WT), 0.89 (TC) y 0.90 (ET).
 
-Detalle, comparación pareada y limitaciones en [docs/RESULTS.md](docs/RESULTS.md). Datos crudos en `reports/` (`metrics.json`, `metrics_baseline.json`, `val_sweep*.json`).
+Detalle, comparación pareada y limitaciones en [docs/RESULTS.md](docs/RESULTS.md); dónde y por qué falla el modelo, en [docs/ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md). Datos crudos en `reports/` (`metrics.json`, `metrics_baseline.json`, `val_sweep*.json`).
 
 ## Arquitectura del pipeline
 
