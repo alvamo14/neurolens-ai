@@ -20,3 +20,4 @@ models/*.pth
 !data/sample/.gitkeep
 !reports/.gitkeep
 !data/sample/*.npz
+!models/segresnet_best_fp16.pt

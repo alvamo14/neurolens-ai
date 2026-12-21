@@ -29,13 +29,13 @@ train:
   roi_size: [128, 128, 128]
   num_samples: 2                     # patches per volume
   batch_size: 1                      # volumes per step -> batch_size * num_samples patches
-  epochs: 100
+  epochs: 60
   lr: 2.0e-4
   weight_decay: 1.0e-5
   amp: true
   num_workers: 4
   cache_rate: 0.0                    # 0 = read from disk each epoch (Kaggle RAM is limited)
-  val_interval: 2
+  val_interval: 3
   use_ema: true
   ema_decay: 0.999
   time_budget_hours: 8.5             # stop gracefully, keep best checkpoint

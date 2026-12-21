@@ -17,15 +17,19 @@ Segmentación semántica **3D** de tumores cerebrales en resonancia magnética (
 
 ## Resultados
 
-Test set (15 % de pacientes, evaluado una sola vez). Valores: media [IC95 % bootstrap por paciente].
+Test set de BraTS 2020: 56 pacientes (15 %), evaluado **una sola vez** con los pesos del mejor `val_dice_mean` (época 45 de 60). Media [IC95 % bootstrap por paciente] y mediana.
 
-| Región | Dice | HD95 (mm) |
-|---|---|---|
-| WT | [pendiente de entrenamiento] | [pendiente de entrenamiento] |
-| TC | [pendiente de entrenamiento] | [pendiente de entrenamiento] |
-| ET | [pendiente de entrenamiento] | [pendiente de entrenamiento] |
+| Región | Dice (media) | Dice (mediana) | HD95 mediana (mm) | Error de volumen, mediana (cm³) |
+|---|---|---|---|---|
+| WT | 0.873 [0.843, 0.897] | 0.906 | 4.7 | 6.3 |
+| TC | 0.800 [0.739, 0.853] | 0.882 | 4.2 | 3.0 |
+| ET | 0.750 [0.693, 0.801] | 0.813 | 2.2 | 2.3 |
 
-Los números finales se rellenan desde `reports/metrics.json` tras entrenar en Kaggle.
+- **ET** se calcula sobre los 54 pacientes con ET en el ground truth. Dos pacientes no lo tienen y el modelo predijo ET en ambos (falsos positivos); contando esos casos con Dice 0, la media de ET baja a 0.723.
+- **HD95:** la media está dominada por unos pocos casos malos (WT 15.8 mm, TC 9.6 mm, ET 6.8 mm); la mediana es la cifra representativa.
+- **Volumen:** correlación de Pearson entre volumen estimado y real de 0.96 (WT), 0.89 (TC) y 0.90 (ET).
+
+Detalle, condiciones y limitaciones en [docs/RESULTS.md](docs/RESULTS.md). Datos crudos en `reports/metrics.json`; curvas en `reports/training_curves.png`.
 
 ## Arquitectura del pipeline
 
