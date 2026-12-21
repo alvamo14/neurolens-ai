@@ -6,6 +6,7 @@ RUN pip install --no-cache-dir -r requirements-app.txt
 
 COPY src ./src
 COPY app ./app
+COPY .streamlit ./.streamlit
 COPY data/sample ./data/sample
 
 EXPOSE 8501

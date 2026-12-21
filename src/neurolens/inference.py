@@ -9,6 +9,28 @@ import torch
 from monai.inferers import sliding_window_inference
 
 
+def _sw_sigmoid(
+    model: torch.nn.Module,
+    x: torch.Tensor,
+    roi_size: tuple[int, int, int] | list[int],
+    sw_batch_size: int,
+    overlap: float,
+    device: str | torch.device,
+    amp: bool,
+) -> torch.Tensor:
+    """Gaussian sliding-window pass on ``x`` ``(1, C, X, Y, Z)`` returning sigmoid probabilities."""
+    with torch.autocast(device_type=torch.device(device).type, enabled=amp):
+        logits = sliding_window_inference(
+            x,
+            roi_size=tuple(roi_size),
+            sw_batch_size=sw_batch_size,
+            predictor=model,
+            overlap=overlap,
+            mode="gaussian",
+        )
+    return torch.sigmoid(logits.float())
+
+
 @torch.no_grad()
 def predict_probabilities(
     model: torch.nn.Module,
@@ -27,26 +49,41 @@ def predict_probabilities(
     """
     model.eval()
     x = image.unsqueeze(0).to(device)
-
-    def run(inp: torch.Tensor) -> torch.Tensor:
-        with torch.autocast(device_type=torch.device(device).type, enabled=amp):
-            logits = sliding_window_inference(
-                inp,
-                roi_size=tuple(roi_size),
-                sw_batch_size=sw_batch_size,
-                predictor=model,
-                overlap=overlap,
-                mode="gaussian",
-            )
-        return torch.sigmoid(logits.float())
-
-    prob = run(x)
+    prob = _sw_sigmoid(model, x, roi_size, sw_batch_size, overlap, device, amp)
     if tta_flips:
         acc = prob
         for axis in (2, 3, 4):
-            acc = acc + run(x.flip(axis)).flip(axis)
+            acc = acc + _sw_sigmoid(
+                model, x.flip(axis), roi_size, sw_batch_size, overlap, device, amp
+            ).flip(axis)
         prob = acc / 4.0
     return prob[0].cpu()
+
+
+@torch.no_grad()
+def predict_with_uncertainty(
+    model: torch.nn.Module,
+    image: torch.Tensor,
+    roi_size: tuple[int, int, int] | list[int] = (128, 128, 128),
+    sw_batch_size: int = 2,
+    overlap: float = 0.5,
+    device: str | torch.device = "cpu",
+    amp: bool = False,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Plain prediction plus a flip-ensemble uncertainty map.
+
+    Returns ``(prob, std)`` both ``(R, X, Y, Z)``. ``prob`` is the un-flipped pass (identical
+    to :func:`predict_probabilities`); ``std`` is the per-voxel standard deviation of the
+    probability over the identity and the three single-axis flips (max possible value 0.5).
+    """
+    model.eval()
+    x = image.unsqueeze(0).to(device)
+    runs = [_sw_sigmoid(model, x, roi_size, sw_batch_size, overlap, device, amp)]
+    for axis in (2, 3, 4):
+        flipped = _sw_sigmoid(model, x.flip(axis), roi_size, sw_batch_size, overlap, device, amp)
+        runs.append(flipped.flip(axis))
+    stack = torch.stack(runs)
+    return runs[0][0].cpu(), stack.std(dim=0, unbiased=False)[0].cpu()
 
 
 def binarize(prob: torch.Tensor | np.ndarray, threshold: float = 0.5) -> np.ndarray:
@@ -77,24 +114,31 @@ def predict_case(
     inf_cfg: dict[str, Any],
     device: str | torch.device = "cpu",
     amp: bool = False,
+    uncertainty: bool = False,
 ) -> dict[str, Any]:
     """Run one patient record through ``transform`` and the model.
 
     Returns ``image`` (C,X,Y,Z numpy), ``pred`` (R,X,Y,Z uint8), ``gt`` (R,X,Y,Z uint8 or
-    ``None``) and ``spacing`` in mm.
+    ``None``) and ``spacing`` in mm. With ``uncertainty`` it also returns ``unc``
+    (R,X,Y,Z float32 std over flip passes); ``pred`` then comes from the un-flipped pass.
     """
     data = transform(record)
     image = data["image"]
-    prob = predict_probabilities(
-        model,
-        torch.as_tensor(image),
-        roi_size=inf_cfg["roi_size"],
-        sw_batch_size=inf_cfg["sw_batch_size"],
-        overlap=inf_cfg["overlap"],
-        device=device,
-        amp=amp,
-        tta_flips=inf_cfg.get("tta_flips", False),
-    )
+    kw = {
+        "roi_size": inf_cfg["roi_size"],
+        "sw_batch_size": inf_cfg["sw_batch_size"],
+        "overlap": inf_cfg["overlap"],
+        "device": device,
+        "amp": amp,
+    }
+    unc = None
+    if uncertainty:
+        prob, std = predict_with_uncertainty(model, torch.as_tensor(image), **kw)
+        unc = std.numpy()
+    else:
+        prob = predict_probabilities(
+            model, torch.as_tensor(image), tta_flips=inf_cfg.get("tta_flips", False), **kw
+        )
     pred = binarize(prob, inf_cfg["threshold"])
     if inf_cfg.get("enforce_hierarchy", False):
         pred = enforce_hierarchy(pred)
@@ -102,6 +146,7 @@ def predict_case(
     gt = data.get("label")
     return {
         "image": torch.as_tensor(image).numpy(),
+        "unc": unc,
         "pred": pred,
         "gt": None if gt is None else (torch.as_tensor(gt).numpy() > 0.5).astype(np.uint8),
         "spacing": spacing_from_affine(affine),

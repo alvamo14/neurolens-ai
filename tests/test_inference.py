@@ -4,7 +4,12 @@ import numpy as np
 import torch
 
 from neurolens.config import load_config
-from neurolens.inference import binarize, enforce_hierarchy, predict_probabilities
+from neurolens.inference import (
+    binarize,
+    enforce_hierarchy,
+    predict_probabilities,
+    predict_with_uncertainty,
+)
 from neurolens.model import build_model
 from neurolens.samples import (
     bbox_slices,
@@ -45,6 +50,17 @@ def test_tta_flips_keeps_shape() -> None:
     assert prob.shape == (3, 32, 32, 32)
 
 
+def test_uncertainty_matches_plain_prediction_and_is_bounded() -> None:
+    model = tiny_model()
+    img = torch.randn(4, 32, 32, 32)
+    prob, std = predict_with_uncertainty(model, img, roi_size=(32, 32, 32), overlap=0.0)
+    plain = predict_probabilities(model, img, roi_size=(32, 32, 32), overlap=0.0)
+    assert torch.allclose(prob, plain, atol=1e-5)
+    assert std.shape == prob.shape
+    assert std.min() >= 0 and std.max() <= 0.5
+    assert std.max() > 0  # flips do change the prediction of an untrained net
+
+
 def test_binarize_and_hierarchy() -> None:
     m = binarize(np.array([[0.2, 0.7], [0.9, 0.4]]), 0.5)
     assert m.tolist() == [[0, 1], [1, 0]]
@@ -64,6 +80,7 @@ def test_npz_roundtrip(tmp_path) -> None:
     assert np.allclose(loaded["image"], case["image"], atol=1e-2)  # float16 precision
     assert np.array_equal(loaded["gt"], case["gt"].astype(bool))
     assert loaded["meta"]["synthetic"] is True
+    assert loaded["unc"].dtype == np.uint8 and loaded["unc"].shape == case["gt"].shape
     with np.load(path, allow_pickle=False) as z:
         assert z["image"].dtype == np.float16
 

@@ -21,8 +21,8 @@ def test_app_renders_synthetic_case() -> None:
     try:
         at = AppTest.from_file(str(ROOT / "app" / "streamlit_app.py"), default_timeout=60).run()
         assert not at.exception
-        assert any("Aviso médico" in w.value for w in at.warning)
-        assert len(at.sidebar.selectbox) == 2
+        assert any("Aviso médico" in m.value for m in at.markdown)
+        assert len(at.selectbox) == 1
     finally:
         if not existed:
             target.unlink()

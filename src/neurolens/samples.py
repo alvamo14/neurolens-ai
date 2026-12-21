@@ -19,6 +19,7 @@ import numpy as np
 from neurolens.metrics import region_metrics
 
 REGIONS = ("WT", "TC", "ET")
+UNC_SCALE = 0.25  # flip-ensemble std that maps to the maximum stored value (255)
 
 
 def save_sample(path: str | Path, arrays: dict[str, np.ndarray], meta: dict[str, Any]) -> None:
@@ -29,17 +30,24 @@ def save_sample(path: str | Path, arrays: dict[str, np.ndarray], meta: dict[str,
         "pred": arrays["pred"].astype(np.uint8),
         "meta_json": np.array(json.dumps(meta)),
     }
+    if arrays.get("unc") is not None:
+        payload["unc"] = arrays["unc"].astype(np.uint8)
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(path, **payload)
 
 
 def load_sample(path: str | Path) -> dict[str, Any]:
-    """Load a sample ``.npz`` (no pickle). ``image`` is float32, masks bool, ``meta`` a dict."""
+    """Load a sample ``.npz`` (no pickle).
+
+    ``image`` is float32, masks bool, ``unc`` uint8 in [0, 255] (or ``None`` for older files),
+    ``meta`` a dict.
+    """
     with np.load(path, allow_pickle=False) as z:
         return {
             "image": z["image"].astype(np.float32),
             "gt": z["gt"].astype(bool),
             "pred": z["pred"].astype(bool),
+            "unc": z["unc"] if "unc" in z.files else None,
             "meta": json.loads(str(z["meta_json"])),
         }
 
@@ -92,7 +100,17 @@ def make_synthetic_case(
     meta = {"case_id": "synthetic_demo", "synthetic": True, "spacing": [1.0, 1.0, 1.0],
             "modalities": ["flair", "t1ce", "t1", "t2"], "regions": list(REGIONS)}
     meta["metrics"] = region_metrics(pred, gt, (1.0, 1.0, 1.0), REGIONS)
-    return {"image": image, "gt": gt, "pred": pred, "meta": meta}
+    meta["unc_scale"] = UNC_SCALE
+    unc = np.stack([_boundary_haze(p.astype(bool)) for p in pred])
+    return {"image": image, "gt": gt, "pred": pred, "unc": unc, "meta": meta}
+
+
+def _boundary_haze(mask: np.ndarray) -> np.ndarray:
+    """Synthetic uncertainty: high near the mask boundary, fading with distance (uint8)."""
+    from scipy import ndimage
+
+    d = ndimage.distance_transform_edt(mask) + ndimage.distance_transform_edt(~mask)
+    return (np.exp(-((d - 1.0) ** 2) / 8.0) * 255).astype(np.uint8)
 
 
 def build_samples(cfg: dict[str, Any], device: str | None = None) -> list[Path]:
@@ -121,7 +139,10 @@ def build_samples(cfg: dict[str, Any], device: str | None = None) -> list[Path]:
 
     out_paths: list[Path] = []
     for rec in select(test, chosen):
-        out = predict_case(model, rec, tfm, cfg["inference"], device, amp=device == "cuda")
+        out = predict_case(
+            model, rec, tfm, cfg["inference"], device, amp=device == "cuda", uncertainty=True
+        )
+        out["unc"] = (np.clip(out["unc"] / UNC_SCALE, 0, 1) * 255).round().astype(np.uint8)
         metrics = region_metrics(out["pred"], out["gt"], out["spacing"], regions)
         union = (out["gt"].any(0)) | (out["pred"].any(0))
         sl = bbox_slices(union, cfg["samples"]["crop_margin"])
@@ -133,8 +154,9 @@ def build_samples(cfg: dict[str, Any], device: str | None = None) -> list[Path]:
             "regions": regions,
             "metrics": metrics,
             "crop": [[s.start, s.stop] for s in sl],
+            "unc_scale": UNC_SCALE,
         }
-        arrays = {k: out[k][(slice(None), *sl)] for k in ("image", "gt", "pred")}
+        arrays = {k: out[k][(slice(None), *sl)] for k in ("image", "gt", "pred", "unc")}
         path = Path(cfg["paths"]["samples_dir"]) / f"{rec['id']}.npz"
         save_sample(path, arrays, meta)
         out_paths.append(path)
