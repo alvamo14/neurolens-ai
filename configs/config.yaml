@@ -50,9 +50,9 @@ inference:
   sw_batch_size: 2
   overlap: 0.5
   threshold: 0.5
-  tta_flips: false                   # average over flipped inputs (slower, usually +Dice)
+  tta_flips: true                    # average over flipped inputs (chosen on validation)
   enforce_hierarchy: false           # force ET ⊂ TC ⊂ WT after thresholding
-  et_min_voxels: 0                   # drop ET if fewer voxels are predicted (0 = off)
+  et_min_voxels: 1500                # drop ET if fewer voxels are predicted (chosen on validation)
 
 eval:
   bootstrap_resamples: 10000
