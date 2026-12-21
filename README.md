@@ -46,6 +46,19 @@ flowchart LR
     H --> I[Streamlit<br/>axial · coronal · sagital]
 ```
 
+## Dashboard
+
+Visor interactivo que corre en el navegador (fluido, sin recargar al mover cortes) y en CPU. Tres vistas enlazadas (axial, coronal, sagital) y tres formas de leer el resultado:
+
+- **Segmentación:** máscara real (relleno) frente a predicción (contorno).
+- **Errores:** acierto, falso positivo y omitido vóxel a vóxel, por región.
+- **Incertidumbre:** "niebla" donde el modelo duda, calculada repitiendo la predicción con la imagen volteada en cada eje.
+- **Perfil del tumor:** área por corte (real frente a modelo); se arrastra para recorrer el cerebro, y hay un recorrido animado del tumor.
+
+<p align="center"><img src="docs/dashboard_segmentation.png" width="49%"> <img src="docs/dashboard_uncertainty.png" width="49%"></p>
+
+La incertidumbre es una heurística (desviación típica entre 4 pasadas con flips), no una probabilidad calibrada. Ver [docs/RESULTS.md](docs/RESULTS.md).
+
 ## Quickstart
 
 ```bash

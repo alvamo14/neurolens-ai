@@ -19,6 +19,11 @@
 - **ET ausente:** 2 pacientes de test no tienen ET en el ground truth y el modelo predice ET en los dos. Con la convención Dice = 0 para ese caso, `dice_all` de ET es 0.723 frente a 0.750 en los pacientes que sí lo tienen.
 - **HD95:** distribución con cola larga. La media (WT 15.8 mm) se debe a pocos pacientes con falsos positivos lejanos del tumor; la mediana es mucho más baja. Se informan ambas.
 
+## Incertidumbre (visor)
+Mapa = desviación típica de la probabilidad entre la predicción normal y tres predicciones con flips (un eje cada una), reescalada a 0-255 (0.25 de desviación = máximo). Es una heurística de conjunto, no una probabilidad calibrada.
+
+Comprobación sobre los 8 casos demo (voxels a menos de 3 de la unión de máscara real y predicción; error = falso positivo u omitido): la incertidumbre separa errores de aciertos con AUC voxel a voxel de **0.82 (WT), 0.80 (TC) y 0.83 (ET)** de media por caso. Varía mucho entre casos (de 0.54 a 0.94), y son 8 casos elegidos por tamaño de tumor, no una evaluación sobre todo el test.
+
 ## Limitaciones
 - Una sola partición y una sola semilla: el IC95 % mide la variabilidad entre pacientes, no entre ejecuciones.
 - Un único conjunto de datos, sin validación externa.

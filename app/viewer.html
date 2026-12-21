@@ -447,7 +447,7 @@ function drawChart(){
   chart._m={L,pw,n,X};
   updateTip();
 }
-function niceMax(v){ const p=Math.pow(10,Math.floor(Math.log10(v))), f=v/p; return (f<=1?1:f<=2?2:f<=5?5:10)*p; }
+function niceMax(v){ const raw=v/4, p=Math.pow(10,Math.floor(Math.log10(raw))), f=raw/p; return 4*(f<=1?1:f<=2?2:f<=5?5:10)*p; }
 function fmtNum(v){ return v>=10?v.toFixed(0):v.toFixed(1); }
 function updateTip(){
   const tip=$("tip"), ax=state.axis, i=hover!=null?hover:state.pos[ax];
@@ -511,13 +511,26 @@ function markMetrics(){ Object.entries(MROWS).forEach(([R,o])=>o.row.setAttribut
 
 /* ---------- controls ---------- */
 let segMod,segMode,segRegion,segAxis;
+function focusTarget(R){            // axial slice with most tumour of region R + its x/y centroid
+  const b=REGIONS.indexOf(R), o=PROF[2][R]; let best=0,bz=-1;
+  for(let z=0;z<NZ;z++){ const a=o.gt[z]+o.pr[z]; if(a>best){best=a;bz=z;} }
+  if(bz<0) return null;
+  let sx=0,sy=0,n=0;
+  for(let x=0;x<NX;x++)for(let y=0;y<NY;y++){ if(((GT[(x*NY+y)*NZ+bz]|PR[(x*NY+y)*NZ+bz])>>b)&1){sx+=x;sy+=y;n++;} }
+  return [Math.round(sx/n),Math.round(sy/n),bz];
+}
+function focusRegion(R){            // glide the crosshair to where that region lives
+  const t=focusTarget(R==="ALL"?"WT":R); if(!t) return; stopPlay();
+  const s=state.pos.slice();
+  tween(450,k=>{ for(let a=0;a<3;a++) setPos(a, s[a]+(t[a]-s[a])*k); });
+}
 function setRegion(r,fromCard){
   if(state.mode!=="seg" && r==="ALL") r="WT";
-  state.region=r; segRegion.set(r); markMetrics(); renderExplain();
+  state.region=r; focusRegion(r); segRegion.set(r); markMetrics(); renderExplain();
   chartReveal=0; tween(600,t=>{chartReveal=t;schedule();}); refreshOverlay(true);
 }
 function setMode(m){
-  state.mode=m; if(m!=="seg" && state.region==="ALL") state.region="WT";
+  state.mode=m; segMode.set(m); if(m!=="seg" && state.region==="ALL") state.region="WT";
   segRegion.set(state.region); segRegion.btns[0].disabled = m!=="seg";
   markMetrics(); renderExplain(); refreshOverlay(true);
 }
@@ -556,11 +569,7 @@ function stopPlay(){ if(!state.playing) return; state.playing=false; cancelAnima
   GT=buf.subarray(o,o+V);o+=V; PR=buf.subarray(o,o+V);o+=V;
   for(let i=0;i<3;i++){UNC.push(buf.subarray(o,o+V));o+=V;}
   buildProfiles();
-  // start on the axial slice with the most tumour
-  let best=0,bi=NZ>>1; PROF[2].WT.gt.forEach((v,i)=>{if(v>best){best=v;bi=i;}});
-  // and centre the crosshair on the tumour in x/y
-  let sx=0,sy=0,sn=0; for(let x=0;x<NX;x++)for(let y=0;y<NY;y++){ if(GT[(x*NY+y)*NZ+bi]&1){sx+=x;sy+=y;sn++;} }
-  state.pos=[sn?Math.round(sx/sn):NX>>1, sn?Math.round(sy/sn):NY>>1, bi];
+  const t0=focusTarget("WT"); if(t0) state.pos=t0;     // start centred on the tumour
   VIEWS.forEach(v=>v.slider.value=state.pos[v.ax]);
   ready=true; build(); renderAll(); animateMetrics();
   chartReveal=0; tween(900,t=>{chartReveal=t;schedule();});

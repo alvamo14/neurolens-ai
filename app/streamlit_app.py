@@ -28,7 +28,8 @@ CSS = """
 #MainMenu, footer, header[data-testid="stHeader"] {visibility:hidden; height:0}
 .block-container {padding-top:1.4rem; padding-bottom:1rem; max-width:1500px}
 .nl-title {display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:.2rem}
-.nl-title h1 {font-size:2rem; margin:0; padding:0; font-weight:700; letter-spacing:-.02em;
+div.nl-title .nl-logo {font-size:2.3rem; line-height:1.15; margin:0; padding:0;
+  font-weight:700; letter-spacing:-.02em;
   background:linear-gradient(120deg,#9db4ff,#4be3c4); -webkit-background-clip:text;
   background-clip:text; color:transparent}
 .nl-title span {color:#8b97ad; font-size:.95rem}
@@ -50,7 +51,7 @@ def main() -> None:
     st.set_page_config(page_title="NeuroLens-AI", page_icon="🧠", layout="wide")
     st.markdown(CSS, unsafe_allow_html=True)
     st.markdown(
-        '<div class="nl-title"><h1>NeuroLens</h1>'
+        '<div class="nl-title"><div class="nl-logo">NeuroLens</div>'
         "<span>Segmentación 3D de tumores cerebrales en resonancia magnética</span></div>"
         '<div class="nl-warn"><b>Aviso médico</b><span>Proyecto educativo y de investigación. '
         "No es un dispositivo médico y no debe usarse para diagnóstico ni decisiones "
@@ -71,7 +72,11 @@ def main() -> None:
     payload = _payload(str(path))
     if payload["synthetic"]:
         st.error("Caso SINTÉTICO de demostración de la interfaz: no son datos reales.")
-    components.html(render_html(payload, TEMPLATE), height=VIEWER_HEIGHT, scrolling=True)
+    html = render_html(payload, TEMPLATE)  # our own HTML and data, never user input
+    if hasattr(st, "iframe"):
+        st.iframe(html, height=VIEWER_HEIGHT)
+    else:  # older Streamlit
+        components.html(html, height=VIEWER_HEIGHT, scrolling=True)
 
 
 main()
