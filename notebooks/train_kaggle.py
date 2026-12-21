@@ -37,7 +37,8 @@ from monai.networks.nets import SegResNet
 
 # ----------------------------------------------------------------------------- config
 CFG: dict[str, Any] = {
-    "seed": 42,
+    "seed": 42,  # initialisation / augmentation / sampling
+    "split_seed": 42,  # patient split, kept fixed across training seeds
     "data_root": "/kaggle/input",  # searched recursively for patient folders
     "out_dir": "/kaggle/working",
     "modalities": ["flair", "t1ce", "t1", "t2"],
@@ -234,12 +235,13 @@ def main(c: dict[str, Any] = CFG) -> None:
     if c["max_patients"]:
         recs = recs[: c["max_patients"]]
     assert recs, f"No BraTS patients found under {c['data_root']}"
-    splits = make_splits([r["id"] for r in recs], c["split"], c["seed"])
+    splits = make_splits([r["id"] for r in recs], c["split"], c["split_seed"])
     sets = {k: set(v) for k, v in splits.items()}
     assert not (sets["train"] & sets["val"] or sets["train"] & sets["test"]
                 or sets["val"] & sets["test"]), "patient leakage between splits"
     (out / "reports" / "splits.json").write_text(json.dumps(
-        {"seed": c["seed"], **splits, "counts": {k: len(v) for k, v in splits.items()}}, indent=2))
+        {"seed": c["split_seed"], **splits,
+         "counts": {k: len(v) for k, v in splits.items()}}, indent=2))
     by_id = {r["id"]: r for r in recs}
     print({k: len(v) for k, v in splits.items()}, "device:", dev)
 
