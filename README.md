@@ -98,6 +98,9 @@ docs/                   METHODOLOGY, TRAINING, DEPLOYMENT
 
 Detalles y limitaciones: [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 
-## Licencia
+## Datos y licencia
 
-MIT. Los datos BraTS tienen sus propias condiciones de uso: no se incluyen en este repositorio.
+- **Código:** MIT.
+- **Datos:** BraTS tiene sus propias condiciones de uso (según la edición, licencia Creative Commons de tipo no comercial; revisa la de la versión que uses). El dataset completo **no** se incluye. Sí se incluyen 8 casos de test recortados y convertidos a `.npz` en `data/sample/`, solo para la demo: son datos derivados de BraTS y mantienen las condiciones del original. Si las condiciones no te encajan, borra esa carpeta y genera los tuyos con `python -m neurolens.samples`.
+- **Cita:** si usas estos resultados o BraTS, cita los artículos del desafío (Menze et al., IEEE TMI 2015; Bakas et al., Scientific Data 2017; Bakas et al., arXiv:1811.02629).
+- Los pesos entrenados solo han visto datos de entrenamiento de BraTS 2020.
