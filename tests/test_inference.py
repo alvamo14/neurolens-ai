@@ -94,3 +94,31 @@ def test_bbox_and_stratified_pick() -> None:
     chosen = pick_stratified(sizes, 5)
     assert len(chosen) == 5 and chosen[0] == "p0" and chosen[-1] == "p19"
     assert chosen == pick_stratified(sizes, 5)
+
+
+def test_postprocess_mask_et_min_and_hierarchy() -> None:
+    from neurolens.inference import postprocess_mask
+
+    m = np.zeros((3, 8, 8, 8), np.uint8)
+    m[0, :4] = 1
+    m[1, :2] = 1
+    m[2, :1] = 1  # 64 ET voxels
+    assert postprocess_mask(m, et_min_voxels=100)[2].sum() == 0
+    assert postprocess_mask(m, et_min_voxels=50)[2].sum() == 64
+    assert postprocess_mask(m, et_min_voxels=0).tolist() == m.tolist()
+    odd = m.copy()
+    odd[2, 7] = 1  # ET outside TC
+    assert postprocess_mask(odd, hierarchy=True)[2, 7].sum() == 0
+    assert (m == postprocess_mask(m)).all() and postprocess_mask(m) is not m
+
+
+def test_flip_passes_first_is_plain_prediction() -> None:
+    from neurolens.inference import flip_passes
+
+    model = tiny_model()
+    img = torch.randn(4, 32, 32, 32)
+    runs = flip_passes(model, img, roi_size=(32, 32, 32), overlap=0.0)
+    plain = predict_probabilities(model, img, roi_size=(32, 32, 32), overlap=0.0)
+    assert len(runs) == 4 and torch.allclose(runs[0], plain, atol=1e-5)
+    avg = predict_with_uncertainty(model, img, roi_size=(32, 32, 32), overlap=0.0, average=True)[0]
+    assert torch.allclose(avg, torch.stack(runs).mean(0), atol=1e-5)

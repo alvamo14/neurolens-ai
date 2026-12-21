@@ -61,6 +61,28 @@ def predict_probabilities(
 
 
 @torch.no_grad()
+def flip_passes(
+    model: torch.nn.Module,
+    image: torch.Tensor,
+    roi_size: tuple[int, int, int] | list[int] = (128, 128, 128),
+    sw_batch_size: int = 2,
+    overlap: float = 0.5,
+    device: str | torch.device = "cpu",
+    amp: bool = False,
+) -> list[torch.Tensor]:
+    """Four probability maps ``(R, X, Y, Z)``: identity and one flip per spatial axis.
+
+    The flipped passes are flipped back, so all four are aligned with the input.
+    """
+    model.eval()
+    x = image.unsqueeze(0).to(device)
+    runs = [_sw_sigmoid(model, x, roi_size, sw_batch_size, overlap, device, amp)[0].cpu()]
+    for axis in (2, 3, 4):
+        flipped = _sw_sigmoid(model, x.flip(axis), roi_size, sw_batch_size, overlap, device, amp)
+        runs.append(flipped.flip(axis)[0].cpu())
+    return runs
+
+
 def predict_with_uncertainty(
     model: torch.nn.Module,
     image: torch.Tensor,
@@ -69,21 +91,18 @@ def predict_with_uncertainty(
     overlap: float = 0.5,
     device: str | torch.device = "cpu",
     amp: bool = False,
+    average: bool = False,
 ) -> tuple[torch.Tensor, torch.Tensor]:
-    """Plain prediction plus a flip-ensemble uncertainty map.
+    """Prediction plus a flip-ensemble uncertainty map.
 
-    Returns ``(prob, std)`` both ``(R, X, Y, Z)``. ``prob`` is the un-flipped pass (identical
-    to :func:`predict_probabilities`); ``std`` is the per-voxel standard deviation of the
-    probability over the identity and the three single-axis flips (max possible value 0.5).
+    Returns ``(prob, std)`` both ``(R, X, Y, Z)``. ``std`` is the per-voxel standard
+    deviation over the four flip passes (max possible value 0.5). ``prob`` is the un-flipped
+    pass, or the mean of the four passes when ``average`` is set (flip test-time augmentation).
     """
-    model.eval()
-    x = image.unsqueeze(0).to(device)
-    runs = [_sw_sigmoid(model, x, roi_size, sw_batch_size, overlap, device, amp)]
-    for axis in (2, 3, 4):
-        flipped = _sw_sigmoid(model, x.flip(axis), roi_size, sw_batch_size, overlap, device, amp)
-        runs.append(flipped.flip(axis))
+    runs = flip_passes(model, image, roi_size, sw_batch_size, overlap, device, amp)
     stack = torch.stack(runs)
-    return runs[0][0].cpu(), stack.std(dim=0, unbiased=False)[0].cpu()
+    prob = stack.mean(dim=0) if average else runs[0]
+    return prob, stack.std(dim=0, unbiased=False)
 
 
 def binarize(prob: torch.Tensor | np.ndarray, threshold: float = 0.5) -> np.ndarray:
@@ -97,6 +116,20 @@ def enforce_hierarchy(mask: np.ndarray) -> np.ndarray:
     out = mask.copy()
     out[1] &= out[0]
     out[2] &= out[1]
+    return out
+
+
+def postprocess_mask(
+    mask: np.ndarray, hierarchy: bool = False, et_min_voxels: int = 0
+) -> np.ndarray:
+    """Optional clean-up of a ``(3, X, Y, Z)`` mask (channels WT, TC, ET).
+
+    ``hierarchy`` nests ET in TC in WT. ``et_min_voxels`` removes ET entirely when fewer voxels
+    than that are predicted (tiny ET blobs are more often false positives than real ET).
+    """
+    out = enforce_hierarchy(mask) if hierarchy else mask.copy()
+    if et_min_voxels > 0 and int(out[2].sum()) < et_min_voxels:
+        out[2] = 0
     return out
 
 
@@ -132,16 +165,17 @@ def predict_case(
         "amp": amp,
     }
     unc = None
+    tta = inf_cfg.get("tta_flips", False)
     if uncertainty:
-        prob, std = predict_with_uncertainty(model, torch.as_tensor(image), **kw)
+        prob, std = predict_with_uncertainty(model, torch.as_tensor(image), average=tta, **kw)
         unc = std.numpy()
     else:
-        prob = predict_probabilities(
-            model, torch.as_tensor(image), tta_flips=inf_cfg.get("tta_flips", False), **kw
-        )
-    pred = binarize(prob, inf_cfg["threshold"])
-    if inf_cfg.get("enforce_hierarchy", False):
-        pred = enforce_hierarchy(pred)
+        prob = predict_probabilities(model, torch.as_tensor(image), tta_flips=tta, **kw)
+    pred = postprocess_mask(
+        binarize(prob, inf_cfg["threshold"]),
+        hierarchy=inf_cfg.get("enforce_hierarchy", False),
+        et_min_voxels=inf_cfg.get("et_min_voxels", 0),
+    )
     affine = getattr(image, "affine", torch.eye(4))
     gt = data.get("label")
     return {

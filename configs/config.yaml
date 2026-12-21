@@ -52,6 +52,7 @@ inference:
   threshold: 0.5
   tta_flips: false                   # average over flipped inputs (slower, usually +Dice)
   enforce_hierarchy: false           # force ET ⊂ TC ⊂ WT after thresholding
+  et_min_voxels: 0                   # drop ET if fewer voxels are predicted (0 = off)
 
 eval:
   bootstrap_resamples: 10000
