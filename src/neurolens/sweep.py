@@ -55,7 +55,12 @@ def select_best(
     return best, best != baseline
 
 
-def run_sweep(cfg: dict[str, Any], device: str | None = None, min_gain: float = 0.002) -> dict:
+def run_sweep(
+    cfg: dict[str, Any],
+    device: str | None = None,
+    min_gain: float = 0.002,
+    et_sizes: tuple[int, ...] = (0, 200, 500, 1000),
+) -> dict:
     """Evaluate every candidate on the validation patients (Dice only, for speed)."""
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     records = discover_patients(cfg["paths"]["data_root"], cfg["data"]["modalities"])
@@ -64,7 +69,7 @@ def run_sweep(cfg: dict[str, Any], device: str | None = None, min_gain: float = 
     load_weights(model, cfg["paths"]["weights_file"], device)
     tfm = eval_transforms(cfg["data"]["modalities"])
     inf = cfg["inference"]
-    cands = grid()
+    cands = grid(et_sizes)
     dice: dict[str, list[list[float]]] = {key(c): [] for c in cands}
 
     for i, rec in enumerate(val, 1):
@@ -113,8 +118,10 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default=None)
     ap.add_argument("--out", default="reports/val_sweep.json")
+    ap.add_argument("--et-sizes", default="0,200,500,1000", help="comma-separated ET minimums")
     args = ap.parse_args()
-    res = run_sweep(load_config(args.config))
+    sizes = tuple(int(x) for x in args.et_sizes.split(","))
+    res = run_sweep(load_config(args.config), et_sizes=sizes)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(res, indent=2, allow_nan=False), encoding="utf-8")
     top = res["table"][0]

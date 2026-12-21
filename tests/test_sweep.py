@@ -7,6 +7,7 @@ def test_grid_starts_with_baseline_and_is_unique() -> None:
     g = grid()
     assert g[0] == BASELINE
     assert len({key(c) for c in g}) == len(g) == 16
+    assert len(grid((0, 500, 1000, 2000, 4000))) == 20
 
 
 def test_keeps_baseline_when_gain_is_too_small() -> None:
