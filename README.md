@@ -17,19 +17,20 @@ Segmentación semántica **3D** de tumores cerebrales en resonancia magnética (
 
 ## Resultados
 
-Test set de BraTS 2020: 56 pacientes (15 %), evaluado **una sola vez** con los pesos del mejor `val_dice_mean` (época 45 de 60). Media [IC95 % bootstrap por paciente] y mediana.
+Test set de BraTS 2020: 56 pacientes (15 %), evaluado **una sola vez por configuración**. Media [IC95 % bootstrap por paciente] y mediana. Configuración final: promedio de 4 pasadas con flips y descarte del ET si se predicen menos de 1500 vóxeles, elegida **solo con validación**.
 
 | Región | Dice (media) | Dice (mediana) | HD95 mediana (mm) | Error de volumen, mediana (cm³) |
 |---|---|---|---|---|
-| WT | 0.873 [0.843, 0.897] | 0.906 | 4.7 | 6.3 |
-| TC | 0.800 [0.739, 0.853] | 0.882 | 4.2 | 3.0 |
-| ET | 0.750 [0.693, 0.801] | 0.813 | 2.2 | 2.3 |
+| WT | 0.876 [0.846, 0.900] | 0.909 | 4.3 | 6.0 |
+| TC | 0.800 [0.736, 0.854] | 0.889 | 4.2 | 2.8 |
+| ET | 0.717 [0.638, 0.786] | 0.816 | 2.2 | 2.1 |
 
-- **ET** se calcula sobre los 54 pacientes con ET en el ground truth. Dos pacientes no lo tienen y el modelo predijo ET en ambos (falsos positivos); contando esos casos con Dice 0, la media de ET baja a 0.723.
-- **HD95:** la media está dominada por unos pocos casos malos (WT 15.8 mm, TC 9.6 mm, ET 6.8 mm); la mediana es la cifra representativa.
+- **Línea base** (una sola pasada, sin posproceso; la primera evaluación del test): WT 0.873, TC 0.800, ET 0.750. Las mejoras de la configuración final son **pequeñas**: WT +0.003 (IC95 % pareado [+0.001, +0.006]), TC sin cambio, y ET no concluyente ([−0.05, +0.07]).
+- **ET:** se calcula sobre los 54 pacientes con ET en el ground truth (0.717; era 0.750 en la línea base). El filtro de tamaño elimina los 2 falsos positivos sobre pacientes sin ET (contando esos casos, Dice de ET 0.727 frente a 0.723), pero también borra algún ET real muy pequeño. No elegí la configuración por el resultado del test: la regla se fijó en validación y se mantiene.
+- **HD95:** la media está dominada por pocos casos malos (WT 14.9 mm, TC 8.6 mm, ET 4.8 mm); la mediana es la cifra representativa.
 - **Volumen:** correlación de Pearson entre volumen estimado y real de 0.96 (WT), 0.89 (TC) y 0.90 (ET).
 
-Detalle, condiciones y limitaciones en [docs/RESULTS.md](docs/RESULTS.md). Datos crudos en `reports/metrics.json`; curvas en `reports/training_curves.png`.
+Detalle, comparación pareada y limitaciones en [docs/RESULTS.md](docs/RESULTS.md). Datos crudos en `reports/` (`metrics.json`, `metrics_baseline.json`, `val_sweep*.json`).
 
 ## Arquitectura del pipeline
 

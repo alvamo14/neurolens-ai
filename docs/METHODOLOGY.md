@@ -9,7 +9,7 @@ Canales de salida (superpuestos, no excluyentes): WT = {1,2,4}, TC = {1,4}, ET =
 1. Cada carpeta BraTS es un paciente único; el split se hace **por paciente**, nunca por corte ni por parche.
 2. IDs ordenados, barajados con `random.Random(seed)` y cortados 70/15/15. Resultado independiente del orden del sistema de ficheros y guardado en `reports/splits.json`.
 3. El entrenamiento solo carga `train` y `val`. `val` sirve para elegir el mejor checkpoint (`val_dice_mean`); `test` no se carga durante el entrenamiento.
-4. `evaluate.py` se ejecuta una vez y se niega a sobrescribir `reports/metrics.json` sin `--force`.
+4. `evaluate.py` se niega a sobrescribir `reports/metrics.json` sin `--force`. El test se evaluó dos veces: con la línea base y, tras elegir opciones de inferencia solo en validación, con la configuración final. Ambas se publican.
 5. `tests/test_leakage.py` verifica intersecciones vacías, cobertura total y determinismo.
 6. La normalización (z-score por canal sobre voxels no nulos) se calcula por caso, sin estadísticas globales: no hay fuga desde el test.
 
@@ -25,7 +25,7 @@ Nota: BraTS puede contener varios cortes temporales o duplicados de un mismo pac
 - Validación con ventana deslizante sobre volumen completo; se guarda el mejor `val_dice_mean` en fp16.
 
 ## Inferencia
-Ventana deslizante gaussiana (ROI 128³, solape 0.5), sigmoide, umbral 0.5. Opcionales: TTA con flips y jerarquía ET⊂TC⊂WT (desactivados por defecto).
+Ventana deslizante gaussiana (ROI 128³, solape 0.5), sigmoide, umbral 0.5. Opciones elegidas en validación (`python -m neurolens.sweep`, regla fijada de antemano): promedio de 4 pasadas con flips (TTA) y descarte del ET si se predicen menos de 1500 vóxeles. La jerarquía ET ⊂ TC ⊂ WT está implementada pero no aportó. Ver [RESULTS.md](RESULTS.md).
 
 ## Métricas
 Por paciente y región:
