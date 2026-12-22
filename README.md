@@ -32,6 +32,16 @@ Test set de BraTS 2020: 56 pacientes (15 %), evaluado **una sola vez por configu
 - **HD95:** la media está dominada por pocos casos malos (WT 14.9 mm, TC 8.6 mm, ET 4.8 mm); la mediana es la cifra representativa.
 - **Volumen:** correlación de Pearson entre volumen estimado y real de 0.96 (WT), 0.89 (TC) y 0.90 (ET).
 
+**Variabilidad entre semillas.** Se entrenaron 3 semillas (42, 1 y 2) con la misma partición de pacientes y la misma configuración final, y cada una se evaluó una sola vez en test. Se reportan las tres, sin elegir la mejor. La tabla de arriba corresponde a la semilla 42.
+
+| Región | Dice, media ± desviación (3 semillas) | Por semilla (42 / 1 / 2) | HD95 mediana (mm) |
+|---|---|---|---|
+| WT | 0.871 ± 0.004 | 0.876 / 0.867 / 0.870 | 4.2 ± 0.6 |
+| TC | 0.808 ± 0.008 | 0.800 / 0.808 / 0.816 | 4.0 ± 0.2 |
+| ET | 0.736 ± 0.018 | 0.717 / 0.738 / 0.753 | 2.1 ± 0.1 |
+
+La desviación es entre semillas de entrenamiento sobre los mismos 56 pacientes de test; no incluye la incertidumbre por la muestra de pacientes (para eso están los IC95 % de arriba). La semilla publicada (42) es la más baja en ET.
+
 Detalle, comparación pareada y limitaciones en [docs/RESULTS.md](docs/RESULTS.md); dónde y por qué falla el modelo, en [docs/ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md). Datos crudos en `reports/` (`metrics.json`, `metrics_baseline.json`, `val_sweep*.json`).
 
 ## Arquitectura del pipeline

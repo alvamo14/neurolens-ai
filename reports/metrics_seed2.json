@@ -1,0 +1,1616 @@
+{
+  "n_test_patients": 56,
+  "regions": [
+    "WT",
+    "TC",
+    "ET"
+  ],
+  "seed": 42,
+  "weights_meta": {
+    "epoch": 57,
+    "val_dice_mean": 0.8317723870277405,
+    "seed": 2,
+    "modalities": [
+      "flair",
+      "t1ce",
+      "t1",
+      "t2"
+    ],
+    "regions": [
+      "WT",
+      "TC",
+      "ET"
+    ],
+    "init_filters": 16,
+    "ema": true
+  },
+  "inference": {
+    "enforce_hierarchy": false,
+    "et_min_voxels": 1500,
+    "overlap": 0.5,
+    "roi_size": [
+      128,
+      128,
+      128
+    ],
+    "sw_batch_size": 2,
+    "threshold": 0.5,
+    "tta_flips": true
+  },
+  "conventions": "dice_present/hd95_present use patients with non-empty ground truth; dice_all uses Dice=1 when both masks are empty. HD95 is NaN (excluded) if exactly one mask is empty.",
+  "summary": {
+    "WT": {
+      "n_patients": 56,
+      "n_gt_empty": 0,
+      "n_false_positive_on_empty_gt": 0,
+      "dice_present": {
+        "n": 56,
+        "mean": 0.8697247546166845,
+        "median": 0.9054586747027848,
+        "std": 0.1097203870901314,
+        "ci_low": 0.8383943230401083,
+        "ci_high": 0.8962547330761599
+      },
+      "dice_all": {
+        "n": 56,
+        "mean": 0.8697247546166845,
+        "median": 0.9054586747027848,
+        "std": 0.1097203870901314,
+        "ci_low": 0.8383943230401083,
+        "ci_high": 0.8962547330761599
+      },
+      "hd95_present_mm": {
+        "n": 56,
+        "mean": 15.972608302403788,
+        "median": 3.605551275463989,
+        "std": 24.55427877221189,
+        "ci_low": 9.984781901419069,
+        "ci_high": 22.722153001636155
+      },
+      "volume_abs_error_cm3": {
+        "n": 56,
+        "mean": 13.534142857142857,
+        "median": 8.455499999999994,
+        "std": 14.013273301900817,
+        "ci_low": 10.036303125,
+        "ci_high": 17.306166964285712
+      },
+      "volume_pearson_r": 0.9601491990394184
+    },
+    "TC": {
+      "n_patients": 56,
+      "n_gt_empty": 0,
+      "n_false_positive_on_empty_gt": 0,
+      "dice_present": {
+        "n": 56,
+        "mean": 0.815879054782467,
+        "median": 0.9036832583289797,
+        "std": 0.22047818140756814,
+        "ci_low": 0.7528775648895462,
+        "ci_high": 0.8678667876462127
+      },
+      "dice_all": {
+        "n": 56,
+        "mean": 0.815879054782467,
+        "median": 0.9036832583289797,
+        "std": 0.22047818140756814,
+        "ci_low": 0.7528775648895462,
+        "ci_high": 0.8678667876462127
+      },
+      "hd95_present_mm": {
+        "n": 56,
+        "mean": 9.008844203913691,
+        "median": 3.8708286933869704,
+        "std": 15.194064614095936,
+        "ci_low": 5.514176195816194,
+        "ci_high": 13.429973868988624
+      },
+      "volume_abs_error_cm3": {
+        "n": 56,
+        "mean": 9.749589285714285,
+        "median": 3.010500000000004,
+        "std": 16.253984096524302,
+        "ci_low": 5.9246218750000015,
+        "ci_high": 14.237382589285714
+      },
+      "volume_pearson_r": 0.88703958960421
+    },
+    "ET": {
+      "n_patients": 56,
+      "n_gt_empty": 2,
+      "n_false_positive_on_empty_gt": 0,
+      "dice_present": {
+        "n": 54,
+        "mean": 0.7525213369733967,
+        "median": 0.8231904196105976,
+        "std": 0.2462145756548926,
+        "ci_low": 0.6817716814099078,
+        "ci_high": 0.8128874371511382
+      },
+      "dice_all": {
+        "n": 56,
+        "mean": 0.7613598606529184,
+        "median": 0.8277364853919024,
+        "std": 0.2460991079109425,
+        "ci_low": 0.6922284441232844,
+        "ci_high": 0.8208154979891883
+      },
+      "hd95_present_mm": {
+        "n": 50,
+        "mean": 4.3718062950665235,
+        "median": 2.0,
+        "std": 6.9360107983617185,
+        "ci_low": 2.7049445567513133,
+        "ci_high": 6.498250286923103
+      },
+      "volume_abs_error_cm3": {
+        "n": 54,
+        "mean": 3.3566851851851855,
+        "median": 1.9340000000000002,
+        "std": 4.476289243289323,
+        "ci_low": 2.270697222222223,
+        "ci_high": 4.632639351851852
+      },
+      "volume_pearson_r": 0.9538257359069235
+    }
+  },
+  "per_patient": {
+    "BraTS20_Training_004": {
+      "WT": {
+        "dice": 0.94882699295083,
+        "hd95_mm": 2.0,
+        "vol_pred_cm3": 103.195,
+        "vol_gt_cm3": 103.496,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9146751015307716,
+        "hd95_mm": 3.0,
+        "vol_pred_cm3": 24.816,
+        "vol_gt_cm3": 26.4,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.8692263191547667,
+        "hd95_mm": 2.23606797749979,
+        "vol_pred_cm3": 17.345,
+        "vol_gt_cm3": 15.498,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_013": {
+      "WT": {
+        "dice": 0.8988064015415084,
+        "hd95_mm": 5.0,
+        "vol_pred_cm3": 47.076,
+        "vol_gt_cm3": 46.339,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9167107001321004,
+        "hd95_mm": 1.7320508075688772,
+        "vol_pred_cm3": 15.745,
+        "vol_gt_cm3": 14.535,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.6770290211510084,
+        "hd95_mm": 1.4142135623730951,
+        "vol_pred_cm3": 6.126,
+        "vol_gt_cm3": 4.039,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_014": {
+      "WT": {
+        "dice": 0.8869976575967745,
+        "hd95_mm": 4.58257569495584,
+        "vol_pred_cm3": 94.211,
+        "vol_gt_cm3": 80.396,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.8631774092097858,
+        "hd95_mm": 4.242640687119285,
+        "vol_pred_cm3": 32.846,
+        "vol_gt_cm3": 27.568,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.8181885071002869,
+        "hd95_mm": 2.23606797749979,
+        "vol_pred_cm3": 22.518,
+        "vol_gt_cm3": 18.255,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_016": {
+      "WT": {
+        "dice": 0.8911870034918437,
+        "hd95_mm": 5.196152422706632,
+        "vol_pred_cm3": 141.437,
+        "vol_gt_cm3": 127.189,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.8119928560379136,
+        "hd95_mm": 5.0,
+        "vol_pred_cm3": 30.027,
+        "vol_gt_cm3": 41.082,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.6362922616418862,
+        "hd95_mm": 4.123105625617661,
+        "vol_pred_cm3": 27.727,
+        "vol_gt_cm3": 13.031,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_017": {
+      "WT": {
+        "dice": 0.9204099804861414,
+        "hd95_mm": 2.8284271247461903,
+        "vol_pred_cm3": 110.374,
+        "vol_gt_cm3": 100.758,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.861076262793001,
+        "hd95_mm": 5.0990195135927845,
+        "vol_pred_cm3": 15.577,
+        "vol_gt_cm3": 14.713,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.7897801141823526,
+        "hd95_mm": 1.7320508075688772,
+        "vol_pred_cm3": 10.469,
+        "vol_gt_cm3": 7.222,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_023": {
+      "WT": {
+        "dice": 0.9001687359911351,
+        "hd95_mm": 2.23606797749979,
+        "vol_pred_cm3": 38.29,
+        "vol_gt_cm3": 41.124,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9475801680274524,
+        "hd95_mm": 1.4142135623730951,
+        "vol_pred_cm3": 16.278,
+        "vol_gt_cm3": 17.526,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.8463222620766758,
+        "hd95_mm": 1.4142135623730951,
+        "vol_pred_cm3": 10.53,
+        "vol_gt_cm3": 10.937,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_041": {
+      "WT": {
+        "dice": 0.9405542096576486,
+        "hd95_mm": 1.7320508075688772,
+        "vol_pred_cm3": 105.798,
+        "vol_gt_cm3": 101.416,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.8954572563166393,
+        "hd95_mm": 4.0,
+        "vol_pred_cm3": 34.42,
+        "vol_gt_cm3": 34.327,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.7662554761355775,
+        "hd95_mm": 2.0,
+        "vol_pred_cm3": 19.538,
+        "vol_gt_cm3": 15.158,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_045": {
+      "WT": {
+        "dice": 0.9325900199243768,
+        "hd95_mm": 2.23606797749979,
+        "vol_pred_cm3": 104.056,
+        "vol_gt_cm3": 97.205,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9525644112689622,
+        "hd95_mm": 1.4142135623730951,
+        "vol_pred_cm3": 59.618,
+        "vol_gt_cm3": 56.666,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.8796448536665571,
+        "hd95_mm": 2.0,
+        "vol_pred_cm3": 45.04,
+        "vol_gt_cm3": 40.108,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_048": {
+      "WT": {
+        "dice": 0.7118108217802747,
+        "hd95_mm": 12.409673645990857,
+        "vol_pred_cm3": 17.574,
+        "vol_gt_cm3": 29.239,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9044999294681901,
+        "hd95_mm": 1.4142135623730951,
+        "vol_pred_cm3": 3.628,
+        "vol_gt_cm3": 3.461,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.7905650596163816,
+        "hd95_mm": 1.0,
+        "vol_pred_cm3": 1.817,
+        "vol_gt_cm3": 2.041,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_050": {
+      "WT": {
+        "dice": 0.9265305180037173,
+        "hd95_mm": 2.449489742783178,
+        "vol_pred_cm3": 90.462,
+        "vol_gt_cm3": 82.78,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9621199900277171,
+        "hd95_mm": 1.4142135623730951,
+        "vol_pred_cm3": 68.345,
+        "vol_gt_cm3": 68.033,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.8239067380633646,
+        "hd95_mm": 1.4142135623730951,
+        "vol_pred_cm3": 39.34,
+        "vol_gt_cm3": 32.372,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_053": {
+      "WT": {
+        "dice": 0.9522488225668871,
+        "hd95_mm": 1.7320508075688772,
+        "vol_pred_cm3": 151.394,
+        "vol_gt_cm3": 149.897,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.8753339718707466,
+        "hd95_mm": 4.242640687119285,
+        "vol_pred_cm3": 18.204,
+        "vol_gt_cm3": 21.47,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.8382905288803167,
+        "hd95_mm": 1.4142135623730951,
+        "vol_pred_cm3": 10.627,
+        "vol_gt_cm3": 9.075,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_058": {
+      "WT": {
+        "dice": 0.7329939293188666,
+        "hd95_mm": 11.0,
+        "vol_pred_cm3": 110.473,
+        "vol_gt_cm3": 91.646,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.6154852959221236,
+        "hd95_mm": 65.06150935845248,
+        "vol_pred_cm3": 31.708,
+        "vol_gt_cm3": 17.19,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.6890631937250259,
+        "hd95_mm": 5.385164807134504,
+        "vol_pred_cm3": 6.806,
+        "vol_gt_cm3": 6.708,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_064": {
+      "WT": {
+        "dice": 0.8279282483866051,
+        "hd95_mm": 9.848857801796104,
+        "vol_pred_cm3": 100.975,
+        "vol_gt_cm3": 95.815,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9028665871897692,
+        "hd95_mm": 6.4031242374328485,
+        "vol_pred_cm3": 67.721,
+        "vol_gt_cm3": 79.911,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.7517135518776881,
+        "hd95_mm": 2.8284271247461903,
+        "vol_pred_cm3": 30.489,
+        "vol_gt_cm3": 35.31,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_072": {
+      "WT": {
+        "dice": 0.734089770205455,
+        "hd95_mm": 12.206555615733702,
+        "vol_pred_cm3": 134.315,
+        "vol_gt_cm3": 89.189,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9449441349475585,
+        "hd95_mm": 2.449489742783178,
+        "vol_pred_cm3": 47.978,
+        "vol_gt_cm3": 48.415,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.8841890126379242,
+        "hd95_mm": 2.449489742783178,
+        "vol_pred_cm3": 39.709,
+        "vol_gt_cm3": 37.598,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_080": {
+      "WT": {
+        "dice": 0.8948410491423995,
+        "hd95_mm": 2.8284271247461903,
+        "vol_pred_cm3": 46.438,
+        "vol_gt_cm3": 43.464,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.8509796160696615,
+        "hd95_mm": 3.605551275463989,
+        "vol_pred_cm3": 9.652,
+        "vol_gt_cm3": 10.56,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.8208999407933688,
+        "hd95_mm": 2.23606797749979,
+        "vol_pred_cm3": 6.824,
+        "vol_gt_cm3": 6.688,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_082": {
+      "WT": {
+        "dice": 0.6324555480531172,
+        "hd95_mm": 18.363003062718697,
+        "vol_pred_cm3": 16.557,
+        "vol_gt_cm3": 10.101,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9106707812246224,
+        "hd95_mm": 1.7320508075688772,
+        "vol_pred_cm3": 6.019,
+        "vol_gt_cm3": 6.295,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.8004223864836325,
+        "hd95_mm": 1.4142135623730951,
+        "vol_pred_cm3": 4.005,
+        "vol_gt_cm3": 4.518,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_102": {
+      "WT": {
+        "dice": 0.9187229660144182,
+        "hd95_mm": 2.23606797749979,
+        "vol_pred_cm3": 24.407,
+        "vol_gt_cm3": 24.143,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9173212812511209,
+        "hd95_mm": 2.8284271247461903,
+        "vol_pred_cm3": 13.084,
+        "vol_gt_cm3": 14.795,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.8012016522718738,
+        "hd95_mm": 3.0,
+        "vol_pred_cm3": 5.882,
+        "vol_gt_cm3": 7.433,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_111": {
+      "WT": {
+        "dice": 0.9276151725948287,
+        "hd95_mm": 2.0,
+        "vol_pred_cm3": 48.086,
+        "vol_gt_cm3": 43.342,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9577676064464018,
+        "hd95_mm": 1.4142135623730951,
+        "vol_pred_cm3": 26.048,
+        "vol_gt_cm3": 25.95,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.8972954467648065,
+        "hd95_mm": 1.0,
+        "vol_pred_cm3": 17.482,
+        "vol_gt_cm3": 17.57,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_112": {
+      "WT": {
+        "dice": 0.9556268962712944,
+        "hd95_mm": 1.4142135623730951,
+        "vol_pred_cm3": 181.318,
+        "vol_gt_cm3": 170.359,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9817158520937828,
+        "hd95_mm": 1.0,
+        "vol_pred_cm3": 68.706,
+        "vol_gt_cm3": 68.462,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.950967460507047,
+        "hd95_mm": 1.0,
+        "vol_pred_cm3": 48.111,
+        "vol_gt_cm3": 48.172,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_113": {
+      "WT": {
+        "dice": 0.9310603528319406,
+        "hd95_mm": 9.899494936611665,
+        "vol_pred_cm3": 143.57,
+        "vol_gt_cm3": 125.68,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.14560885853529157,
+        "hd95_mm": 20.346989949375804,
+        "vol_pred_cm3": 83.892,
+        "vol_gt_cm3": 6.597,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.7166457549142619,
+        "hd95_mm": 12.083045973594572,
+        "vol_pred_cm3": 5.313,
+        "vol_gt_cm3": 4.251,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_115": {
+      "WT": {
+        "dice": 0.9655792276964048,
+        "hd95_mm": 1.4142135623730951,
+        "vol_pred_cm3": 89.632,
+        "vol_gt_cm3": 90.608,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9765526302491283,
+        "hd95_mm": 1.0,
+        "vol_pred_cm3": 19.846,
+        "vol_gt_cm3": 19.732,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.9473759320703558,
+        "hd95_mm": 1.0,
+        "vol_pred_cm3": 13.867,
+        "vol_gt_cm3": 14.162,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_120": {
+      "WT": {
+        "dice": 0.9320685364656461,
+        "hd95_mm": 42.676105425234326,
+        "vol_pred_cm3": 139.177,
+        "vol_gt_cm3": 123.632,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9596072801370814,
+        "hd95_mm": 1.4142135623730951,
+        "vol_pred_cm3": 55.517,
+        "vol_gt_cm3": 52.448,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.859981846844695,
+        "hd95_mm": 1.0,
+        "vol_pred_cm3": 22.324,
+        "vol_gt_cm3": 19.542,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_126": {
+      "WT": {
+        "dice": 0.9004320502749411,
+        "hd95_mm": 3.3166247903554,
+        "vol_pred_cm3": 43.472,
+        "vol_gt_cm3": 38.0,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.896637728428222,
+        "hd95_mm": 3.3166247903554,
+        "vol_pred_cm3": 21.986,
+        "vol_gt_cm3": 19.712,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.8949547138099536,
+        "hd95_mm": 1.4142135623730951,
+        "vol_pred_cm3": 15.977,
+        "vol_gt_cm3": 16.152,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_136": {
+      "WT": {
+        "dice": 0.8495622222395789,
+        "hd95_mm": 9.273618495495704,
+        "vol_pred_cm3": 66.948,
+        "vol_gt_cm3": 61.085,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.8655742952603885,
+        "hd95_mm": 13.152946437965905,
+        "vol_pred_cm3": 23.792,
+        "vol_gt_cm3": 26.191,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.8224741011578306,
+        "hd95_mm": 17.549928774784245,
+        "vol_pred_cm3": 19.348,
+        "vol_gt_cm3": 21.677,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_141": {
+      "WT": {
+        "dice": 0.905135870777743,
+        "hd95_mm": 3.3166247903554,
+        "vol_pred_cm3": 23.207,
+        "vol_gt_cm3": 21.615,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.6699118757868233,
+        "hd95_mm": 5.385164807134504,
+        "vol_pred_cm3": 14.709,
+        "vol_gt_cm3": 9.121,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.0,
+        "hd95_mm": null,
+        "vol_pred_cm3": 0.0,
+        "vol_gt_cm3": 0.708,
+        "gt_empty": false,
+        "pred_empty": true
+      }
+    },
+    "BraTS20_Training_143": {
+      "WT": {
+        "dice": 0.9344315012305168,
+        "hd95_mm": 3.605551275463989,
+        "vol_pred_cm3": 156.964,
+        "vol_gt_cm3": 147.786,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9615422316614932,
+        "hd95_mm": 2.0,
+        "vol_pred_cm3": 120.743,
+        "vol_gt_cm3": 124.097,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.796423658872077,
+        "hd95_mm": 2.23606797749979,
+        "vol_pred_cm3": 52.684,
+        "vol_gt_cm3": 72.36,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_151": {
+      "WT": {
+        "dice": 0.9402182165946709,
+        "hd95_mm": 2.23606797749979,
+        "vol_pred_cm3": 160.043,
+        "vol_gt_cm3": 149.466,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9445584574688068,
+        "hd95_mm": 2.23606797749979,
+        "vol_pred_cm3": 64.765,
+        "vol_gt_cm3": 63.388,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.8746468081030602,
+        "hd95_mm": 2.0,
+        "vol_pred_cm3": 45.421,
+        "vol_gt_cm3": 38.103,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_173": {
+      "WT": {
+        "dice": 0.9024668329217245,
+        "hd95_mm": 3.605551275463989,
+        "vol_pred_cm3": 113.942,
+        "vol_gt_cm3": 134.271,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.8421478293521273,
+        "hd95_mm": 4.242640687119285,
+        "vol_pred_cm3": 29.524,
+        "vol_gt_cm3": 39.718,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.8315662327204402,
+        "hd95_mm": 2.23606797749979,
+        "vol_pred_cm3": 15.912,
+        "vol_gt_cm3": 13.892,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_175": {
+      "WT": {
+        "dice": 0.9297019559467682,
+        "hd95_mm": 3.0,
+        "vol_pred_cm3": 195.939,
+        "vol_gt_cm3": 186.689,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9101801131068895,
+        "hd95_mm": 5.0,
+        "vol_pred_cm3": 107.795,
+        "vol_gt_cm3": 95.022,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.8923683476133645,
+        "hd95_mm": 2.449489742783178,
+        "vol_pred_cm3": 89.408,
+        "vol_gt_cm3": 79.009,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_177": {
+      "WT": {
+        "dice": 0.6703495050046492,
+        "hd95_mm": 50.96371238232412,
+        "vol_pred_cm3": 23.614,
+        "vol_gt_cm3": 12.952,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.5512758786711603,
+        "hd95_mm": 9.433981132056603,
+        "vol_pred_cm3": 2.913,
+        "vol_gt_cm3": 1.241,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.59328,
+        "hd95_mm": 9.433981132056603,
+        "vol_pred_cm3": 2.088,
+        "vol_gt_cm3": 1.037,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_184": {
+      "WT": {
+        "dice": 0.8494140408868455,
+        "hd95_mm": 56.96490147450446,
+        "vol_pred_cm3": 157.21,
+        "vol_gt_cm3": 122.929,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9475951347245996,
+        "hd95_mm": 2.0,
+        "vol_pred_cm3": 45.714,
+        "vol_gt_cm3": 42.503,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.9171602864468217,
+        "hd95_mm": 1.4142135623730951,
+        "vol_pred_cm3": 29.617,
+        "vol_gt_cm3": 26.938,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_186": {
+      "WT": {
+        "dice": 0.9057814786278265,
+        "hd95_mm": 3.605551275463989,
+        "vol_pred_cm3": 153.097,
+        "vol_gt_cm3": 129.841,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9653069771337633,
+        "hd95_mm": 1.4142135623730951,
+        "vol_pred_cm3": 60.547,
+        "vol_gt_cm3": 58.843,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.9533953672540091,
+        "hd95_mm": 1.0,
+        "vol_pred_cm3": 50.936,
+        "vol_gt_cm3": 50.084,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_194": {
+      "WT": {
+        "dice": 0.9389952389418993,
+        "hd95_mm": 3.605551275463989,
+        "vol_pred_cm3": 102.852,
+        "vol_gt_cm3": 99.624,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.974900020028298,
+        "hd95_mm": 1.0,
+        "vol_pred_cm3": 76.791,
+        "vol_gt_cm3": 77.99,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.9249246815006957,
+        "hd95_mm": 1.0,
+        "vol_pred_cm3": 35.295,
+        "vol_gt_cm3": 38.724,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_195": {
+      "WT": {
+        "dice": 0.9196390877048295,
+        "hd95_mm": 3.1622776601683795,
+        "vol_pred_cm3": 51.118,
+        "vol_gt_cm3": 50.735,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9079355745042308,
+        "hd95_mm": 3.7416573867739413,
+        "vol_pred_cm3": 28.893,
+        "vol_gt_cm3": 32.325,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.8021641709476446,
+        "hd95_mm": 3.0,
+        "vol_pred_cm3": 15.412,
+        "vol_gt_cm3": 21.184,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_215": {
+      "WT": {
+        "dice": 0.923924700835403,
+        "hd95_mm": 2.23606797749979,
+        "vol_pred_cm3": 75.056,
+        "vol_gt_cm3": 66.672,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9343370266993712,
+        "hd95_mm": 2.23606797749979,
+        "vol_pred_cm3": 34.936,
+        "vol_gt_cm3": 36.002,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.8864803655922676,
+        "hd95_mm": 1.4142135623730951,
+        "vol_pred_cm3": 23.51,
+        "vol_gt_cm3": 25.944,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_217": {
+      "WT": {
+        "dice": 0.7046416478555305,
+        "hd95_mm": 80.17605531570074,
+        "vol_pred_cm3": 34.72,
+        "vol_gt_cm3": 21.984,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9242631513493347,
+        "hd95_mm": 1.7320508075688772,
+        "vol_pred_cm3": 12.244,
+        "vol_gt_cm3": 11.879,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.9360429014959074,
+        "hd95_mm": 1.0,
+        "vol_pred_cm3": 8.902,
+        "vol_gt_cm3": 8.813,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_230": {
+      "WT": {
+        "dice": 0.963584951390946,
+        "hd95_mm": 1.4142135623730951,
+        "vol_pred_cm3": 94.925,
+        "vol_gt_cm3": 90.74,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9708217736534966,
+        "hd95_mm": 1.0,
+        "vol_pred_cm3": 15.695,
+        "vol_gt_cm3": 15.664,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.9776566032717117,
+        "hd95_mm": 1.0,
+        "vol_pred_cm3": 14.986,
+        "vol_gt_cm3": 15.09,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_236": {
+      "WT": {
+        "dice": 0.8940096710845016,
+        "hd95_mm": 4.898979485566356,
+        "vol_pred_cm3": 174.821,
+        "vol_gt_cm3": 169.918,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.7224447537255169,
+        "hd95_mm": 7.54983443527075,
+        "vol_pred_cm3": 60.328,
+        "vol_gt_cm3": 57.508,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.6192546836266103,
+        "hd95_mm": 4.47213595499958,
+        "vol_pred_cm3": 26.639,
+        "vol_gt_cm3": 47.182,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_259": {
+      "WT": {
+        "dice": 0.963260686373325,
+        "hd95_mm": 2.0,
+        "vol_pred_cm3": 122.77,
+        "vol_gt_cm3": 119.314,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.2818953757653304,
+        "hd95_mm": 24.880715038585844,
+        "vol_pred_cm3": 81.017,
+        "vol_gt_cm3": 13.55,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.841014648088603,
+        "hd95_mm": 3.0,
+        "vol_pred_cm3": 14.234,
+        "vol_gt_cm3": 10.957,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_275": {
+      "WT": {
+        "dice": 0.3943394339433943,
+        "hd95_mm": 61.78956220017522,
+        "vol_pred_cm3": 85.288,
+        "vol_gt_cm3": 34.7,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.04343784331953013,
+        "hd95_mm": 30.045772186049366,
+        "vol_pred_cm3": 1.276,
+        "vol_gt_cm3": 10.557,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 1.0,
+        "hd95_mm": 0.0,
+        "vol_pred_cm3": 0.0,
+        "vol_gt_cm3": 0.0,
+        "gt_empty": true,
+        "pred_empty": true
+      }
+    },
+    "BraTS20_Training_280": {
+      "WT": {
+        "dice": 0.6962468393726436,
+        "hd95_mm": 98.14861179197204,
+        "vol_pred_cm3": 71.896,
+        "vol_gt_cm3": 39.237,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.05745935322494193,
+        "hd95_mm": 22.825424421026653,
+        "vol_pred_cm3": 27.159,
+        "vol_gt_cm3": 0.826,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.3990626046200201,
+        "hd95_mm": 26.985155921493654,
+        "vol_pred_cm3": 2.296,
+        "vol_gt_cm3": 0.691,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_283": {
+      "WT": {
+        "dice": 0.9308231622817372,
+        "hd95_mm": 2.0,
+        "vol_pred_cm3": 50.981,
+        "vol_gt_cm3": 46.436,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.5942203837757095,
+        "hd95_mm": 9.082909358640858,
+        "vol_pred_cm3": 23.384,
+        "vol_gt_cm3": 11.428,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.8052336809578988,
+        "hd95_mm": 3.1622776601683795,
+        "vol_pred_cm3": 9.432,
+        "vol_gt_cm3": 11.28,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_288": {
+      "WT": {
+        "dice": 0.6701608076093135,
+        "hd95_mm": 88.05367676604838,
+        "vol_pred_cm3": 121.808,
+        "vol_gt_cm3": 77.001,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.7036758807726098,
+        "hd95_mm": 85.37564055396598,
+        "vol_pred_cm3": 41.383,
+        "vol_gt_cm3": 37.156,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.8799053441135871,
+        "hd95_mm": 1.4142135623730951,
+        "vol_pred_cm3": 17.214,
+        "vol_gt_cm3": 18.283,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_296": {
+      "WT": {
+        "dice": 0.9584332605239305,
+        "hd95_mm": 2.23606797749979,
+        "vol_pred_cm3": 174.39,
+        "vol_gt_cm3": 162.105,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.8152989389356053,
+        "hd95_mm": 6.082762530298219,
+        "vol_pred_cm3": 126.864,
+        "vol_gt_cm3": 89.334,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.5340175467637809,
+        "hd95_mm": 7.0710678118654755,
+        "vol_pred_cm3": 6.988,
+        "vol_gt_cm3": 17.176,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_302": {
+      "WT": {
+        "dice": 0.8881158590413476,
+        "hd95_mm": 5.0990195135927845,
+        "vol_pred_cm3": 93.948,
+        "vol_gt_cm3": 115.617,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.8638157497516288,
+        "hd95_mm": 5.744562646538029,
+        "vol_pred_cm3": 79.764,
+        "vol_gt_cm3": 102.423,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.6549423893268648,
+        "hd95_mm": 4.825982181556256,
+        "vol_pred_cm3": 4.434,
+        "vol_gt_cm3": 2.162,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_303": {
+      "WT": {
+        "dice": 0.844850892438412,
+        "hd95_mm": 4.58257569495584,
+        "vol_pred_cm3": 36.647,
+        "vol_gt_cm3": 35.851,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.6428456526984637,
+        "hd95_mm": 14.142135623730951,
+        "vol_pred_cm3": 24.534,
+        "vol_gt_cm3": 25.198,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.0,
+        "hd95_mm": null,
+        "vol_pred_cm3": 0.0,
+        "vol_gt_cm3": 1.324,
+        "gt_empty": false,
+        "pred_empty": true
+      }
+    },
+    "BraTS20_Training_309": {
+      "WT": {
+        "dice": 0.8807226602540115,
+        "hd95_mm": 30.165377288264963,
+        "vol_pred_cm3": 150.034,
+        "vol_gt_cm3": 157.275,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.8040002772047103,
+        "hd95_mm": 11.870116288813355,
+        "vol_pred_cm3": 82.029,
+        "vol_gt_cm3": 105.558,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.5202151657123026,
+        "hd95_mm": 18.23320635296132,
+        "vol_pred_cm3": 3.787,
+        "vol_gt_cm3": 1.976,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_310": {
+      "WT": {
+        "dice": 0.9490746828673873,
+        "hd95_mm": 2.8284271247461903,
+        "vol_pred_cm3": 166.84,
+        "vol_gt_cm3": 175.367,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.8718089046363178,
+        "hd95_mm": 4.47213595499958,
+        "vol_pred_cm3": 117.967,
+        "vol_gt_cm3": 93.99,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 1.0,
+        "hd95_mm": 0.0,
+        "vol_pred_cm3": 0.0,
+        "vol_gt_cm3": 0.0,
+        "gt_empty": true,
+        "pred_empty": true
+      }
+    },
+    "BraTS20_Training_328": {
+      "WT": {
+        "dice": 0.9152104709267882,
+        "hd95_mm": 6.782329983125268,
+        "vol_pred_cm3": 325.224,
+        "vol_gt_cm3": 361.783,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.6920265857937974,
+        "hd95_mm": 12.409673645990857,
+        "vol_pred_cm3": 154.056,
+        "vol_gt_cm3": 190.188,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.0,
+        "hd95_mm": null,
+        "vol_pred_cm3": 0.0,
+        "vol_gt_cm3": 1.036,
+        "gt_empty": false,
+        "pred_empty": true
+      }
+    },
+    "BraTS20_Training_333": {
+      "WT": {
+        "dice": 0.9627148172843224,
+        "hd95_mm": 2.449489742783178,
+        "vol_pred_cm3": 183.258,
+        "vol_gt_cm3": 188.686,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.8285377988348286,
+        "hd95_mm": 11.575836902790225,
+        "vol_pred_cm3": 125.942,
+        "vol_gt_cm3": 177.361,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.0,
+        "hd95_mm": null,
+        "vol_pred_cm3": 0.0,
+        "vol_gt_cm3": 8.755,
+        "gt_empty": false,
+        "pred_empty": true
+      }
+    },
+    "BraTS20_Training_340": {
+      "WT": {
+        "dice": 0.7466517911755063,
+        "hd95_mm": 38.28837943815329,
+        "vol_pred_cm3": 126.623,
+        "vol_gt_cm3": 77.74,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9537486240776224,
+        "hd95_mm": 2.449489742783178,
+        "vol_pred_cm3": 50.791,
+        "vol_gt_cm3": 47.325,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.9523427985385552,
+        "hd95_mm": 1.0,
+        "vol_pred_cm3": 31.474,
+        "vol_gt_cm3": 30.93,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_347": {
+      "WT": {
+        "dice": 0.9638810384201454,
+        "hd95_mm": 1.4142135623730951,
+        "vol_pred_cm3": 116.964,
+        "vol_gt_cm3": 111.614,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9614919232863453,
+        "hd95_mm": 1.4142135623730951,
+        "vol_pred_cm3": 33.575,
+        "vol_gt_cm3": 32.541,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.9498521513487418,
+        "hd95_mm": 1.0,
+        "vol_pred_cm3": 24.831,
+        "vol_gt_cm3": 24.882,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_354": {
+      "WT": {
+        "dice": 0.8639168870779422,
+        "hd95_mm": 55.17245689653489,
+        "vol_pred_cm3": 207.404,
+        "vol_gt_cm3": 170.299,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9639253046433082,
+        "hd95_mm": 2.0,
+        "vol_pred_cm3": 96.737,
+        "vol_gt_cm3": 98.081,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.9214952150035556,
+        "hd95_mm": 1.0,
+        "vol_pred_cm3": 56.489,
+        "vol_gt_cm3": 60.23,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_357": {
+      "WT": {
+        "dice": 0.8057062487442235,
+        "hd95_mm": 62.30248747766152,
+        "vol_pred_cm3": 84.968,
+        "vol_gt_cm3": 59.365,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.7083928936083317,
+        "hd95_mm": 10.295630140987,
+        "vol_pred_cm3": 43.793,
+        "vol_gt_cm3": 24.765,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.8036716926376885,
+        "hd95_mm": 6.0,
+        "vol_pred_cm3": 16.994,
+        "vol_gt_cm3": 14.708,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_360": {
+      "WT": {
+        "dice": 0.8063525648707957,
+        "hd95_mm": 37.75049438505099,
+        "vol_pred_cm3": 143.469,
+        "vol_gt_cm3": 98.512,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.9102013676252083,
+        "hd95_mm": 41.15823125451335,
+        "vol_pred_cm3": 65.294,
+        "vol_gt_cm3": 56.523,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.8974510706379994,
+        "hd95_mm": 37.48332962798263,
+        "vol_pred_cm3": 47.49,
+        "vol_gt_cm3": 43.764,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    },
+    "BraTS20_Training_362": {
+      "WT": {
+        "dice": 0.9687223220386163,
+        "hd95_mm": 1.7320508075688772,
+        "vol_pred_cm3": 157.755,
+        "vol_gt_cm3": 158.381,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "TC": {
+        "dice": 0.93430340755952,
+        "hd95_mm": 3.0,
+        "vol_pred_cm3": 64.738,
+        "vol_gt_cm3": 59.926,
+        "gt_empty": false,
+        "pred_empty": false
+      },
+      "ET": {
+        "dice": 0.8988976458415829,
+        "hd95_mm": 1.4142135623730951,
+        "vol_pred_cm3": 39.158,
+        "vol_gt_cm3": 39.129,
+        "gt_empty": false,
+        "pred_empty": false
+      }
+    }
+  },
+  "elapsed_s": 902.2
+}

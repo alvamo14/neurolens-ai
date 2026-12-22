@@ -56,3 +56,26 @@ Comprobación sobre los 8 casos demo con la primera versión de los casos (voxel
 - El umbral de tamaño de ET se ajustó con 55 pacientes y su efecto en test es inconcluyente.
 - Los valores de validación y test difieren por tamaño de muestra, sin señal de fuga.
 - Los casos demo se eligieron por tamaño de tumor sobre el test (estratificado, sin mirar el rendimiento) y no son representativos de la distribución de errores.
+
+## Variabilidad entre semillas
+
+Se entrenaron dos semillas adicionales (1 y 2) con el mismo script, la misma partición de pacientes (`split_seed` fijo; el kernel de evaluación comprueba que los tres conjuntos coinciden con los publicados) y la misma configuración de inferencia fijada antes (promedio de 4 pasadas con flips, ET mínimo de 1500 vóxeles). Cada una se evaluó en test una sola vez. Datos en `reports/metrics_seed1.json`, `reports/metrics_seed2.json` y `reports/seeds_summary.json`.
+
+Mejor época y Dice de validación (media): semilla 42, época 45, 0.834; semilla 1, época 42, 0.815; semilla 2, época 57, 0.832.
+
+| Métrica | Semilla 42 | Semilla 1 | Semilla 2 | Media ± desviación |
+|---|---|---|---|---|
+| Dice WT | 0.876 | 0.867 | 0.870 | 0.871 ± 0.004 |
+| Dice TC | 0.800 | 0.808 | 0.816 | 0.808 ± 0.008 |
+| Dice ET (pacientes con ET) | 0.717 | 0.738 | 0.753 | 0.736 ± 0.018 |
+| Dice ET (todos los pacientes) | 0.727 | 0.730 | 0.761 | 0.739 ± 0.019 |
+| HD95 mediana WT (mm) | 4.3 | 4.8 | 3.6 | 4.2 ± 0.6 |
+| HD95 mediana TC (mm) | 4.2 | 3.8 | 3.9 | 4.0 ± 0.2 |
+| HD95 mediana ET (mm) | 2.2 | 2.0 | 2.0 | 2.1 ± 0.1 |
+| Correlación de volumen WT | 0.961 | 0.954 | 0.960 | 0.959 ± 0.004 |
+| Correlación de volumen TC | 0.890 | 0.850 | 0.887 | 0.876 ± 0.022 |
+| Correlación de volumen ET | 0.902 | 0.919 | 0.954 | 0.925 ± 0.027 |
+
+- **Lectura:** WT y TC son muy estables (desviación de 0.004 a 0.008). ET varía más (0.018), como era de esperar en la región más pequeña. La semilla 42, la que se publicó primero, es la más baja en ET, así que no es un resultado favorecido por la semilla.
+- **Falsos positivos sobre pacientes sin ET:** 0 en las semillas 42 y 2, y 1 en la semilla 1 (de 2 pacientes sin ET).
+- **Límites:** con 3 semillas la desviación estándar es una estimación gruesa. Todas se evalúan sobre los mismos 56 pacientes, por lo que no recogen la variabilidad por la elección del conjunto de test. No hay validación cruzada ni conjunto externo.
