@@ -42,7 +42,7 @@ Casos borde (reportados siempre):
 Las cifras principales (`dice_present`, `hd95_present_mm`) usan solo pacientes con región presente en el GT. `dice_all` aplica la convención a todos. Se informan `n_gt_empty` y `n_false_positive_on_empty_gt` por región, de modo que un ET ausente nunca infla ni se esconde en la media.
 
 ## Limitaciones
-- Un único conjunto de datos y una sola partición: sin validación cruzada ni validación externa; el IC95 % refleja variabilidad entre pacientes del test, no entre semillas.
+- Un único conjunto de entrenamiento y una sola partición: sin validación cruzada. La validación externa se limita a BraTS-Africa ([EXTERNAL_VALIDATION.md](EXTERNAL_VALIDATION.md)). El IC95 % refleja variabilidad entre pacientes del test, no entre semillas.
 - Modelo ligero optimizado para una T4; no pretende igualar a nnU-Net/ensembles de la competición.
 - Casos demo recortados alrededor del tumor solo para visualización; las métricas guardadas son del volumen completo.
 - Sin evaluación de robustez a otros escáneres, protocolos o patologías.

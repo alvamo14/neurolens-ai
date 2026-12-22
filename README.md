@@ -42,6 +42,16 @@ Test set de BraTS 2020: 56 pacientes (15 %), evaluado **una sola vez por configu
 
 La desviación es entre semillas de entrenamiento sobre los mismos 56 pacientes de test; no incluye la incertidumbre por la muestra de pacientes (para eso están los IC95 % de arriba). La semilla publicada (42) es la más baja en ET.
 
+**Validación externa (BraTS-Africa, 95 gliomas, centros de Nigeria).** Mismos pesos y misma configuración, sin reentrenar; protocolo publicado antes de ejecutar. Media de 3 semillas:
+
+| Región | Dice interno | Dice externo | HD95 mediana externa (mm) |
+|---|---|---|---|
+| WT | 0.871 | 0.864 | 4.9 |
+| TC | 0.808 | 0.731 | 7.6 |
+| ET | 0.736 | 0.738 | 3.6 |
+
+WT y ET se mantienen; TC cae y el volumen estimado es menos fiable fuera de BraTS 2020. Detalle en [docs/EXTERNAL_VALIDATION.md](docs/EXTERNAL_VALIDATION.md).
+
 Detalle, comparación pareada y limitaciones en [docs/RESULTS.md](docs/RESULTS.md); dónde y por qué falla el modelo, en [docs/ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md). Datos crudos en `reports/` (`metrics.json`, `metrics_baseline.json`, `val_sweep*.json`).
 
 ## Arquitectura del pipeline

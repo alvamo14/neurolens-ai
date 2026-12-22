@@ -52,7 +52,7 @@ Comprobación sobre los 8 casos demo con la primera versión de los casos (voxel
 
 ## Limitaciones
 - Una sola partición y una sola semilla: el IC95 % mide la variabilidad entre pacientes, no entre ejecuciones.
-- Un único conjunto de datos, sin validación externa.
+- Un único conjunto de entrenamiento; la única validación externa es BraTS-Africa ([EXTERNAL_VALIDATION.md](EXTERNAL_VALIDATION.md)).
 - El umbral de tamaño de ET se ajustó con 55 pacientes y su efecto en test es inconcluyente.
 - Los valores de validación y test difieren por tamaño de muestra, sin señal de fuga.
 - Los casos demo se eligieron por tamaño de tumor sobre el test (estratificado, sin mirar el rendimiento) y no son representativos de la distribución de errores.
@@ -78,4 +78,4 @@ Mejor época y Dice de validación (media): semilla 42, época 45, 0.834; semill
 
 - **Lectura:** WT y TC son muy estables (desviación de 0.004 a 0.008). ET varía más (0.018), como era de esperar en la región más pequeña. La semilla 42, la que se publicó primero, es la más baja en ET, así que no es un resultado favorecido por la semilla.
 - **Falsos positivos sobre pacientes sin ET:** 0 en las semillas 42 y 2, y 1 en la semilla 1 (de 2 pacientes sin ET).
-- **Límites:** con 3 semillas la desviación estándar es una estimación gruesa. Todas se evalúan sobre los mismos 56 pacientes, por lo que no recogen la variabilidad por la elección del conjunto de test. No hay validación cruzada ni conjunto externo.
+- **Límites:** con 3 semillas la desviación estándar es una estimación gruesa. Todas se evalúan sobre los mismos 56 pacientes, por lo que no recogen la variabilidad por la elección del conjunto de test. No hay validación cruzada.

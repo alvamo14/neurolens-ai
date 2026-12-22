@@ -1,0 +1,5217 @@
+{
+  "dataset": "BraTS-Africa (glioma)",
+  "n_patients": 95,
+  "weights_meta": {
+    "epoch": 45,
+    "val_dice_mean": 0.8343071937561035,
+    "seed": 42,
+    "modalities": [
+      "flair",
+      "t1ce",
+      "t1",
+      "t2"
+    ],
+    "regions": [
+      "WT",
+      "TC",
+      "ET"
+    ],
+    "init_filters": 16,
+    "ema": true
+  },
+  "inference": {
+    "enforce_hierarchy": false,
+    "et_min_voxels": 1500,
+    "overlap": 0.5,
+    "roi_size": [
+      128,
+      128,
+      128
+    ],
+    "sw_batch_size": 2,
+    "threshold": 0.5,
+    "tta_flips": true
+  },
+  "variants": {
+    "final": {
+      "summary": {
+        "WT": {
+          "n_patients": 95,
+          "n_gt_empty": 0,
+          "n_false_positive_on_empty_gt": 0,
+          "dice_present": {
+            "n": 95,
+            "mean": 0.8615971127357834,
+            "median": 0.9246239398959991,
+            "std": 0.1890404148707327,
+            "ci_low": 0.820101550627678,
+            "ci_high": 0.896043110101152
+          },
+          "dice_all": {
+            "n": 95,
+            "mean": 0.8615971127357834,
+            "median": 0.9246239398959991,
+            "std": 0.1890404148707327,
+            "ci_low": 0.820101550627678,
+            "ci_high": 0.896043110101152
+          },
+          "hd95_present_mm": {
+            "n": 95,
+            "mean": 13.276078019021309,
+            "median": 4.58257569495584,
+            "std": 21.181454391047954,
+            "ci_low": 9.359519409196384,
+            "ci_high": 17.919745500293903
+          },
+          "volume_abs_error_cm3": {
+            "n": 95,
+            "mean": 22.603873684210527,
+            "median": 8.34299999999999,
+            "std": 74.08083333854184,
+            "ci_low": 12.148376315789474,
+            "ci_high": 40.02098157894737
+          },
+          "volume_pearson_r": 0.7020226299006607
+        },
+        "TC": {
+          "n_patients": 95,
+          "n_gt_empty": 0,
+          "n_false_positive_on_empty_gt": 0,
+          "dice_present": {
+            "n": 95,
+            "mean": 0.7048749024088182,
+            "median": 0.8524166417706885,
+            "std": 0.30465899850549416,
+            "ci_low": 0.6426742288124078,
+            "ci_high": 0.7638925882289676
+          },
+          "dice_all": {
+            "n": 95,
+            "mean": 0.7048749024088182,
+            "median": 0.8524166417706885,
+            "std": 0.30465899850549416,
+            "ci_low": 0.6426742288124078,
+            "ci_high": 0.7638925882289676
+          },
+          "hd95_present_mm": {
+            "n": 92,
+            "mean": 16.067454616487563,
+            "median": 7.874007874011811,
+            "std": 21.92122312562077,
+            "ci_low": 11.950697789343465,
+            "ci_high": 20.914643516043576
+          },
+          "volume_abs_error_cm3": {
+            "n": 95,
+            "mean": 26.974242105263155,
+            "median": 10.097999999999999,
+            "std": 61.6042774405534,
+            "ci_low": 17.263357894736842,
+            "ci_high": 41.490525000000005
+          },
+          "volume_pearson_r": 0.48931012610215757
+        },
+        "ET": {
+          "n_patients": 95,
+          "n_gt_empty": 0,
+          "n_false_positive_on_empty_gt": 0,
+          "dice_present": {
+            "n": 95,
+            "mean": 0.7149907792291733,
+            "median": 0.8047717366368433,
+            "std": 0.24884692064615763,
+            "ci_low": 0.6640667060216559,
+            "ci_high": 0.7627388104548881
+          },
+          "dice_all": {
+            "n": 95,
+            "mean": 0.7149907792291733,
+            "median": 0.8047717366368433,
+            "std": 0.24884692064615763,
+            "ci_low": 0.6640667060216559,
+            "ci_high": 0.7627388104548881
+          },
+          "hd95_present_mm": {
+            "n": 88,
+            "mean": 6.876545165790083,
+            "median": 3.6736043311189652,
+            "std": 10.122496660918113,
+            "ci_low": 5.154893754273902,
+            "ci_high": 9.354381198046598
+          },
+          "volume_abs_error_cm3": {
+            "n": 95,
+            "mean": 13.167968421052633,
+            "median": 6.697000000000001,
+            "std": 17.206820834880364,
+            "ci_low": 9.850265526315793,
+            "ci_high": 16.897384210526315
+          },
+          "volume_pearson_r": 0.8674561263762981
+        }
+      },
+      "per_patient": {
+        "BraTS-SSA-00002-000": {
+          "WT": {
+            "dice": 0.9468131354446652,
+            "hd95_mm": 2.449489742783178,
+            "vol_pred_cm3": 209.389,
+            "vol_gt_cm3": 218.461,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.5933052561080845,
+            "hd95_mm": 22.20360331117452,
+            "vol_pred_cm3": 49.516,
+            "vol_gt_cm3": 28.127,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7023643537334243,
+            "hd95_mm": 4.538399798973175,
+            "vol_pred_cm3": 12.185,
+            "vol_gt_cm3": 21.524,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00007-000": {
+          "WT": {
+            "dice": 0.9232156615535476,
+            "hd95_mm": 8.608118144122718,
+            "vol_pred_cm3": 275.306,
+            "vol_gt_cm3": 295.774,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9456797437653898,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 104.24,
+            "vol_gt_cm3": 111.812,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7911175860318301,
+            "hd95_mm": 3.4641016151377544,
+            "vol_pred_cm3": 53.828,
+            "vol_gt_cm3": 82.081,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00008-000": {
+          "WT": {
+            "dice": 0.9567551446465852,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 97.829,
+            "vol_gt_cm3": 93.292,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8556804932513883,
+            "hd95_mm": 5.0,
+            "vol_pred_cm3": 55.857,
+            "vol_gt_cm3": 45.349,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8517381157106007,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 22.83,
+            "vol_gt_cm3": 26.016,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00010-000": {
+          "WT": {
+            "dice": 0.9388785832507739,
+            "hd95_mm": 3.1622776601683795,
+            "vol_pred_cm3": 176.546,
+            "vol_gt_cm3": 163.613,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9246337060976717,
+            "hd95_mm": 3.605551275463989,
+            "vol_pred_cm3": 104.657,
+            "vol_gt_cm3": 93.681,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8116497725928494,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 45.627,
+            "vol_gt_cm3": 52.435,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00011-000": {
+          "WT": {
+            "dice": 0.9625392270285807,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 213.402,
+            "vol_gt_cm3": 207.545,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.740415779552759,
+            "hd95_mm": 16.0312195418814,
+            "vol_pred_cm3": 90.318,
+            "vol_gt_cm3": 57.164,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7954941448194821,
+            "hd95_mm": 3.605551275463989,
+            "vol_pred_cm3": 21.001,
+            "vol_gt_cm3": 28.357,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00012-000": {
+          "WT": {
+            "dice": 0.9619801412194772,
+            "hd95_mm": 2.0,
+            "vol_pred_cm3": 149.929,
+            "vol_gt_cm3": 149.888,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9417675268326102,
+            "hd95_mm": 8.218824935521985,
+            "vol_pred_cm3": 34.496,
+            "vol_gt_cm3": 35.568,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8368630471056347,
+            "hd95_mm": 3.0,
+            "vol_pred_cm3": 20.473,
+            "vol_gt_cm3": 26.273,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00014-000": {
+          "WT": {
+            "dice": 0.9577485137828317,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 115.048,
+            "vol_gt_cm3": 120.281,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.7983442199605043,
+            "hd95_mm": 5.830951894845301,
+            "vol_pred_cm3": 15.688,
+            "vol_gt_cm3": 10.644,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8496822326609561,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 6.531,
+            "vol_gt_cm3": 7.945,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00015-000": {
+          "WT": {
+            "dice": 0.936037628605249,
+            "hd95_mm": 5.0,
+            "vol_pred_cm3": 372.667,
+            "vol_gt_cm3": 394.409,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8770331580950813,
+            "hd95_mm": 7.874007874011811,
+            "vol_pred_cm3": 194.088,
+            "vol_gt_cm3": 194.716,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.5739204695151311,
+            "hd95_mm": 9.695359714832659,
+            "vol_pred_cm3": 37.287,
+            "vol_gt_cm3": 72.784,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00025-000": {
+          "WT": {
+            "dice": 0.9607479074844136,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 249.959,
+            "vol_gt_cm3": 255.772,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.7470817374936275,
+            "hd95_mm": 12.36931687685298,
+            "vol_pred_cm3": 116.083,
+            "vol_gt_cm3": 189.921,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.6297563995193534,
+            "hd95_mm": 12.0,
+            "vol_pred_cm3": 34.91,
+            "vol_gt_cm3": 74.942,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00026-000": {
+          "WT": {
+            "dice": 0.8979737255929761,
+            "hd95_mm": 4.358898943540674,
+            "vol_pred_cm3": 120.004,
+            "vol_gt_cm3": 124.188,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8835631376160128,
+            "hd95_mm": 12.8568924230831,
+            "vol_pred_cm3": 19.916,
+            "vol_gt_cm3": 21.351,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8365202712535289,
+            "hd95_mm": 3.3166247903554,
+            "vol_pred_cm3": 14.936,
+            "vol_gt_cm3": 19.423,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00028-000": {
+          "WT": {
+            "dice": 0.9608361464863867,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 167.149,
+            "vol_gt_cm3": 168.773,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8623263241024395,
+            "hd95_mm": 7.54983443527075,
+            "vol_pred_cm3": 99.771,
+            "vol_gt_cm3": 130.687,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7419498253413782,
+            "hd95_mm": 9.539392014169456,
+            "vol_pred_cm3": 17.597,
+            "vol_gt_cm3": 29.638,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00037-000": {
+          "WT": {
+            "dice": 0.8469668859279249,
+            "hd95_mm": 10.770329614269007,
+            "vol_pred_cm3": 39.293,
+            "vol_gt_cm3": 31.855,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.23013284167730347,
+            "hd95_mm": 21.213203435596427,
+            "vol_pred_cm3": 18.716,
+            "vol_gt_cm3": 2.437,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9260113183818905,
+            "hd95_mm": 1.7320508075688772,
+            "vol_pred_cm3": 2.486,
+            "vol_gt_cm3": 2.285,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00041-000": {
+          "WT": {
+            "dice": 0.9246239398959991,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 59.633,
+            "vol_gt_cm3": 62.289,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.46792433563934344,
+            "hd95_mm": 17.378147196982766,
+            "vol_pred_cm3": 29.716,
+            "vol_gt_cm3": 9.457,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8258964143426295,
+            "hd95_mm": 9.695359714832659,
+            "vol_pred_cm3": 7.352,
+            "vol_gt_cm3": 7.708,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00044-000": {
+          "WT": {
+            "dice": 0.9100056450158003,
+            "hd95_mm": 4.123105625617661,
+            "vol_pred_cm3": 179.781,
+            "vol_gt_cm3": 163.885,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.44976560087583867,
+            "hd95_mm": 21.095023109728988,
+            "vol_pred_cm3": 108.868,
+            "vol_gt_cm3": 33.624,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8074376452665091,
+            "hd95_mm": 9.997493718553347,
+            "vol_pred_cm3": 27.117,
+            "vol_gt_cm3": 24.082,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00046-000": {
+          "WT": {
+            "dice": 0.9341574924106653,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 72.257,
+            "vol_gt_cm3": 64.448,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.027311832851582948,
+            "hd95_mm": 30.083217912982647,
+            "vol_pred_cm3": 43.273,
+            "vol_gt_cm3": 0.664,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.13746145940390544,
+            "hd95_mm": 24.041630560342615,
+            "vol_pred_cm3": 7.12,
+            "vol_gt_cm3": 0.664,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00047-000": {
+          "WT": {
+            "dice": 0.8432522709682675,
+            "hd95_mm": 4.898979485566356,
+            "vol_pred_cm3": 26.68,
+            "vol_gt_cm3": 22.418,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9215391419725785,
+            "hd95_mm": 1.7320508075688772,
+            "vol_pred_cm3": 11.038,
+            "vol_gt_cm3": 11.572,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8482204362801378,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 7.966,
+            "vol_gt_cm3": 9.454,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00049-000": {
+          "WT": {
+            "dice": 0.9494329827116919,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 110.776,
+            "vol_gt_cm3": 103.415,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9040026973652522,
+            "hd95_mm": 5.0,
+            "vol_pred_cm3": 44.101,
+            "vol_gt_cm3": 38.943,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8791409413795392,
+            "hd95_mm": 2.0,
+            "vol_pred_cm3": 28.298,
+            "vol_gt_cm3": 31.954,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00050-000": {
+          "WT": {
+            "dice": 0.9207765342849771,
+            "hd95_mm": 3.1622776601683795,
+            "vol_pred_cm3": 120.46,
+            "vol_gt_cm3": 108.197,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.09155665926022742,
+            "hd95_mm": 34.0,
+            "vol_pred_cm3": 57.786,
+            "vol_gt_cm3": 3.422,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7238677622778521,
+            "hd95_mm": 7.602585371745274,
+            "vol_pred_cm3": 1.922,
+            "vol_gt_cm3": 3.311,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00051-000": {
+          "WT": {
+            "dice": 0.9259620782610015,
+            "hd95_mm": 3.0,
+            "vol_pred_cm3": 105.164,
+            "vol_gt_cm3": 92.559,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.34158314089155956,
+            "hd95_mm": 17.11724276862369,
+            "vol_pred_cm3": 68.005,
+            "vol_gt_cm3": 14.704,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7975983567704219,
+            "hd95_mm": 9.695359714832659,
+            "vol_pred_cm3": 17.528,
+            "vol_gt_cm3": 14.117,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00055-000": {
+          "WT": {
+            "dice": 0.9343546547545502,
+            "hd95_mm": 3.1622776601683795,
+            "vol_pred_cm3": 173.997,
+            "vol_gt_cm3": 162.691,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.6799736183874862,
+            "hd95_mm": 17.001469318296298,
+            "vol_pred_cm3": 52.666,
+            "vol_gt_cm3": 27.693,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8686299081035923,
+            "hd95_mm": 8.0,
+            "vol_pred_cm3": 31.457,
+            "vol_gt_cm3": 25.999,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00056-000": {
+          "WT": {
+            "dice": 0.9218875301436908,
+            "hd95_mm": 4.0,
+            "vol_pred_cm3": 186.117,
+            "vol_gt_cm3": 164.288,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.939656165804246,
+            "hd95_mm": 3.605551275463989,
+            "vol_pred_cm3": 90.067,
+            "vol_gt_cm3": 92.172,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.744234494709072,
+            "hd95_mm": 4.123105625617661,
+            "vol_pred_cm3": 39.173,
+            "vol_gt_cm3": 63.55,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00057-000": {
+          "WT": {
+            "dice": 0.9552600835909075,
+            "hd95_mm": 3.0,
+            "vol_pred_cm3": 311.614,
+            "vol_gt_cm3": 316.684,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8944940085716785,
+            "hd95_mm": 5.0,
+            "vol_pred_cm3": 137.09,
+            "vol_gt_cm3": 137.302,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7759328259505869,
+            "hd95_mm": 4.898979485566356,
+            "vol_pred_cm3": 52.076,
+            "vol_gt_cm3": 80.237,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00068-000": {
+          "WT": {
+            "dice": 0.9389733257819826,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 55.308,
+            "vol_gt_cm3": 52.399,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.5704443298209417,
+            "hd95_mm": 12.68857754044952,
+            "vol_pred_cm3": 37.906,
+            "vol_gt_cm3": 16.378,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7974467019900705,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 10.25,
+            "vol_gt_cm3": 13.719,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00074-000": {
+          "WT": {
+            "dice": 0.8671620433425857,
+            "hd95_mm": 36.51711863127836,
+            "vol_pred_cm3": 61.432,
+            "vol_gt_cm3": 54.574,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8519649648496024,
+            "hd95_mm": 3.605551275463989,
+            "vol_pred_cm3": 16.543,
+            "vol_gt_cm3": 18.165,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7049457575382585,
+            "hd95_mm": 3.605551275463989,
+            "vol_pred_cm3": 8.773,
+            "vol_gt_cm3": 15.47,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00076-000": {
+          "WT": {
+            "dice": 0.8501680051473918,
+            "hd95_mm": 13.379088160259652,
+            "vol_pred_cm3": 189.216,
+            "vol_gt_cm3": 230.414,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.3947722301730889,
+            "hd95_mm": 19.676125577508877,
+            "vol_pred_cm3": 127.014,
+            "vol_gt_cm3": 58.151,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.6542740459090269,
+            "hd95_mm": 19.4164878389476,
+            "vol_pred_cm3": 36.031,
+            "vol_gt_cm3": 56.282,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00078-000": {
+          "WT": {
+            "dice": 0.9558744398433795,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 228.784,
+            "vol_gt_cm3": 241.397,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.975834426955773,
+            "hd95_mm": 1.0,
+            "vol_pred_cm3": 59.14,
+            "vol_gt_cm3": 60.493,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9264372649333052,
+            "hd95_mm": 1.4142135623730951,
+            "vol_pred_cm3": 40.93,
+            "vol_gt_cm3": 44.684,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00080-000": {
+          "WT": {
+            "dice": 0.9374079910043869,
+            "hd95_mm": 3.0,
+            "vol_pred_cm3": 69.872,
+            "vol_gt_cm3": 65.305,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.976673554233364,
+            "hd95_mm": 1.0,
+            "vol_pred_cm3": 19.831,
+            "vol_gt_cm3": 20.338,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9636502287747839,
+            "hd95_mm": 4.0,
+            "vol_pred_cm3": 19.297,
+            "vol_gt_cm3": 20.043,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00081-000": {
+          "WT": {
+            "dice": 0.8715302450963806,
+            "hd95_mm": 6.6332495807108,
+            "vol_pred_cm3": 247.08,
+            "vol_gt_cm3": 284.874,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.2202291393920446,
+            "hd95_mm": 20.615528128088304,
+            "vol_pred_cm3": 121.536,
+            "vol_gt_cm3": 31.995,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.3231614051804117,
+            "hd95_mm": 21.118712081942874,
+            "vol_pred_cm3": 8.781,
+            "vol_gt_cm3": 31.1,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00092-000": {
+          "WT": {
+            "dice": 0.5333333333333333,
+            "hd95_mm": 61.84658438426491,
+            "vol_pred_cm3": 91.018,
+            "vol_gt_cm3": 37.622,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.0681502337249806,
+            "hd95_mm": 83.68870807135328,
+            "vol_pred_cm3": 53.475,
+            "vol_gt_cm3": 1.932,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.0,
+            "hd95_mm": null,
+            "vol_pred_cm3": 0.0,
+            "vol_gt_cm3": 1.065,
+            "gt_empty": false,
+            "pred_empty": true
+          }
+        },
+        "BraTS-SSA-00093-000": {
+          "WT": {
+            "dice": 0.8504549733291497,
+            "hd95_mm": 41.130885606056474,
+            "vol_pred_cm3": 148.433,
+            "vol_gt_cm3": 122.462,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.01687179547347796,
+            "hd95_mm": 85.23467478051259,
+            "vol_pred_cm3": 83.226,
+            "vol_gt_cm3": 2.005,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.0,
+            "hd95_mm": null,
+            "vol_pred_cm3": 0.0,
+            "vol_gt_cm3": 2.005,
+            "gt_empty": false,
+            "pred_empty": true
+          }
+        },
+        "BraTS-SSA-00095-000": {
+          "WT": {
+            "dice": 0.9127855011661086,
+            "hd95_mm": 5.916079783099616,
+            "vol_pred_cm3": 187.823,
+            "vol_gt_cm3": 195.932,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9397513598751225,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 126.526,
+            "vol_gt_cm3": 124.6,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.6545491429151029,
+            "hd95_mm": 3.1622776601683795,
+            "vol_pred_cm3": 33.212,
+            "vol_gt_cm3": 65.378,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00096-000": {
+          "WT": {
+            "dice": 0.6525921391741211,
+            "hd95_mm": 32.218007387174026,
+            "vol_pred_cm3": 366.522,
+            "vol_gt_cm3": 200.365,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.419818809135745,
+            "hd95_mm": 33.301651610693426,
+            "vol_pred_cm3": 251.515,
+            "vol_gt_cm3": 126.429,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7448253292972266,
+            "hd95_mm": 12.36931687685298,
+            "vol_pred_cm3": 10.526,
+            "vol_gt_cm3": 13.92,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00097-000": {
+          "WT": {
+            "dice": 0.9414455297490294,
+            "hd95_mm": 7.874007874011811,
+            "vol_pred_cm3": 126.651,
+            "vol_gt_cm3": 123.458,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.18116290245074484,
+            "hd95_mm": 20.904544960366874,
+            "vol_pred_cm3": 49.196,
+            "vol_gt_cm3": 4.91,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7889475457710884,
+            "hd95_mm": 8.602325267042627,
+            "vol_pred_cm3": 5.153,
+            "vol_gt_cm3": 3.75,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00110-000": {
+          "WT": {
+            "dice": 0.678984130118222,
+            "hd95_mm": 50.09341251438278,
+            "vol_pred_cm3": 106.065,
+            "vol_gt_cm3": 96.52,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.0035587188612099642,
+            "hd95_mm": 53.907327887774215,
+            "vol_pred_cm3": 29.306,
+            "vol_gt_cm3": 1.042,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.0,
+            "hd95_mm": null,
+            "vol_pred_cm3": 0.0,
+            "vol_gt_cm3": 1.042,
+            "gt_empty": false,
+            "pred_empty": true
+          }
+        },
+        "BraTS-SSA-00112-000": {
+          "WT": {
+            "dice": 0.4137624653658651,
+            "hd95_mm": 70.79759850876961,
+            "vol_pred_cm3": 65.814,
+            "vol_gt_cm3": 19.723,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8003683618131587,
+            "hd95_mm": 5.477225575051661,
+            "vol_pred_cm3": 9.767,
+            "vol_gt_cm3": 9.779,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8213578591045538,
+            "hd95_mm": 2.449489742783178,
+            "vol_pred_cm3": 6.496,
+            "vol_gt_cm3": 9.161,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00113-000": {
+          "WT": {
+            "dice": 0.78585340044849,
+            "hd95_mm": 53.46026561849464,
+            "vol_pred_cm3": 324.603,
+            "vol_gt_cm3": 285.89,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.7389344010695552,
+            "hd95_mm": 71.72168430816443,
+            "vol_pred_cm3": 174.616,
+            "vol_gt_cm3": 118.59,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.47988636940090296,
+            "hd95_mm": 86.6371744691619,
+            "vol_pred_cm3": 30.642,
+            "vol_gt_cm3": 28.497,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00115-000": {
+          "WT": {
+            "dice": 0.8850488109261829,
+            "hd95_mm": 5.385164807134504,
+            "vol_pred_cm3": 199.93,
+            "vol_gt_cm3": 228.765,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.7690203574623647,
+            "hd95_mm": 10.344080432788601,
+            "vol_pred_cm3": 128.336,
+            "vol_gt_cm3": 182.41,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.47296412399860677,
+            "hd95_mm": 12.409673645990857,
+            "vol_pred_cm3": 35.199,
+            "vol_gt_cm3": 108.351,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00116-000": {
+          "WT": {
+            "dice": 0.9350564873934895,
+            "hd95_mm": 3.605551275463989,
+            "vol_pred_cm3": 296.484,
+            "vol_gt_cm3": 321.53,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.46437282823465287,
+            "hd95_mm": 48.85130376809726,
+            "vol_pred_cm3": 104.933,
+            "vol_gt_cm3": 41.837,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.6994930655188905,
+            "hd95_mm": 5.196152422706632,
+            "vol_pred_cm3": 18.681,
+            "vol_gt_cm3": 33.594,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00117-000": {
+          "WT": {
+            "dice": 0.8219859508257478,
+            "hd95_mm": 55.81039318224557,
+            "vol_pred_cm3": 229.237,
+            "vol_gt_cm3": 237.552,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8174182317029145,
+            "hd95_mm": 23.190513698091692,
+            "vol_pred_cm3": 126.246,
+            "vol_gt_cm3": 123.056,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.5972883840234519,
+            "hd95_mm": 13.038404810405298,
+            "vol_pred_cm3": 14.63,
+            "vol_gt_cm3": 29.034,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00119-000": {
+          "WT": {
+            "dice": 0.7211480658194579,
+            "hd95_mm": 31.591137997862628,
+            "vol_pred_cm3": 78.216,
+            "vol_gt_cm3": 64.842,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.582110463830101,
+            "hd95_mm": 55.57877292636101,
+            "vol_pred_cm3": 7.327,
+            "vol_gt_cm3": 6.234,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.6366805352524457,
+            "hd95_mm": 5.916079783099616,
+            "vol_pred_cm3": 2.875,
+            "vol_gt_cm3": 6.018,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00120-000": {
+          "WT": {
+            "dice": 0.8967596028128202,
+            "hd95_mm": 49.85980344927164,
+            "vol_pred_cm3": 146.299,
+            "vol_gt_cm3": 136.691,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.6295282882251167,
+            "hd95_mm": 13.2664991614216,
+            "vol_pred_cm3": 86.109,
+            "vol_gt_cm3": 45.094,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.6393528816986855,
+            "hd95_mm": 12.655030675639905,
+            "vol_pred_cm3": 8.007,
+            "vol_gt_cm3": 16.718,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00121-000": {
+          "WT": {
+            "dice": 0.8257264137305665,
+            "hd95_mm": 9.273618495495704,
+            "vol_pred_cm3": 200.928,
+            "vol_gt_cm3": 255.63,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.7321809445367059,
+            "hd95_mm": 14.352700094407323,
+            "vol_pred_cm3": 144.292,
+            "vol_gt_cm3": 228.441,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.5578858530592092,
+            "hd95_mm": 15.18219971900928,
+            "vol_pred_cm3": 51.818,
+            "vol_gt_cm3": 122.361,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00122-000": {
+          "WT": {
+            "dice": 0.9547064432638606,
+            "hd95_mm": 2.0,
+            "vol_pred_cm3": 162.73,
+            "vol_gt_cm3": 160.274,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9149992375853481,
+            "hd95_mm": 17.0,
+            "vol_pred_cm3": 62.42,
+            "vol_gt_cm3": 55.626,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9016640575172494,
+            "hd95_mm": 1.7320508075688772,
+            "vol_pred_cm3": 34.319,
+            "vol_gt_cm3": 34.669,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00125-000": {
+          "WT": {
+            "dice": 0.9157237735372439,
+            "hd95_mm": 6.164414002968976,
+            "vol_pred_cm3": 138.56,
+            "vol_gt_cm3": 146.467,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.7901610854889379,
+            "hd95_mm": 25.058930166224037,
+            "vol_pred_cm3": 41.488,
+            "vol_gt_cm3": 33.317,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8438568771375428,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 23.559,
+            "vol_gt_cm3": 26.44,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00126-000": {
+          "WT": {
+            "dice": 0.9230326945477854,
+            "hd95_mm": 4.0,
+            "vol_pred_cm3": 235.717,
+            "vol_gt_cm3": 233.872,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.921765898884543,
+            "hd95_mm": 4.123105625617661,
+            "vol_pred_cm3": 132.402,
+            "vol_gt_cm3": 143.718,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7036623098551782,
+            "hd95_mm": 10.344080432788601,
+            "vol_pred_cm3": 30.824,
+            "vol_gt_cm3": 54.177,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00127-000": {
+          "WT": {
+            "dice": 0.9189230185817217,
+            "hd95_mm": 3.605551275463989,
+            "vol_pred_cm3": 45.455,
+            "vol_gt_cm3": 46.84,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9338377867108063,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 30.16,
+            "vol_gt_cm3": 33.275,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9275631187492621,
+            "hd95_mm": 2.449489742783178,
+            "vol_pred_cm3": 27.999,
+            "vol_gt_cm3": 31.294,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00129-000": {
+          "WT": {
+            "dice": 0.006830864909285945,
+            "hd95_mm": 138.87404365107253,
+            "vol_pred_cm3": 706.763,
+            "vol_gt_cm3": 2.664,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.0065580097896454324,
+            "hd95_mm": 135.27379642783742,
+            "vol_pred_cm3": 567.385,
+            "vol_gt_cm3": 2.605,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8047717366368433,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 1.754,
+            "vol_gt_cm3": 2.605,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00130-000": {
+          "WT": {
+            "dice": 0.7458039895052662,
+            "hd95_mm": 32.63433774416144,
+            "vol_pred_cm3": 308.431,
+            "vol_gt_cm3": 408.5,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.2700953170327393,
+            "hd95_mm": 35.58089374931439,
+            "vol_pred_cm3": 98.655,
+            "vol_gt_cm3": 142.645,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.33093971564124486,
+            "hd95_mm": 26.70205984563738,
+            "vol_pred_cm3": 22.71,
+            "vol_gt_cm3": 109.447,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00131-000": {
+          "WT": {
+            "dice": 0.9645932742827147,
+            "hd95_mm": 1.7320508075688772,
+            "vol_pred_cm3": 209.851,
+            "vol_gt_cm3": 213.063,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.966719223771983,
+            "hd95_mm": 2.0,
+            "vol_pred_cm3": 82.082,
+            "vol_gt_cm3": 82.818,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.910674514794782,
+            "hd95_mm": 1.4142135623730951,
+            "vol_pred_cm3": 48.366,
+            "vol_gt_cm3": 52.21,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00132-000": {
+          "WT": {
+            "dice": 0.9503848394116077,
+            "hd95_mm": 3.0,
+            "vol_pred_cm3": 249.574,
+            "vol_gt_cm3": 263.757,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9120024891226345,
+            "hd95_mm": 5.0,
+            "vol_pred_cm3": 102.255,
+            "vol_gt_cm3": 97.012,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8564517547717477,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 50.635,
+            "vol_gt_cm3": 63.055,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00133-000": {
+          "WT": {
+            "dice": 0.9437179839808747,
+            "hd95_mm": 3.605551275463989,
+            "vol_pred_cm3": 246.211,
+            "vol_gt_cm3": 237.336,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9420469306162385,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 146.998,
+            "vol_gt_cm3": 149.397,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8222266598813427,
+            "hd95_mm": 2.449489742783178,
+            "vol_pred_cm3": 66.658,
+            "vol_gt_cm3": 88.579,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00134-000": {
+          "WT": {
+            "dice": 0.9511840725166232,
+            "hd95_mm": 5.0,
+            "vol_pred_cm3": 158.311,
+            "vol_gt_cm3": 153.452,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.00012533213014488394,
+            "hd95_mm": 73.35529974037323,
+            "vol_pred_cm3": 79.777,
+            "vol_gt_cm3": 0.011,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.0,
+            "hd95_mm": null,
+            "vol_pred_cm3": 0.0,
+            "vol_gt_cm3": 0.011,
+            "gt_empty": false,
+            "pred_empty": true
+          }
+        },
+        "BraTS-SSA-00135-000": {
+          "WT": {
+            "dice": 0.9292341104211205,
+            "hd95_mm": 7.874007874011811,
+            "vol_pred_cm3": 226.835,
+            "vol_gt_cm3": 215.2,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8411066840771866,
+            "hd95_mm": 8.803362626859986,
+            "vol_pred_cm3": 95.896,
+            "vol_gt_cm3": 83.306,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8027737534709646,
+            "hd95_mm": 6.0,
+            "vol_pred_cm3": 68.614,
+            "vol_gt_cm3": 63.914,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00136-000": {
+          "WT": {
+            "dice": 0.95345228229253,
+            "hd95_mm": 1.7320508075688772,
+            "vol_pred_cm3": 122.982,
+            "vol_gt_cm3": 123.174,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9350359480630969,
+            "hd95_mm": 2.0,
+            "vol_pred_cm3": 22.181,
+            "vol_gt_cm3": 24.414,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8507899942409295,
+            "hd95_mm": 2.449489742783178,
+            "vol_pred_cm3": 18.28,
+            "vol_gt_cm3": 21.657,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00137-000": {
+          "WT": {
+            "dice": 0.935952783348074,
+            "hd95_mm": 6.708203932499369,
+            "vol_pred_cm3": 111.233,
+            "vol_gt_cm3": 117.161,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9635578097116558,
+            "hd95_mm": 1.0,
+            "vol_pred_cm3": 10.36,
+            "vol_gt_cm3": 10.934,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9462761830876648,
+            "hd95_mm": 1.4142135623730951,
+            "vol_pred_cm3": 9.879,
+            "vol_gt_cm3": 10.745,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00138-000": {
+          "WT": {
+            "dice": 0.9458632599362502,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 284.167,
+            "vol_gt_cm3": 309.09,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8633276510539275,
+            "hd95_mm": 5.477225575051661,
+            "vol_pred_cm3": 65.769,
+            "vol_gt_cm3": 82.059,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8963078026048512,
+            "hd95_mm": 2.0,
+            "vol_pred_cm3": 38.408,
+            "vol_gt_cm3": 45.282,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00139-000": {
+          "WT": {
+            "dice": 0.9222134798450685,
+            "hd95_mm": 3.7416573867739413,
+            "vol_pred_cm3": 148.731,
+            "vol_gt_cm3": 147.4,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.5676310666577163,
+            "hd95_mm": 17.74823934929885,
+            "vol_pred_cm3": 29.539,
+            "vol_gt_cm3": 30.049,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.6530235136508523,
+            "hd95_mm": 5.830951894845301,
+            "vol_pred_cm3": 7.225,
+            "vol_gt_cm3": 14.422,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00140-000": {
+          "WT": {
+            "dice": 0.8847834551983732,
+            "hd95_mm": 8.06225774829855,
+            "vol_pred_cm3": 160.864,
+            "vol_gt_cm3": 162.718,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8172713416739958,
+            "hd95_mm": 14.212670403551895,
+            "vol_pred_cm3": 89.362,
+            "vol_gt_cm3": 127.807,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7776964010427604,
+            "hd95_mm": 12.806248474865697,
+            "vol_pred_cm3": 77.19,
+            "vol_gt_cm3": 118.061,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00141-000": {
+          "WT": {
+            "dice": 0.942959806215071,
+            "hd95_mm": 6.164414002968976,
+            "vol_pred_cm3": 211.547,
+            "vol_gt_cm3": 198.392,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8764813789148274,
+            "hd95_mm": 7.874007874011811,
+            "vol_pred_cm3": 135.627,
+            "vol_gt_cm3": 118.95,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.834804213359559,
+            "hd95_mm": 3.7416573867739413,
+            "vol_pred_cm3": 66.605,
+            "vol_gt_cm3": 87.951,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00143-000": {
+          "WT": {
+            "dice": 0.9228237553315185,
+            "hd95_mm": 5.385164807134504,
+            "vol_pred_cm3": 184.35,
+            "vol_gt_cm3": 176.007,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8949565286198949,
+            "hd95_mm": 6.164414002968976,
+            "vol_pred_cm3": 101.935,
+            "vol_gt_cm3": 100.267,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8507438397591505,
+            "hd95_mm": 3.0,
+            "vol_pred_cm3": 63.622,
+            "vol_gt_cm3": 83.856,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00144-000": {
+          "WT": {
+            "dice": 0.8394066858534426,
+            "hd95_mm": 7.874007874011811,
+            "vol_pred_cm3": 20.474,
+            "vol_gt_cm3": 24.696,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.890722968650032,
+            "hd95_mm": 2.0,
+            "vol_pred_cm3": 7.628,
+            "vol_gt_cm3": 8.002,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.836372136512389,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 5.526,
+            "vol_gt_cm3": 7.308,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00146-000": {
+          "WT": {
+            "dice": 0.8276039910340587,
+            "hd95_mm": 9.848857801796104,
+            "vol_pred_cm3": 28.817,
+            "vol_gt_cm3": 21.596,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9621126381029372,
+            "hd95_mm": 1.0,
+            "vol_pred_cm3": 9.232,
+            "vol_gt_cm3": 9.323,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9538908116556883,
+            "hd95_mm": 1.0,
+            "vol_pred_cm3": 8.591,
+            "vol_gt_cm3": 9.323,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00148-000": {
+          "WT": {
+            "dice": 0.9067861947554554,
+            "hd95_mm": 4.0,
+            "vol_pred_cm3": 167.671,
+            "vol_gt_cm3": 152.7,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8524166417706885,
+            "hd95_mm": 5.830951894845301,
+            "vol_pred_cm3": 69.394,
+            "vol_gt_cm3": 84.58,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7188240774287045,
+            "hd95_mm": 8.06225774829855,
+            "vol_pred_cm3": 35.075,
+            "vol_gt_cm3": 61.53,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00150-000": {
+          "WT": {
+            "dice": 0.9413116068852053,
+            "hd95_mm": 31.575306807693888,
+            "vol_pred_cm3": 267.209,
+            "vol_gt_cm3": 266.457,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9646156546343228,
+            "hd95_mm": 1.4142135623730951,
+            "vol_pred_cm3": 94.26,
+            "vol_gt_cm3": 93.761,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9040634955252479,
+            "hd95_mm": 1.4142135623730951,
+            "vol_pred_cm3": 59.085,
+            "vol_gt_cm3": 69.302,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00152-000": {
+          "WT": {
+            "dice": 0.9259254574051351,
+            "hd95_mm": 8.366600265340756,
+            "vol_pred_cm3": 224.907,
+            "vol_gt_cm3": 249.399,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.934139069321691,
+            "hd95_mm": 4.0,
+            "vol_pred_cm3": 125.612,
+            "vol_gt_cm3": 137.336,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8667473971194112,
+            "hd95_mm": 3.1622776601683795,
+            "vol_pred_cm3": 65.158,
+            "vol_gt_cm3": 82.659,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00154-000": {
+          "WT": {
+            "dice": 0.9289119204403675,
+            "hd95_mm": 3.605551275463989,
+            "vol_pred_cm3": 236.06,
+            "vol_gt_cm3": 260.071,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9462556267903424,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 86.507,
+            "vol_gt_cm3": 89.437,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7849972183241857,
+            "hd95_mm": 4.358898943540674,
+            "vol_pred_cm3": 63.07,
+            "vol_gt_cm3": 57.361,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00155-000": {
+          "WT": {
+            "dice": 0.963626930422016,
+            "hd95_mm": 1.4142135623730951,
+            "vol_pred_cm3": 45.882,
+            "vol_gt_cm3": 44.707,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9137157583277656,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 20.292,
+            "vol_gt_cm3": 21.616,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8426186093078836,
+            "hd95_mm": 3.1622776601683795,
+            "vol_pred_cm3": 14.205,
+            "vol_gt_cm3": 16.758,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00157-000": {
+          "WT": {
+            "dice": 0.013080151011185493,
+            "hd95_mm": 27.964262908219126,
+            "vol_pred_cm3": 4.096,
+            "vol_gt_cm3": 67.157,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.0,
+            "hd95_mm": null,
+            "vol_pred_cm3": 0.0,
+            "vol_gt_cm3": 55.272,
+            "gt_empty": false,
+            "pred_empty": true
+          },
+          "ET": {
+            "dice": 0.0,
+            "hd95_mm": null,
+            "vol_pred_cm3": 0.0,
+            "vol_gt_cm3": 45.461,
+            "gt_empty": false,
+            "pred_empty": true
+          }
+        },
+        "BraTS-SSA-00158-000": {
+          "WT": {
+            "dice": 0.8500032135741371,
+            "hd95_mm": 4.58257569495584,
+            "vol_pred_cm3": 37.169,
+            "vol_gt_cm3": 40.626,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8454989532449407,
+            "hd95_mm": 4.123105625617661,
+            "vol_pred_cm3": 6.519,
+            "vol_gt_cm3": 7.811,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8122685404994777,
+            "hd95_mm": 3.3166247903554,
+            "vol_pred_cm3": 4.437,
+            "vol_gt_cm3": 6.094,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00161-000": {
+          "WT": {
+            "dice": 0.8121546505908892,
+            "hd95_mm": 27.97855774493127,
+            "vol_pred_cm3": 198.473,
+            "vol_gt_cm3": 165.47,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.949205040091638,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 104.99,
+            "vol_gt_cm3": 113.26,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8458582687465254,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 56.099,
+            "vol_gt_cm3": 66.217,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00163-000": {
+          "WT": {
+            "dice": 0.9366649052615686,
+            "hd95_mm": 4.242640687119285,
+            "vol_pred_cm3": 197.695,
+            "vol_gt_cm3": 212.962,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9522573609596511,
+            "hd95_mm": 3.0,
+            "vol_pred_cm3": 132.553,
+            "vol_gt_cm3": 142.547,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8801735256184782,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 78.354,
+            "vol_gt_cm3": 92.226,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00169-000": {
+          "WT": {
+            "dice": 0.939789893904839,
+            "hd95_mm": 4.0,
+            "vol_pred_cm3": 252.63,
+            "vol_gt_cm3": 246.356,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9349706125346728,
+            "hd95_mm": 5.0990195135927845,
+            "vol_pred_cm3": 153.16,
+            "vol_gt_cm3": 165.173,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9062268596432178,
+            "hd95_mm": 4.58257569495584,
+            "vol_pred_cm3": 129.096,
+            "vol_gt_cm3": 153.149,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00171-000": {
+          "WT": {
+            "dice": 0.898367367246416,
+            "hd95_mm": 4.123105625617661,
+            "vol_pred_cm3": 70.682,
+            "vol_gt_cm3": 70.011,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9098030629249839,
+            "hd95_mm": 3.1622776601683795,
+            "vol_pred_cm3": 40.173,
+            "vol_gt_cm3": 42.036,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8197752677474103,
+            "hd95_mm": 3.0,
+            "vol_pred_cm3": 28.226,
+            "vol_gt_cm3": 40.122,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00174-000": {
+          "WT": {
+            "dice": 0.9632799811651284,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 246.82,
+            "vol_gt_cm3": 254.378,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9696214468543716,
+            "hd95_mm": 1.7320508075688772,
+            "vol_pred_cm3": 88.014,
+            "vol_gt_cm3": 90.138,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9274909075678355,
+            "hd95_mm": 2.0,
+            "vol_pred_cm3": 71.255,
+            "vol_gt_cm3": 71.996,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00175-000": {
+          "WT": {
+            "dice": 0.9178006575947393,
+            "hd95_mm": 33.54101966249684,
+            "vol_pred_cm3": 300.618,
+            "vol_gt_cm3": 282.72,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9254881478849423,
+            "hd95_mm": 36.178722526990974,
+            "vol_pred_cm3": 119.252,
+            "vol_gt_cm3": 114.335,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8318995099995212,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 53.483,
+            "vol_gt_cm3": 71.823,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00179-000": {
+          "WT": {
+            "dice": 0.9363339679086211,
+            "hd95_mm": 3.7416573867739413,
+            "vol_pred_cm3": 184.186,
+            "vol_gt_cm3": 183.514,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9015972585235523,
+            "hd95_mm": 4.123105625617661,
+            "vol_pred_cm3": 79.253,
+            "vol_gt_cm3": 92.917,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7450046149624566,
+            "hd95_mm": 5.0,
+            "vol_pred_cm3": 30.651,
+            "vol_gt_cm3": 49.523,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00180-000": {
+          "WT": {
+            "dice": 0.8308988847694346,
+            "hd95_mm": 5.0,
+            "vol_pred_cm3": 28.945,
+            "vol_gt_cm3": 38.216,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.7389787612435446,
+            "hd95_mm": 6.48074069840786,
+            "vol_pred_cm3": 21.713,
+            "vol_gt_cm3": 36.765,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.6825028512997994,
+            "hd95_mm": 7.0710678118654755,
+            "vol_pred_cm3": 17.64,
+            "vol_gt_cm3": 33.214,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00188-000": {
+          "WT": {
+            "dice": 0.9229877431295177,
+            "hd95_mm": 6.082762530298219,
+            "vol_pred_cm3": 74.809,
+            "vol_gt_cm3": 68.376,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8922881851875935,
+            "hd95_mm": 3.7416573867739413,
+            "vol_pred_cm3": 32.712,
+            "vol_gt_cm3": 28.804,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9056800199883401,
+            "hd95_mm": 1.4142135623730951,
+            "vol_pred_cm3": 22.999,
+            "vol_gt_cm3": 25.029,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00192-000": {
+          "WT": {
+            "dice": 0.9123782875700215,
+            "hd95_mm": 8.18839569584055,
+            "vol_pred_cm3": 89.621,
+            "vol_gt_cm3": 88.36,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9257342222076624,
+            "hd95_mm": 3.1622776601683795,
+            "vol_pred_cm3": 62.384,
+            "vol_gt_cm3": 59.718,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9010130494505495,
+            "hd95_mm": 2.0,
+            "vol_pred_cm3": 43.742,
+            "vol_gt_cm3": 49.442,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00198-000": {
+          "WT": {
+            "dice": 0.9427391737303573,
+            "hd95_mm": 6.0,
+            "vol_pred_cm3": 211.547,
+            "vol_gt_cm3": 200.183,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8896420688993378,
+            "hd95_mm": 7.211102550927978,
+            "vol_pred_cm3": 135.627,
+            "vol_gt_cm3": 124.898,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8302930862529357,
+            "hd95_mm": 4.0,
+            "vol_pred_cm3": 66.605,
+            "vol_gt_cm3": 88.81,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00202-000": {
+          "WT": {
+            "dice": 0.867795497051811,
+            "hd95_mm": 13.45362404707371,
+            "vol_pred_cm3": 74.714,
+            "vol_gt_cm3": 65.372,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8306214632344299,
+            "hd95_mm": 4.58257569495584,
+            "vol_pred_cm3": 26.685,
+            "vol_gt_cm3": 32.868,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.5172488504778642,
+            "hd95_mm": 8.0,
+            "vol_pred_cm3": 10.774,
+            "vol_gt_cm3": 30.765,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00206-000": {
+          "WT": {
+            "dice": 0.9441241262808173,
+            "hd95_mm": 4.242640687119285,
+            "vol_pred_cm3": 327.875,
+            "vol_gt_cm3": 312.634,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8109436659714266,
+            "hd95_mm": 8.660254037844387,
+            "vol_pred_cm3": 170.131,
+            "vol_gt_cm3": 136.238,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.5368049176852964,
+            "hd95_mm": 7.615773105863909,
+            "vol_pred_cm3": 38.507,
+            "vol_gt_cm3": 103.023,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00207-000": {
+          "WT": {
+            "dice": 0.9286322930482036,
+            "hd95_mm": 5.0,
+            "vol_pred_cm3": 220.483,
+            "vol_gt_cm3": 205.522,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.512553432783739,
+            "hd95_mm": 16.73320053068151,
+            "vol_pred_cm3": 77.161,
+            "vol_gt_cm3": 37.469,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7269314604020344,
+            "hd95_mm": 8.526387033993778,
+            "vol_pred_cm3": 19.081,
+            "vol_gt_cm3": 30.467,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00210-000": {
+          "WT": {
+            "dice": 0.9372472219166025,
+            "hd95_mm": 3.3166247903554,
+            "vol_pred_cm3": 235.064,
+            "vol_gt_cm3": 219.386,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.6785177881473499,
+            "hd95_mm": 12.083045973594572,
+            "vol_pred_cm3": 111.388,
+            "vol_gt_cm3": 63.054,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7943607071895921,
+            "hd95_mm": 3.0,
+            "vol_pred_cm3": 35.903,
+            "vol_gt_cm3": 43.114,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00213-000": {
+          "WT": {
+            "dice": 0.824115082505498,
+            "hd95_mm": 9.433981132056603,
+            "vol_pred_cm3": 222.896,
+            "vol_gt_cm3": 268.647,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.7066402629566415,
+            "hd95_mm": 17.944358444926362,
+            "vol_pred_cm3": 78.105,
+            "vol_gt_cm3": 119.342,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.5553742591088816,
+            "hd95_mm": 20.639767440550294,
+            "vol_pred_cm3": 37.064,
+            "vol_gt_cm3": 94.703,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00215-000": {
+          "WT": {
+            "dice": 0.0,
+            "hd95_mm": 51.30009699346909,
+            "vol_pred_cm3": 1.592,
+            "vol_gt_cm3": 1.026,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.0,
+            "hd95_mm": null,
+            "vol_pred_cm3": 0.0,
+            "vol_gt_cm3": 0.492,
+            "gt_empty": false,
+            "pred_empty": true
+          },
+          "ET": {
+            "dice": 0.0,
+            "hd95_mm": null,
+            "vol_pred_cm3": 0.0,
+            "vol_gt_cm3": 0.492,
+            "gt_empty": false,
+            "pred_empty": true
+          }
+        },
+        "BraTS-SSA-00218-000": {
+          "WT": {
+            "dice": 0.8742040645675253,
+            "hd95_mm": 71.57234094457836,
+            "vol_pred_cm3": 91.897,
+            "vol_gt_cm3": 85.096,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9347462353597323,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 43.636,
+            "vol_gt_cm3": 47.807,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8759341842226664,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 28.811,
+            "vol_gt_cm3": 36.219,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00220-000": {
+          "WT": {
+            "dice": 0.9307720029610005,
+            "hd95_mm": 3.3166247903554,
+            "vol_pred_cm3": 207.517,
+            "vol_gt_cm3": 203.155,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9104475882605119,
+            "hd95_mm": 10.099504938362077,
+            "vol_pred_cm3": 45.636,
+            "vol_gt_cm3": 40.671,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9191794146255196,
+            "hd95_mm": 1.4142135623730951,
+            "vol_pred_cm3": 33.386,
+            "vol_gt_cm3": 34.468,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00221-000": {
+          "WT": {
+            "dice": 0.9408520553216049,
+            "hd95_mm": 2.771586517451187,
+            "vol_pred_cm3": 143.72,
+            "vol_gt_cm3": 136.966,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.869916100679185,
+            "hd95_mm": 15.031631559454256,
+            "vol_pred_cm3": 14.0,
+            "vol_gt_cm3": 11.03,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9389187508329261,
+            "hd95_mm": 4.58257569495584,
+            "vol_pred_cm3": 11.499,
+            "vol_gt_cm3": 11.012,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00223-000": {
+          "WT": {
+            "dice": 0.9496831626928145,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 218.226,
+            "vol_gt_cm3": 211.332,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.49817195742212267,
+            "hd95_mm": 27.58260225945003,
+            "vol_pred_cm3": 49.428,
+            "vol_gt_cm3": 24.695,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.6636995827538248,
+            "hd95_mm": 6.708203932499369,
+            "vol_pred_cm3": 9.652,
+            "vol_gt_cm3": 19.108,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00225-000": {
+          "WT": {
+            "dice": 0.930227337840512,
+            "hd95_mm": 3.7416573867739413,
+            "vol_pred_cm3": 175.699,
+            "vol_gt_cm3": 162.872,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.46490062775129587,
+            "hd95_mm": 23.874672772626646,
+            "vol_pred_cm3": 58.335,
+            "vol_gt_cm3": 18.447,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8907640735175124,
+            "hd95_mm": 8.94427190999916,
+            "vol_pred_cm3": 17.581,
+            "vol_gt_cm3": 17.023,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00226-000": {
+          "WT": {
+            "dice": 0.9141858728126334,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 36.717,
+            "vol_gt_cm3": 38.259,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9449429489309848,
+            "hd95_mm": 1.0,
+            "vol_pred_cm3": 9.1,
+            "vol_gt_cm3": 8.954,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8895267535143887,
+            "hd95_mm": 1.4142135623730951,
+            "vol_pred_cm3": 6.448,
+            "vol_gt_cm3": 7.139,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00227-000": {
+          "WT": {
+            "dice": 0.2708695652173913,
+            "hd95_mm": 9.899494936611665,
+            "vol_pred_cm3": 0.658,
+            "vol_gt_cm3": 3.942,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.0,
+            "hd95_mm": null,
+            "vol_pred_cm3": 0.0,
+            "vol_gt_cm3": 1.049,
+            "gt_empty": false,
+            "pred_empty": true
+          },
+          "ET": {
+            "dice": 0.0,
+            "hd95_mm": null,
+            "vol_pred_cm3": 0.0,
+            "vol_gt_cm3": 0.664,
+            "gt_empty": false,
+            "pred_empty": true
+          }
+        },
+        "BraTS-SSA-00228-000": {
+          "WT": {
+            "dice": 0.9381061982426279,
+            "hd95_mm": 3.605551275463989,
+            "vol_pred_cm3": 197.481,
+            "vol_gt_cm3": 186.16,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9568848023083418,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 153.185,
+            "vol_gt_cm3": 147.637,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.853858869056009,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 70.577,
+            "vol_gt_cm3": 85.505,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00230-000": {
+          "WT": {
+            "dice": 0.9324169105932046,
+            "hd95_mm": 4.58257569495584,
+            "vol_pred_cm3": 230.018,
+            "vol_gt_cm3": 255.784,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8561481889786623,
+            "hd95_mm": 9.055385138137417,
+            "vol_pred_cm3": 63.89,
+            "vol_gt_cm3": 73.988,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.832961234016643,
+            "hd95_mm": 7.211102550927978,
+            "vol_pred_cm3": 50.292,
+            "vol_gt_cm3": 67.956,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        }
+      }
+    },
+    "no_et_filter": {
+      "summary": {
+        "WT": {
+          "n_patients": 95,
+          "n_gt_empty": 0,
+          "n_false_positive_on_empty_gt": 0,
+          "dice_present": {
+            "n": 95,
+            "mean": 0.8615971127357834,
+            "median": 0.9246239398959991,
+            "std": 0.1890404148707327,
+            "ci_low": 0.820101550627678,
+            "ci_high": 0.896043110101152
+          },
+          "dice_all": {
+            "n": 95,
+            "mean": 0.8615971127357834,
+            "median": 0.9246239398959991,
+            "std": 0.1890404148707327,
+            "ci_low": 0.820101550627678,
+            "ci_high": 0.896043110101152
+          },
+          "hd95_present_mm": {
+            "n": 95,
+            "mean": 13.276078019021309,
+            "median": 4.58257569495584,
+            "std": 21.181454391047954,
+            "ci_low": 9.359519409196384,
+            "ci_high": 17.919745500293903
+          },
+          "volume_abs_error_cm3": {
+            "n": 95,
+            "mean": 22.603873684210527,
+            "median": 8.34299999999999,
+            "std": 74.08083333854184,
+            "ci_low": 12.148376315789474,
+            "ci_high": 40.02098157894737
+          },
+          "volume_pearson_r": 0.7020226299006607
+        },
+        "TC": {
+          "n_patients": 95,
+          "n_gt_empty": 0,
+          "n_false_positive_on_empty_gt": 0,
+          "dice_present": {
+            "n": 95,
+            "mean": 0.7048749024088182,
+            "median": 0.8524166417706885,
+            "std": 0.30465899850549416,
+            "ci_low": 0.6426742288124078,
+            "ci_high": 0.7638925882289676
+          },
+          "dice_all": {
+            "n": 95,
+            "mean": 0.7048749024088182,
+            "median": 0.8524166417706885,
+            "std": 0.30465899850549416,
+            "ci_low": 0.6426742288124078,
+            "ci_high": 0.7638925882289676
+          },
+          "hd95_present_mm": {
+            "n": 92,
+            "mean": 16.067454616487563,
+            "median": 7.874007874011811,
+            "std": 21.92122312562077,
+            "ci_low": 11.950697789343465,
+            "ci_high": 20.914643516043576
+          },
+          "volume_abs_error_cm3": {
+            "n": 95,
+            "mean": 26.974242105263155,
+            "median": 10.097999999999999,
+            "std": 61.6042774405534,
+            "ci_low": 17.263357894736842,
+            "ci_high": 41.490525000000005
+          },
+          "volume_pearson_r": 0.48931012610215757
+        },
+        "ET": {
+          "n_patients": 95,
+          "n_gt_empty": 0,
+          "n_false_positive_on_empty_gt": 0,
+          "dice_present": {
+            "n": 95,
+            "mean": 0.7205414781528583,
+            "median": 0.8047717366368433,
+            "std": 0.2368895311086529,
+            "ci_low": 0.6721659310596848,
+            "ci_high": 0.7654581661256404
+          },
+          "dice_all": {
+            "n": 95,
+            "mean": 0.7205414781528583,
+            "median": 0.8047717366368433,
+            "std": 0.2368895311086529,
+            "ci_low": 0.6721659310596848,
+            "ci_high": 0.7654581661256404
+          },
+          "hd95_present_mm": {
+            "n": 91,
+            "mean": 7.646412352925201,
+            "median": 4.0,
+            "std": 11.06066612763343,
+            "ci_low": 5.700172970564605,
+            "ci_high": 10.170422535671134
+          },
+          "volume_abs_error_cm3": {
+            "n": 95,
+            "mean": 13.163326315789472,
+            "median": 6.697000000000001,
+            "std": 17.209693111387253,
+            "ci_low": 9.84780447368421,
+            "ci_high": 16.903317105263156
+          },
+          "volume_pearson_r": 0.8673857578369504
+        }
+      },
+      "per_patient": {
+        "BraTS-SSA-00002-000": {
+          "WT": {
+            "dice": 0.9468131354446652,
+            "hd95_mm": 2.449489742783178,
+            "vol_pred_cm3": 209.389,
+            "vol_gt_cm3": 218.461,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.5933052561080845,
+            "hd95_mm": 22.20360331117452,
+            "vol_pred_cm3": 49.516,
+            "vol_gt_cm3": 28.127,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7023643537334243,
+            "hd95_mm": 4.538399798973175,
+            "vol_pred_cm3": 12.185,
+            "vol_gt_cm3": 21.524,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00007-000": {
+          "WT": {
+            "dice": 0.9232156615535476,
+            "hd95_mm": 8.608118144122718,
+            "vol_pred_cm3": 275.306,
+            "vol_gt_cm3": 295.774,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9456797437653898,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 104.24,
+            "vol_gt_cm3": 111.812,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7911175860318301,
+            "hd95_mm": 3.4641016151377544,
+            "vol_pred_cm3": 53.828,
+            "vol_gt_cm3": 82.081,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00008-000": {
+          "WT": {
+            "dice": 0.9567551446465852,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 97.829,
+            "vol_gt_cm3": 93.292,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8556804932513883,
+            "hd95_mm": 5.0,
+            "vol_pred_cm3": 55.857,
+            "vol_gt_cm3": 45.349,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8517381157106007,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 22.83,
+            "vol_gt_cm3": 26.016,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00010-000": {
+          "WT": {
+            "dice": 0.9388785832507739,
+            "hd95_mm": 3.1622776601683795,
+            "vol_pred_cm3": 176.546,
+            "vol_gt_cm3": 163.613,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9246337060976717,
+            "hd95_mm": 3.605551275463989,
+            "vol_pred_cm3": 104.657,
+            "vol_gt_cm3": 93.681,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8116497725928494,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 45.627,
+            "vol_gt_cm3": 52.435,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00011-000": {
+          "WT": {
+            "dice": 0.9625392270285807,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 213.402,
+            "vol_gt_cm3": 207.545,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.740415779552759,
+            "hd95_mm": 16.0312195418814,
+            "vol_pred_cm3": 90.318,
+            "vol_gt_cm3": 57.164,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7954941448194821,
+            "hd95_mm": 3.605551275463989,
+            "vol_pred_cm3": 21.001,
+            "vol_gt_cm3": 28.357,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00012-000": {
+          "WT": {
+            "dice": 0.9619801412194772,
+            "hd95_mm": 2.0,
+            "vol_pred_cm3": 149.929,
+            "vol_gt_cm3": 149.888,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9417675268326102,
+            "hd95_mm": 8.218824935521985,
+            "vol_pred_cm3": 34.496,
+            "vol_gt_cm3": 35.568,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8368630471056347,
+            "hd95_mm": 3.0,
+            "vol_pred_cm3": 20.473,
+            "vol_gt_cm3": 26.273,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00014-000": {
+          "WT": {
+            "dice": 0.9577485137828317,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 115.048,
+            "vol_gt_cm3": 120.281,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.7983442199605043,
+            "hd95_mm": 5.830951894845301,
+            "vol_pred_cm3": 15.688,
+            "vol_gt_cm3": 10.644,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8496822326609561,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 6.531,
+            "vol_gt_cm3": 7.945,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00015-000": {
+          "WT": {
+            "dice": 0.936037628605249,
+            "hd95_mm": 5.0,
+            "vol_pred_cm3": 372.667,
+            "vol_gt_cm3": 394.409,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8770331580950813,
+            "hd95_mm": 7.874007874011811,
+            "vol_pred_cm3": 194.088,
+            "vol_gt_cm3": 194.716,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.5739204695151311,
+            "hd95_mm": 9.695359714832659,
+            "vol_pred_cm3": 37.287,
+            "vol_gt_cm3": 72.784,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00025-000": {
+          "WT": {
+            "dice": 0.9607479074844136,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 249.959,
+            "vol_gt_cm3": 255.772,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.7470817374936275,
+            "hd95_mm": 12.36931687685298,
+            "vol_pred_cm3": 116.083,
+            "vol_gt_cm3": 189.921,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.6297563995193534,
+            "hd95_mm": 12.0,
+            "vol_pred_cm3": 34.91,
+            "vol_gt_cm3": 74.942,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00026-000": {
+          "WT": {
+            "dice": 0.8979737255929761,
+            "hd95_mm": 4.358898943540674,
+            "vol_pred_cm3": 120.004,
+            "vol_gt_cm3": 124.188,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8835631376160128,
+            "hd95_mm": 12.8568924230831,
+            "vol_pred_cm3": 19.916,
+            "vol_gt_cm3": 21.351,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8365202712535289,
+            "hd95_mm": 3.3166247903554,
+            "vol_pred_cm3": 14.936,
+            "vol_gt_cm3": 19.423,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00028-000": {
+          "WT": {
+            "dice": 0.9608361464863867,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 167.149,
+            "vol_gt_cm3": 168.773,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8623263241024395,
+            "hd95_mm": 7.54983443527075,
+            "vol_pred_cm3": 99.771,
+            "vol_gt_cm3": 130.687,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7419498253413782,
+            "hd95_mm": 9.539392014169456,
+            "vol_pred_cm3": 17.597,
+            "vol_gt_cm3": 29.638,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00037-000": {
+          "WT": {
+            "dice": 0.8469668859279249,
+            "hd95_mm": 10.770329614269007,
+            "vol_pred_cm3": 39.293,
+            "vol_gt_cm3": 31.855,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.23013284167730347,
+            "hd95_mm": 21.213203435596427,
+            "vol_pred_cm3": 18.716,
+            "vol_gt_cm3": 2.437,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9260113183818905,
+            "hd95_mm": 1.7320508075688772,
+            "vol_pred_cm3": 2.486,
+            "vol_gt_cm3": 2.285,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00041-000": {
+          "WT": {
+            "dice": 0.9246239398959991,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 59.633,
+            "vol_gt_cm3": 62.289,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.46792433563934344,
+            "hd95_mm": 17.378147196982766,
+            "vol_pred_cm3": 29.716,
+            "vol_gt_cm3": 9.457,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8258964143426295,
+            "hd95_mm": 9.695359714832659,
+            "vol_pred_cm3": 7.352,
+            "vol_gt_cm3": 7.708,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00044-000": {
+          "WT": {
+            "dice": 0.9100056450158003,
+            "hd95_mm": 4.123105625617661,
+            "vol_pred_cm3": 179.781,
+            "vol_gt_cm3": 163.885,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.44976560087583867,
+            "hd95_mm": 21.095023109728988,
+            "vol_pred_cm3": 108.868,
+            "vol_gt_cm3": 33.624,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8074376452665091,
+            "hd95_mm": 9.997493718553347,
+            "vol_pred_cm3": 27.117,
+            "vol_gt_cm3": 24.082,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00046-000": {
+          "WT": {
+            "dice": 0.9341574924106653,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 72.257,
+            "vol_gt_cm3": 64.448,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.027311832851582948,
+            "hd95_mm": 30.083217912982647,
+            "vol_pred_cm3": 43.273,
+            "vol_gt_cm3": 0.664,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.13746145940390544,
+            "hd95_mm": 24.041630560342615,
+            "vol_pred_cm3": 7.12,
+            "vol_gt_cm3": 0.664,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00047-000": {
+          "WT": {
+            "dice": 0.8432522709682675,
+            "hd95_mm": 4.898979485566356,
+            "vol_pred_cm3": 26.68,
+            "vol_gt_cm3": 22.418,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9215391419725785,
+            "hd95_mm": 1.7320508075688772,
+            "vol_pred_cm3": 11.038,
+            "vol_gt_cm3": 11.572,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8482204362801378,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 7.966,
+            "vol_gt_cm3": 9.454,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00049-000": {
+          "WT": {
+            "dice": 0.9494329827116919,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 110.776,
+            "vol_gt_cm3": 103.415,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9040026973652522,
+            "hd95_mm": 5.0,
+            "vol_pred_cm3": 44.101,
+            "vol_gt_cm3": 38.943,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8791409413795392,
+            "hd95_mm": 2.0,
+            "vol_pred_cm3": 28.298,
+            "vol_gt_cm3": 31.954,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00050-000": {
+          "WT": {
+            "dice": 0.9207765342849771,
+            "hd95_mm": 3.1622776601683795,
+            "vol_pred_cm3": 120.46,
+            "vol_gt_cm3": 108.197,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.09155665926022742,
+            "hd95_mm": 34.0,
+            "vol_pred_cm3": 57.786,
+            "vol_gt_cm3": 3.422,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7238677622778521,
+            "hd95_mm": 7.602585371745274,
+            "vol_pred_cm3": 1.922,
+            "vol_gt_cm3": 3.311,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00051-000": {
+          "WT": {
+            "dice": 0.9259620782610015,
+            "hd95_mm": 3.0,
+            "vol_pred_cm3": 105.164,
+            "vol_gt_cm3": 92.559,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.34158314089155956,
+            "hd95_mm": 17.11724276862369,
+            "vol_pred_cm3": 68.005,
+            "vol_gt_cm3": 14.704,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7975983567704219,
+            "hd95_mm": 9.695359714832659,
+            "vol_pred_cm3": 17.528,
+            "vol_gt_cm3": 14.117,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00055-000": {
+          "WT": {
+            "dice": 0.9343546547545502,
+            "hd95_mm": 3.1622776601683795,
+            "vol_pred_cm3": 173.997,
+            "vol_gt_cm3": 162.691,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.6799736183874862,
+            "hd95_mm": 17.001469318296298,
+            "vol_pred_cm3": 52.666,
+            "vol_gt_cm3": 27.693,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8686299081035923,
+            "hd95_mm": 8.0,
+            "vol_pred_cm3": 31.457,
+            "vol_gt_cm3": 25.999,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00056-000": {
+          "WT": {
+            "dice": 0.9218875301436908,
+            "hd95_mm": 4.0,
+            "vol_pred_cm3": 186.117,
+            "vol_gt_cm3": 164.288,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.939656165804246,
+            "hd95_mm": 3.605551275463989,
+            "vol_pred_cm3": 90.067,
+            "vol_gt_cm3": 92.172,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.744234494709072,
+            "hd95_mm": 4.123105625617661,
+            "vol_pred_cm3": 39.173,
+            "vol_gt_cm3": 63.55,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00057-000": {
+          "WT": {
+            "dice": 0.9552600835909075,
+            "hd95_mm": 3.0,
+            "vol_pred_cm3": 311.614,
+            "vol_gt_cm3": 316.684,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8944940085716785,
+            "hd95_mm": 5.0,
+            "vol_pred_cm3": 137.09,
+            "vol_gt_cm3": 137.302,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7759328259505869,
+            "hd95_mm": 4.898979485566356,
+            "vol_pred_cm3": 52.076,
+            "vol_gt_cm3": 80.237,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00068-000": {
+          "WT": {
+            "dice": 0.9389733257819826,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 55.308,
+            "vol_gt_cm3": 52.399,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.5704443298209417,
+            "hd95_mm": 12.68857754044952,
+            "vol_pred_cm3": 37.906,
+            "vol_gt_cm3": 16.378,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7974467019900705,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 10.25,
+            "vol_gt_cm3": 13.719,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00074-000": {
+          "WT": {
+            "dice": 0.8671620433425857,
+            "hd95_mm": 36.51711863127836,
+            "vol_pred_cm3": 61.432,
+            "vol_gt_cm3": 54.574,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8519649648496024,
+            "hd95_mm": 3.605551275463989,
+            "vol_pred_cm3": 16.543,
+            "vol_gt_cm3": 18.165,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7049457575382585,
+            "hd95_mm": 3.605551275463989,
+            "vol_pred_cm3": 8.773,
+            "vol_gt_cm3": 15.47,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00076-000": {
+          "WT": {
+            "dice": 0.8501680051473918,
+            "hd95_mm": 13.379088160259652,
+            "vol_pred_cm3": 189.216,
+            "vol_gt_cm3": 230.414,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.3947722301730889,
+            "hd95_mm": 19.676125577508877,
+            "vol_pred_cm3": 127.014,
+            "vol_gt_cm3": 58.151,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.6542740459090269,
+            "hd95_mm": 19.4164878389476,
+            "vol_pred_cm3": 36.031,
+            "vol_gt_cm3": 56.282,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00078-000": {
+          "WT": {
+            "dice": 0.9558744398433795,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 228.784,
+            "vol_gt_cm3": 241.397,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.975834426955773,
+            "hd95_mm": 1.0,
+            "vol_pred_cm3": 59.14,
+            "vol_gt_cm3": 60.493,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9264372649333052,
+            "hd95_mm": 1.4142135623730951,
+            "vol_pred_cm3": 40.93,
+            "vol_gt_cm3": 44.684,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00080-000": {
+          "WT": {
+            "dice": 0.9374079910043869,
+            "hd95_mm": 3.0,
+            "vol_pred_cm3": 69.872,
+            "vol_gt_cm3": 65.305,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.976673554233364,
+            "hd95_mm": 1.0,
+            "vol_pred_cm3": 19.831,
+            "vol_gt_cm3": 20.338,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9636502287747839,
+            "hd95_mm": 4.0,
+            "vol_pred_cm3": 19.297,
+            "vol_gt_cm3": 20.043,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00081-000": {
+          "WT": {
+            "dice": 0.8715302450963806,
+            "hd95_mm": 6.6332495807108,
+            "vol_pred_cm3": 247.08,
+            "vol_gt_cm3": 284.874,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.2202291393920446,
+            "hd95_mm": 20.615528128088304,
+            "vol_pred_cm3": 121.536,
+            "vol_gt_cm3": 31.995,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.3231614051804117,
+            "hd95_mm": 21.118712081942874,
+            "vol_pred_cm3": 8.781,
+            "vol_gt_cm3": 31.1,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00092-000": {
+          "WT": {
+            "dice": 0.5333333333333333,
+            "hd95_mm": 61.84658438426491,
+            "vol_pred_cm3": 91.018,
+            "vol_gt_cm3": 37.622,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.0681502337249806,
+            "hd95_mm": 83.68870807135328,
+            "vol_pred_cm3": 53.475,
+            "vol_gt_cm3": 1.932,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.0,
+            "hd95_mm": null,
+            "vol_pred_cm3": 0.0,
+            "vol_gt_cm3": 1.065,
+            "gt_empty": false,
+            "pred_empty": true
+          }
+        },
+        "BraTS-SSA-00093-000": {
+          "WT": {
+            "dice": 0.8504549733291497,
+            "hd95_mm": 41.130885606056474,
+            "vol_pred_cm3": 148.433,
+            "vol_gt_cm3": 122.462,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.01687179547347796,
+            "hd95_mm": 85.23467478051259,
+            "vol_pred_cm3": 83.226,
+            "vol_gt_cm3": 2.005,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.45663454410674575,
+            "hd95_mm": 15.250292164106432,
+            "vol_pred_cm3": 0.693,
+            "vol_gt_cm3": 2.005,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00095-000": {
+          "WT": {
+            "dice": 0.9127855011661086,
+            "hd95_mm": 5.916079783099616,
+            "vol_pred_cm3": 187.823,
+            "vol_gt_cm3": 195.932,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9397513598751225,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 126.526,
+            "vol_gt_cm3": 124.6,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.6545491429151029,
+            "hd95_mm": 3.1622776601683795,
+            "vol_pred_cm3": 33.212,
+            "vol_gt_cm3": 65.378,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00096-000": {
+          "WT": {
+            "dice": 0.6525921391741211,
+            "hd95_mm": 32.218007387174026,
+            "vol_pred_cm3": 366.522,
+            "vol_gt_cm3": 200.365,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.419818809135745,
+            "hd95_mm": 33.301651610693426,
+            "vol_pred_cm3": 251.515,
+            "vol_gt_cm3": 126.429,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7448253292972266,
+            "hd95_mm": 12.36931687685298,
+            "vol_pred_cm3": 10.526,
+            "vol_gt_cm3": 13.92,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00097-000": {
+          "WT": {
+            "dice": 0.9414455297490294,
+            "hd95_mm": 7.874007874011811,
+            "vol_pred_cm3": 126.651,
+            "vol_gt_cm3": 123.458,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.18116290245074484,
+            "hd95_mm": 20.904544960366874,
+            "vol_pred_cm3": 49.196,
+            "vol_gt_cm3": 4.91,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7889475457710884,
+            "hd95_mm": 8.602325267042627,
+            "vol_pred_cm3": 5.153,
+            "vol_gt_cm3": 3.75,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00110-000": {
+          "WT": {
+            "dice": 0.678984130118222,
+            "hd95_mm": 50.09341251438278,
+            "vol_pred_cm3": 106.065,
+            "vol_gt_cm3": 96.52,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.0035587188612099642,
+            "hd95_mm": 53.907327887774215,
+            "vol_pred_cm3": 29.306,
+            "vol_gt_cm3": 1.042,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.03619909502262444,
+            "hd95_mm": 28.30194339616981,
+            "vol_pred_cm3": 0.063,
+            "vol_gt_cm3": 1.042,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00112-000": {
+          "WT": {
+            "dice": 0.4137624653658651,
+            "hd95_mm": 70.79759850876961,
+            "vol_pred_cm3": 65.814,
+            "vol_gt_cm3": 19.723,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8003683618131587,
+            "hd95_mm": 5.477225575051661,
+            "vol_pred_cm3": 9.767,
+            "vol_gt_cm3": 9.779,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8213578591045538,
+            "hd95_mm": 2.449489742783178,
+            "vol_pred_cm3": 6.496,
+            "vol_gt_cm3": 9.161,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00113-000": {
+          "WT": {
+            "dice": 0.78585340044849,
+            "hd95_mm": 53.46026561849464,
+            "vol_pred_cm3": 324.603,
+            "vol_gt_cm3": 285.89,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.7389344010695552,
+            "hd95_mm": 71.72168430816443,
+            "vol_pred_cm3": 174.616,
+            "vol_gt_cm3": 118.59,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.47988636940090296,
+            "hd95_mm": 86.6371744691619,
+            "vol_pred_cm3": 30.642,
+            "vol_gt_cm3": 28.497,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00115-000": {
+          "WT": {
+            "dice": 0.8850488109261829,
+            "hd95_mm": 5.385164807134504,
+            "vol_pred_cm3": 199.93,
+            "vol_gt_cm3": 228.765,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.7690203574623647,
+            "hd95_mm": 10.344080432788601,
+            "vol_pred_cm3": 128.336,
+            "vol_gt_cm3": 182.41,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.47296412399860677,
+            "hd95_mm": 12.409673645990857,
+            "vol_pred_cm3": 35.199,
+            "vol_gt_cm3": 108.351,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00116-000": {
+          "WT": {
+            "dice": 0.9350564873934895,
+            "hd95_mm": 3.605551275463989,
+            "vol_pred_cm3": 296.484,
+            "vol_gt_cm3": 321.53,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.46437282823465287,
+            "hd95_mm": 48.85130376809726,
+            "vol_pred_cm3": 104.933,
+            "vol_gt_cm3": 41.837,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.6994930655188905,
+            "hd95_mm": 5.196152422706632,
+            "vol_pred_cm3": 18.681,
+            "vol_gt_cm3": 33.594,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00117-000": {
+          "WT": {
+            "dice": 0.8219859508257478,
+            "hd95_mm": 55.81039318224557,
+            "vol_pred_cm3": 229.237,
+            "vol_gt_cm3": 237.552,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8174182317029145,
+            "hd95_mm": 23.190513698091692,
+            "vol_pred_cm3": 126.246,
+            "vol_gt_cm3": 123.056,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.5972883840234519,
+            "hd95_mm": 13.038404810405298,
+            "vol_pred_cm3": 14.63,
+            "vol_gt_cm3": 29.034,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00119-000": {
+          "WT": {
+            "dice": 0.7211480658194579,
+            "hd95_mm": 31.591137997862628,
+            "vol_pred_cm3": 78.216,
+            "vol_gt_cm3": 64.842,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.582110463830101,
+            "hd95_mm": 55.57877292636101,
+            "vol_pred_cm3": 7.327,
+            "vol_gt_cm3": 6.234,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.6366805352524457,
+            "hd95_mm": 5.916079783099616,
+            "vol_pred_cm3": 2.875,
+            "vol_gt_cm3": 6.018,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00120-000": {
+          "WT": {
+            "dice": 0.8967596028128202,
+            "hd95_mm": 49.85980344927164,
+            "vol_pred_cm3": 146.299,
+            "vol_gt_cm3": 136.691,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.6295282882251167,
+            "hd95_mm": 13.2664991614216,
+            "vol_pred_cm3": 86.109,
+            "vol_gt_cm3": 45.094,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.6393528816986855,
+            "hd95_mm": 12.655030675639905,
+            "vol_pred_cm3": 8.007,
+            "vol_gt_cm3": 16.718,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00121-000": {
+          "WT": {
+            "dice": 0.8257264137305665,
+            "hd95_mm": 9.273618495495704,
+            "vol_pred_cm3": 200.928,
+            "vol_gt_cm3": 255.63,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.7321809445367059,
+            "hd95_mm": 14.352700094407323,
+            "vol_pred_cm3": 144.292,
+            "vol_gt_cm3": 228.441,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.5578858530592092,
+            "hd95_mm": 15.18219971900928,
+            "vol_pred_cm3": 51.818,
+            "vol_gt_cm3": 122.361,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00122-000": {
+          "WT": {
+            "dice": 0.9547064432638606,
+            "hd95_mm": 2.0,
+            "vol_pred_cm3": 162.73,
+            "vol_gt_cm3": 160.274,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9149992375853481,
+            "hd95_mm": 17.0,
+            "vol_pred_cm3": 62.42,
+            "vol_gt_cm3": 55.626,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9016640575172494,
+            "hd95_mm": 1.7320508075688772,
+            "vol_pred_cm3": 34.319,
+            "vol_gt_cm3": 34.669,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00125-000": {
+          "WT": {
+            "dice": 0.9157237735372439,
+            "hd95_mm": 6.164414002968976,
+            "vol_pred_cm3": 138.56,
+            "vol_gt_cm3": 146.467,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.7901610854889379,
+            "hd95_mm": 25.058930166224037,
+            "vol_pred_cm3": 41.488,
+            "vol_gt_cm3": 33.317,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8438568771375428,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 23.559,
+            "vol_gt_cm3": 26.44,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00126-000": {
+          "WT": {
+            "dice": 0.9230326945477854,
+            "hd95_mm": 4.0,
+            "vol_pred_cm3": 235.717,
+            "vol_gt_cm3": 233.872,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.921765898884543,
+            "hd95_mm": 4.123105625617661,
+            "vol_pred_cm3": 132.402,
+            "vol_gt_cm3": 143.718,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7036623098551782,
+            "hd95_mm": 10.344080432788601,
+            "vol_pred_cm3": 30.824,
+            "vol_gt_cm3": 54.177,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00127-000": {
+          "WT": {
+            "dice": 0.9189230185817217,
+            "hd95_mm": 3.605551275463989,
+            "vol_pred_cm3": 45.455,
+            "vol_gt_cm3": 46.84,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9338377867108063,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 30.16,
+            "vol_gt_cm3": 33.275,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9275631187492621,
+            "hd95_mm": 2.449489742783178,
+            "vol_pred_cm3": 27.999,
+            "vol_gt_cm3": 31.294,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00129-000": {
+          "WT": {
+            "dice": 0.006830864909285945,
+            "hd95_mm": 138.87404365107253,
+            "vol_pred_cm3": 706.763,
+            "vol_gt_cm3": 2.664,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.0065580097896454324,
+            "hd95_mm": 135.27379642783742,
+            "vol_pred_cm3": 567.385,
+            "vol_gt_cm3": 2.605,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8047717366368433,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 1.754,
+            "vol_gt_cm3": 2.605,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00130-000": {
+          "WT": {
+            "dice": 0.7458039895052662,
+            "hd95_mm": 32.63433774416144,
+            "vol_pred_cm3": 308.431,
+            "vol_gt_cm3": 408.5,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.2700953170327393,
+            "hd95_mm": 35.58089374931439,
+            "vol_pred_cm3": 98.655,
+            "vol_gt_cm3": 142.645,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.33093971564124486,
+            "hd95_mm": 26.70205984563738,
+            "vol_pred_cm3": 22.71,
+            "vol_gt_cm3": 109.447,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00131-000": {
+          "WT": {
+            "dice": 0.9645932742827147,
+            "hd95_mm": 1.7320508075688772,
+            "vol_pred_cm3": 209.851,
+            "vol_gt_cm3": 213.063,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.966719223771983,
+            "hd95_mm": 2.0,
+            "vol_pred_cm3": 82.082,
+            "vol_gt_cm3": 82.818,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.910674514794782,
+            "hd95_mm": 1.4142135623730951,
+            "vol_pred_cm3": 48.366,
+            "vol_gt_cm3": 52.21,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00132-000": {
+          "WT": {
+            "dice": 0.9503848394116077,
+            "hd95_mm": 3.0,
+            "vol_pred_cm3": 249.574,
+            "vol_gt_cm3": 263.757,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9120024891226345,
+            "hd95_mm": 5.0,
+            "vol_pred_cm3": 102.255,
+            "vol_gt_cm3": 97.012,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8564517547717477,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 50.635,
+            "vol_gt_cm3": 63.055,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00133-000": {
+          "WT": {
+            "dice": 0.9437179839808747,
+            "hd95_mm": 3.605551275463989,
+            "vol_pred_cm3": 246.211,
+            "vol_gt_cm3": 237.336,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9420469306162385,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 146.998,
+            "vol_gt_cm3": 149.397,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8222266598813427,
+            "hd95_mm": 2.449489742783178,
+            "vol_pred_cm3": 66.658,
+            "vol_gt_cm3": 88.579,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00134-000": {
+          "WT": {
+            "dice": 0.9511840725166232,
+            "hd95_mm": 5.0,
+            "vol_pred_cm3": 158.311,
+            "vol_gt_cm3": 153.452,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.00012533213014488394,
+            "hd95_mm": 73.35529974037323,
+            "vol_pred_cm3": 79.777,
+            "vol_gt_cm3": 0.011,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.034482758620689655,
+            "hd95_mm": 47.135313966389745,
+            "vol_pred_cm3": 0.337,
+            "vol_gt_cm3": 0.011,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00135-000": {
+          "WT": {
+            "dice": 0.9292341104211205,
+            "hd95_mm": 7.874007874011811,
+            "vol_pred_cm3": 226.835,
+            "vol_gt_cm3": 215.2,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8411066840771866,
+            "hd95_mm": 8.803362626859986,
+            "vol_pred_cm3": 95.896,
+            "vol_gt_cm3": 83.306,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8027737534709646,
+            "hd95_mm": 6.0,
+            "vol_pred_cm3": 68.614,
+            "vol_gt_cm3": 63.914,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00136-000": {
+          "WT": {
+            "dice": 0.95345228229253,
+            "hd95_mm": 1.7320508075688772,
+            "vol_pred_cm3": 122.982,
+            "vol_gt_cm3": 123.174,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9350359480630969,
+            "hd95_mm": 2.0,
+            "vol_pred_cm3": 22.181,
+            "vol_gt_cm3": 24.414,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8507899942409295,
+            "hd95_mm": 2.449489742783178,
+            "vol_pred_cm3": 18.28,
+            "vol_gt_cm3": 21.657,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00137-000": {
+          "WT": {
+            "dice": 0.935952783348074,
+            "hd95_mm": 6.708203932499369,
+            "vol_pred_cm3": 111.233,
+            "vol_gt_cm3": 117.161,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9635578097116558,
+            "hd95_mm": 1.0,
+            "vol_pred_cm3": 10.36,
+            "vol_gt_cm3": 10.934,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9462761830876648,
+            "hd95_mm": 1.4142135623730951,
+            "vol_pred_cm3": 9.879,
+            "vol_gt_cm3": 10.745,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00138-000": {
+          "WT": {
+            "dice": 0.9458632599362502,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 284.167,
+            "vol_gt_cm3": 309.09,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8633276510539275,
+            "hd95_mm": 5.477225575051661,
+            "vol_pred_cm3": 65.769,
+            "vol_gt_cm3": 82.059,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8963078026048512,
+            "hd95_mm": 2.0,
+            "vol_pred_cm3": 38.408,
+            "vol_gt_cm3": 45.282,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00139-000": {
+          "WT": {
+            "dice": 0.9222134798450685,
+            "hd95_mm": 3.7416573867739413,
+            "vol_pred_cm3": 148.731,
+            "vol_gt_cm3": 147.4,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.5676310666577163,
+            "hd95_mm": 17.74823934929885,
+            "vol_pred_cm3": 29.539,
+            "vol_gt_cm3": 30.049,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.6530235136508523,
+            "hd95_mm": 5.830951894845301,
+            "vol_pred_cm3": 7.225,
+            "vol_gt_cm3": 14.422,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00140-000": {
+          "WT": {
+            "dice": 0.8847834551983732,
+            "hd95_mm": 8.06225774829855,
+            "vol_pred_cm3": 160.864,
+            "vol_gt_cm3": 162.718,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8172713416739958,
+            "hd95_mm": 14.212670403551895,
+            "vol_pred_cm3": 89.362,
+            "vol_gt_cm3": 127.807,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7776964010427604,
+            "hd95_mm": 12.806248474865697,
+            "vol_pred_cm3": 77.19,
+            "vol_gt_cm3": 118.061,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00141-000": {
+          "WT": {
+            "dice": 0.942959806215071,
+            "hd95_mm": 6.164414002968976,
+            "vol_pred_cm3": 211.547,
+            "vol_gt_cm3": 198.392,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8764813789148274,
+            "hd95_mm": 7.874007874011811,
+            "vol_pred_cm3": 135.627,
+            "vol_gt_cm3": 118.95,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.834804213359559,
+            "hd95_mm": 3.7416573867739413,
+            "vol_pred_cm3": 66.605,
+            "vol_gt_cm3": 87.951,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00143-000": {
+          "WT": {
+            "dice": 0.9228237553315185,
+            "hd95_mm": 5.385164807134504,
+            "vol_pred_cm3": 184.35,
+            "vol_gt_cm3": 176.007,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8949565286198949,
+            "hd95_mm": 6.164414002968976,
+            "vol_pred_cm3": 101.935,
+            "vol_gt_cm3": 100.267,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8507438397591505,
+            "hd95_mm": 3.0,
+            "vol_pred_cm3": 63.622,
+            "vol_gt_cm3": 83.856,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00144-000": {
+          "WT": {
+            "dice": 0.8394066858534426,
+            "hd95_mm": 7.874007874011811,
+            "vol_pred_cm3": 20.474,
+            "vol_gt_cm3": 24.696,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.890722968650032,
+            "hd95_mm": 2.0,
+            "vol_pred_cm3": 7.628,
+            "vol_gt_cm3": 8.002,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.836372136512389,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 5.526,
+            "vol_gt_cm3": 7.308,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00146-000": {
+          "WT": {
+            "dice": 0.8276039910340587,
+            "hd95_mm": 9.848857801796104,
+            "vol_pred_cm3": 28.817,
+            "vol_gt_cm3": 21.596,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9621126381029372,
+            "hd95_mm": 1.0,
+            "vol_pred_cm3": 9.232,
+            "vol_gt_cm3": 9.323,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9538908116556883,
+            "hd95_mm": 1.0,
+            "vol_pred_cm3": 8.591,
+            "vol_gt_cm3": 9.323,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00148-000": {
+          "WT": {
+            "dice": 0.9067861947554554,
+            "hd95_mm": 4.0,
+            "vol_pred_cm3": 167.671,
+            "vol_gt_cm3": 152.7,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8524166417706885,
+            "hd95_mm": 5.830951894845301,
+            "vol_pred_cm3": 69.394,
+            "vol_gt_cm3": 84.58,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7188240774287045,
+            "hd95_mm": 8.06225774829855,
+            "vol_pred_cm3": 35.075,
+            "vol_gt_cm3": 61.53,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00150-000": {
+          "WT": {
+            "dice": 0.9413116068852053,
+            "hd95_mm": 31.575306807693888,
+            "vol_pred_cm3": 267.209,
+            "vol_gt_cm3": 266.457,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9646156546343228,
+            "hd95_mm": 1.4142135623730951,
+            "vol_pred_cm3": 94.26,
+            "vol_gt_cm3": 93.761,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9040634955252479,
+            "hd95_mm": 1.4142135623730951,
+            "vol_pred_cm3": 59.085,
+            "vol_gt_cm3": 69.302,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00152-000": {
+          "WT": {
+            "dice": 0.9259254574051351,
+            "hd95_mm": 8.366600265340756,
+            "vol_pred_cm3": 224.907,
+            "vol_gt_cm3": 249.399,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.934139069321691,
+            "hd95_mm": 4.0,
+            "vol_pred_cm3": 125.612,
+            "vol_gt_cm3": 137.336,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8667473971194112,
+            "hd95_mm": 3.1622776601683795,
+            "vol_pred_cm3": 65.158,
+            "vol_gt_cm3": 82.659,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00154-000": {
+          "WT": {
+            "dice": 0.9289119204403675,
+            "hd95_mm": 3.605551275463989,
+            "vol_pred_cm3": 236.06,
+            "vol_gt_cm3": 260.071,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9462556267903424,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 86.507,
+            "vol_gt_cm3": 89.437,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7849972183241857,
+            "hd95_mm": 4.358898943540674,
+            "vol_pred_cm3": 63.07,
+            "vol_gt_cm3": 57.361,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00155-000": {
+          "WT": {
+            "dice": 0.963626930422016,
+            "hd95_mm": 1.4142135623730951,
+            "vol_pred_cm3": 45.882,
+            "vol_gt_cm3": 44.707,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9137157583277656,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 20.292,
+            "vol_gt_cm3": 21.616,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8426186093078836,
+            "hd95_mm": 3.1622776601683795,
+            "vol_pred_cm3": 14.205,
+            "vol_gt_cm3": 16.758,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00157-000": {
+          "WT": {
+            "dice": 0.013080151011185493,
+            "hd95_mm": 27.964262908219126,
+            "vol_pred_cm3": 4.096,
+            "vol_gt_cm3": 67.157,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.0,
+            "hd95_mm": null,
+            "vol_pred_cm3": 0.0,
+            "vol_gt_cm3": 55.272,
+            "gt_empty": false,
+            "pred_empty": true
+          },
+          "ET": {
+            "dice": 0.0,
+            "hd95_mm": null,
+            "vol_pred_cm3": 0.0,
+            "vol_gt_cm3": 45.461,
+            "gt_empty": false,
+            "pred_empty": true
+          }
+        },
+        "BraTS-SSA-00158-000": {
+          "WT": {
+            "dice": 0.8500032135741371,
+            "hd95_mm": 4.58257569495584,
+            "vol_pred_cm3": 37.169,
+            "vol_gt_cm3": 40.626,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8454989532449407,
+            "hd95_mm": 4.123105625617661,
+            "vol_pred_cm3": 6.519,
+            "vol_gt_cm3": 7.811,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8122685404994777,
+            "hd95_mm": 3.3166247903554,
+            "vol_pred_cm3": 4.437,
+            "vol_gt_cm3": 6.094,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00161-000": {
+          "WT": {
+            "dice": 0.8121546505908892,
+            "hd95_mm": 27.97855774493127,
+            "vol_pred_cm3": 198.473,
+            "vol_gt_cm3": 165.47,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.949205040091638,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 104.99,
+            "vol_gt_cm3": 113.26,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8458582687465254,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 56.099,
+            "vol_gt_cm3": 66.217,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00163-000": {
+          "WT": {
+            "dice": 0.9366649052615686,
+            "hd95_mm": 4.242640687119285,
+            "vol_pred_cm3": 197.695,
+            "vol_gt_cm3": 212.962,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9522573609596511,
+            "hd95_mm": 3.0,
+            "vol_pred_cm3": 132.553,
+            "vol_gt_cm3": 142.547,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8801735256184782,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 78.354,
+            "vol_gt_cm3": 92.226,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00169-000": {
+          "WT": {
+            "dice": 0.939789893904839,
+            "hd95_mm": 4.0,
+            "vol_pred_cm3": 252.63,
+            "vol_gt_cm3": 246.356,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9349706125346728,
+            "hd95_mm": 5.0990195135927845,
+            "vol_pred_cm3": 153.16,
+            "vol_gt_cm3": 165.173,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9062268596432178,
+            "hd95_mm": 4.58257569495584,
+            "vol_pred_cm3": 129.096,
+            "vol_gt_cm3": 153.149,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00171-000": {
+          "WT": {
+            "dice": 0.898367367246416,
+            "hd95_mm": 4.123105625617661,
+            "vol_pred_cm3": 70.682,
+            "vol_gt_cm3": 70.011,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9098030629249839,
+            "hd95_mm": 3.1622776601683795,
+            "vol_pred_cm3": 40.173,
+            "vol_gt_cm3": 42.036,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8197752677474103,
+            "hd95_mm": 3.0,
+            "vol_pred_cm3": 28.226,
+            "vol_gt_cm3": 40.122,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00174-000": {
+          "WT": {
+            "dice": 0.9632799811651284,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 246.82,
+            "vol_gt_cm3": 254.378,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9696214468543716,
+            "hd95_mm": 1.7320508075688772,
+            "vol_pred_cm3": 88.014,
+            "vol_gt_cm3": 90.138,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9274909075678355,
+            "hd95_mm": 2.0,
+            "vol_pred_cm3": 71.255,
+            "vol_gt_cm3": 71.996,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00175-000": {
+          "WT": {
+            "dice": 0.9178006575947393,
+            "hd95_mm": 33.54101966249684,
+            "vol_pred_cm3": 300.618,
+            "vol_gt_cm3": 282.72,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9254881478849423,
+            "hd95_mm": 36.178722526990974,
+            "vol_pred_cm3": 119.252,
+            "vol_gt_cm3": 114.335,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8318995099995212,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 53.483,
+            "vol_gt_cm3": 71.823,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00179-000": {
+          "WT": {
+            "dice": 0.9363339679086211,
+            "hd95_mm": 3.7416573867739413,
+            "vol_pred_cm3": 184.186,
+            "vol_gt_cm3": 183.514,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9015972585235523,
+            "hd95_mm": 4.123105625617661,
+            "vol_pred_cm3": 79.253,
+            "vol_gt_cm3": 92.917,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7450046149624566,
+            "hd95_mm": 5.0,
+            "vol_pred_cm3": 30.651,
+            "vol_gt_cm3": 49.523,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00180-000": {
+          "WT": {
+            "dice": 0.8308988847694346,
+            "hd95_mm": 5.0,
+            "vol_pred_cm3": 28.945,
+            "vol_gt_cm3": 38.216,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.7389787612435446,
+            "hd95_mm": 6.48074069840786,
+            "vol_pred_cm3": 21.713,
+            "vol_gt_cm3": 36.765,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.6825028512997994,
+            "hd95_mm": 7.0710678118654755,
+            "vol_pred_cm3": 17.64,
+            "vol_gt_cm3": 33.214,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00188-000": {
+          "WT": {
+            "dice": 0.9229877431295177,
+            "hd95_mm": 6.082762530298219,
+            "vol_pred_cm3": 74.809,
+            "vol_gt_cm3": 68.376,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8922881851875935,
+            "hd95_mm": 3.7416573867739413,
+            "vol_pred_cm3": 32.712,
+            "vol_gt_cm3": 28.804,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9056800199883401,
+            "hd95_mm": 1.4142135623730951,
+            "vol_pred_cm3": 22.999,
+            "vol_gt_cm3": 25.029,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00192-000": {
+          "WT": {
+            "dice": 0.9123782875700215,
+            "hd95_mm": 8.18839569584055,
+            "vol_pred_cm3": 89.621,
+            "vol_gt_cm3": 88.36,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9257342222076624,
+            "hd95_mm": 3.1622776601683795,
+            "vol_pred_cm3": 62.384,
+            "vol_gt_cm3": 59.718,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9010130494505495,
+            "hd95_mm": 2.0,
+            "vol_pred_cm3": 43.742,
+            "vol_gt_cm3": 49.442,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00198-000": {
+          "WT": {
+            "dice": 0.9427391737303573,
+            "hd95_mm": 6.0,
+            "vol_pred_cm3": 211.547,
+            "vol_gt_cm3": 200.183,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8896420688993378,
+            "hd95_mm": 7.211102550927978,
+            "vol_pred_cm3": 135.627,
+            "vol_gt_cm3": 124.898,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8302930862529357,
+            "hd95_mm": 4.0,
+            "vol_pred_cm3": 66.605,
+            "vol_gt_cm3": 88.81,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00202-000": {
+          "WT": {
+            "dice": 0.867795497051811,
+            "hd95_mm": 13.45362404707371,
+            "vol_pred_cm3": 74.714,
+            "vol_gt_cm3": 65.372,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8306214632344299,
+            "hd95_mm": 4.58257569495584,
+            "vol_pred_cm3": 26.685,
+            "vol_gt_cm3": 32.868,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.5172488504778642,
+            "hd95_mm": 8.0,
+            "vol_pred_cm3": 10.774,
+            "vol_gt_cm3": 30.765,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00206-000": {
+          "WT": {
+            "dice": 0.9441241262808173,
+            "hd95_mm": 4.242640687119285,
+            "vol_pred_cm3": 327.875,
+            "vol_gt_cm3": 312.634,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8109436659714266,
+            "hd95_mm": 8.660254037844387,
+            "vol_pred_cm3": 170.131,
+            "vol_gt_cm3": 136.238,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.5368049176852964,
+            "hd95_mm": 7.615773105863909,
+            "vol_pred_cm3": 38.507,
+            "vol_gt_cm3": 103.023,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00207-000": {
+          "WT": {
+            "dice": 0.9286322930482036,
+            "hd95_mm": 5.0,
+            "vol_pred_cm3": 220.483,
+            "vol_gt_cm3": 205.522,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.512553432783739,
+            "hd95_mm": 16.73320053068151,
+            "vol_pred_cm3": 77.161,
+            "vol_gt_cm3": 37.469,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7269314604020344,
+            "hd95_mm": 8.526387033993778,
+            "vol_pred_cm3": 19.081,
+            "vol_gt_cm3": 30.467,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00210-000": {
+          "WT": {
+            "dice": 0.9372472219166025,
+            "hd95_mm": 3.3166247903554,
+            "vol_pred_cm3": 235.064,
+            "vol_gt_cm3": 219.386,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.6785177881473499,
+            "hd95_mm": 12.083045973594572,
+            "vol_pred_cm3": 111.388,
+            "vol_gt_cm3": 63.054,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.7943607071895921,
+            "hd95_mm": 3.0,
+            "vol_pred_cm3": 35.903,
+            "vol_gt_cm3": 43.114,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00213-000": {
+          "WT": {
+            "dice": 0.824115082505498,
+            "hd95_mm": 9.433981132056603,
+            "vol_pred_cm3": 222.896,
+            "vol_gt_cm3": 268.647,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.7066402629566415,
+            "hd95_mm": 17.944358444926362,
+            "vol_pred_cm3": 78.105,
+            "vol_gt_cm3": 119.342,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.5553742591088816,
+            "hd95_mm": 20.639767440550294,
+            "vol_pred_cm3": 37.064,
+            "vol_gt_cm3": 94.703,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00215-000": {
+          "WT": {
+            "dice": 0.0,
+            "hd95_mm": 51.30009699346909,
+            "vol_pred_cm3": 1.592,
+            "vol_gt_cm3": 1.026,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.0,
+            "hd95_mm": null,
+            "vol_pred_cm3": 0.0,
+            "vol_gt_cm3": 0.492,
+            "gt_empty": false,
+            "pred_empty": true
+          },
+          "ET": {
+            "dice": 0.0,
+            "hd95_mm": null,
+            "vol_pred_cm3": 0.0,
+            "vol_gt_cm3": 0.492,
+            "gt_empty": false,
+            "pred_empty": true
+          }
+        },
+        "BraTS-SSA-00218-000": {
+          "WT": {
+            "dice": 0.8742040645675253,
+            "hd95_mm": 71.57234094457836,
+            "vol_pred_cm3": 91.897,
+            "vol_gt_cm3": 85.096,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9347462353597323,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 43.636,
+            "vol_gt_cm3": 47.807,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8759341842226664,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 28.811,
+            "vol_gt_cm3": 36.219,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00220-000": {
+          "WT": {
+            "dice": 0.9307720029610005,
+            "hd95_mm": 3.3166247903554,
+            "vol_pred_cm3": 207.517,
+            "vol_gt_cm3": 203.155,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9104475882605119,
+            "hd95_mm": 10.099504938362077,
+            "vol_pred_cm3": 45.636,
+            "vol_gt_cm3": 40.671,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9191794146255196,
+            "hd95_mm": 1.4142135623730951,
+            "vol_pred_cm3": 33.386,
+            "vol_gt_cm3": 34.468,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00221-000": {
+          "WT": {
+            "dice": 0.9408520553216049,
+            "hd95_mm": 2.771586517451187,
+            "vol_pred_cm3": 143.72,
+            "vol_gt_cm3": 136.966,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.869916100679185,
+            "hd95_mm": 15.031631559454256,
+            "vol_pred_cm3": 14.0,
+            "vol_gt_cm3": 11.03,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.9389187508329261,
+            "hd95_mm": 4.58257569495584,
+            "vol_pred_cm3": 11.499,
+            "vol_gt_cm3": 11.012,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00223-000": {
+          "WT": {
+            "dice": 0.9496831626928145,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 218.226,
+            "vol_gt_cm3": 211.332,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.49817195742212267,
+            "hd95_mm": 27.58260225945003,
+            "vol_pred_cm3": 49.428,
+            "vol_gt_cm3": 24.695,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.6636995827538248,
+            "hd95_mm": 6.708203932499369,
+            "vol_pred_cm3": 9.652,
+            "vol_gt_cm3": 19.108,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00225-000": {
+          "WT": {
+            "dice": 0.930227337840512,
+            "hd95_mm": 3.7416573867739413,
+            "vol_pred_cm3": 175.699,
+            "vol_gt_cm3": 162.872,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.46490062775129587,
+            "hd95_mm": 23.874672772626646,
+            "vol_pred_cm3": 58.335,
+            "vol_gt_cm3": 18.447,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8907640735175124,
+            "hd95_mm": 8.94427190999916,
+            "vol_pred_cm3": 17.581,
+            "vol_gt_cm3": 17.023,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00226-000": {
+          "WT": {
+            "dice": 0.9141858728126334,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 36.717,
+            "vol_gt_cm3": 38.259,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9449429489309848,
+            "hd95_mm": 1.0,
+            "vol_pred_cm3": 9.1,
+            "vol_gt_cm3": 8.954,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.8895267535143887,
+            "hd95_mm": 1.4142135623730951,
+            "vol_pred_cm3": 6.448,
+            "vol_gt_cm3": 7.139,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00227-000": {
+          "WT": {
+            "dice": 0.2708695652173913,
+            "hd95_mm": 9.899494936611665,
+            "vol_pred_cm3": 0.658,
+            "vol_gt_cm3": 3.942,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.0,
+            "hd95_mm": null,
+            "vol_pred_cm3": 0.0,
+            "vol_gt_cm3": 1.049,
+            "gt_empty": false,
+            "pred_empty": true
+          },
+          "ET": {
+            "dice": 0.0,
+            "hd95_mm": null,
+            "vol_pred_cm3": 0.0,
+            "vol_gt_cm3": 0.664,
+            "gt_empty": false,
+            "pred_empty": true
+          }
+        },
+        "BraTS-SSA-00228-000": {
+          "WT": {
+            "dice": 0.9381061982426279,
+            "hd95_mm": 3.605551275463989,
+            "vol_pred_cm3": 197.481,
+            "vol_gt_cm3": 186.16,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.9568848023083418,
+            "hd95_mm": 2.8284271247461903,
+            "vol_pred_cm3": 153.185,
+            "vol_gt_cm3": 147.637,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.853858869056009,
+            "hd95_mm": 2.23606797749979,
+            "vol_pred_cm3": 70.577,
+            "vol_gt_cm3": 85.505,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        },
+        "BraTS-SSA-00230-000": {
+          "WT": {
+            "dice": 0.9324169105932046,
+            "hd95_mm": 4.58257569495584,
+            "vol_pred_cm3": 230.018,
+            "vol_gt_cm3": 255.784,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "TC": {
+            "dice": 0.8561481889786623,
+            "hd95_mm": 9.055385138137417,
+            "vol_pred_cm3": 63.89,
+            "vol_gt_cm3": 73.988,
+            "gt_empty": false,
+            "pred_empty": false
+          },
+          "ET": {
+            "dice": 0.832961234016643,
+            "hd95_mm": 7.211102550927978,
+            "vol_pred_cm3": 50.292,
+            "vol_gt_cm3": 67.956,
+            "gt_empty": false,
+            "pred_empty": false
+          }
+        }
+      }
+    }
+  }
+}
