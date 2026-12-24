@@ -1,6 +1,6 @@
 # Despliegue
 
-El dashboard no necesita torch ni el modelo (el visor es un componente HTML/JS que Streamlit incrusta; los volúmenes viajan comprimidos, 4-6 MB por caso): lee las predicciones precalculadas de `data/sample/*.npz` (6-8 casos, float16 comprimido). Solo requiere [requirements-app.txt](../requirements-app.txt).
+El dashboard no necesita torch ni el modelo (el visor es un componente HTML/JS que Streamlit incrusta; los volúmenes viajan comprimidos, 4-6 MB por caso): lee las predicciones precalculadas de `data/sample/*.npz` (8 casos, float16 comprimido). Solo requiere [requirements-app.txt](../requirements-app.txt).
 
 Antes de desplegar, confirma que `data/sample/` contiene los `.npz` reales (ver [TRAINING.md](TRAINING.md)).
 
@@ -24,7 +24,7 @@ El `Dockerfile` del repo arranca `streamlit run app/streamlit_app.py` en el puer
 
 ## Streamlit Community Cloud
 1. *New app* → repo `alvamo14/neurolens-ai`, rama `main`, archivo `app/streamlit_app.py`.
-2. Python 3.11. Streamlit Cloud instala las dependencias de `requirements-app.txt` (indícalo en *Advanced settings* si detecta otro fichero).
+2. Python 3.11. Streamlit Cloud instala `app/requirements.txt`, que apunta a `requirements-app.txt` (sin torch ni MONAI).
 3. El tema oscuro sale de `.streamlit/config.toml` (inclúyelo). Los `.npz` deben estar en el repo (ocupan unos MB cada uno; si superan 100 MB por fichero usa Git LFS).
 
 ## Local

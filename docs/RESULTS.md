@@ -2,7 +2,7 @@
 
 ## Condiciones
 - Datos: BraTS 2020 (369 pacientes con etiqueta). Split por paciente, semilla 42: 258 train / 55 val / 56 test (`reports/splits.json`).
-- Entrenamiento en Kaggle (T4), 60 épocas, 6,5 h. Parches 128³, `DiceCELoss`, AdamW, cosine, AMP, EMA 0.999. Una sola semilla.
+- Entrenamiento en Kaggle (T4), 60 épocas, 6,5 h. Parches 128³, `DiceCELoss`, AdamW, cosine, AMP, EMA 0.999. Estas tablas son de la semilla 42; las otras dos, en [Variabilidad entre semillas](#variabilidad-entre-semillas).
 - Checkpoint elegido por `val_dice_mean` (mejor en la época 45, 0.834).
 - Inferencia: ventana deslizante gaussiana, ROI 128³, solape 0.5, umbral 0.5.
 
@@ -45,13 +45,13 @@ Diferencia pareada por paciente (final menos línea base), IC95 % bootstrap:
 - **ET ausente:** 2 pacientes de test no tienen ET en el ground truth. La línea base predijo ET en ambos; la configuración final en ninguno. `dice_all` de ET: 0.727 (final) frente a 0.723 (base).
 - **HD95:** distribución con cola larga; se informan media y mediana.
 
-## Incertidumbre (visor)
+## Incertidumbre (vista «Dudas» del visor)
 Mapa = desviación típica de la probabilidad entre la predicción normal y tres predicciones con flips (un eje cada una), reescalada a 0-255 (0.25 de desviación = máximo). Es una heurística de conjunto, no una probabilidad calibrada.
 
 Comprobación sobre los 8 casos demo con la primera versión de los casos (voxels a menos de 3 de la unión de máscara real y predicción; error = falso positivo u omitido): la incertidumbre separa errores de aciertos con AUC voxel a voxel de **0.82 (WT), 0.80 (TC) y 0.83 (ET)** de media por caso. Varía mucho entre casos (de 0.54 a 0.94), y son 8 casos elegidos por tamaño de tumor, no una evaluación sobre todo el test. Los mapas no han cambiado al fijar la configuración final; las predicciones mostradas sí usan TTA y el filtro de ET.
 
 ## Limitaciones
-- Una sola partición y una sola semilla: el IC95 % mide la variabilidad entre pacientes, no entre ejecuciones.
+- Una sola partición de pacientes, sin validación cruzada. El IC95 % mide la variabilidad entre pacientes; la variabilidad entre ejecuciones se resume abajo con 3 semillas.
 - Un único conjunto de entrenamiento; la única validación externa es BraTS-Africa ([EXTERNAL_VALIDATION.md](EXTERNAL_VALIDATION.md)).
 - El umbral de tamaño de ET se ajustó con 55 pacientes y su efecto en test es inconcluyente.
 - Los valores de validación y test difieren por tamaño de muestra, sin señal de fuga.

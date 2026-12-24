@@ -1,10 +1,18 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: "If you use this software, please cite it as below. Research and educational use only; not a medical device."
 title: "NeuroLens-AI: 3D brain tumor segmentation on BraTS with SegResNet"
 type: software
 authors:
-  - alias: "alvamo14"
+  - family-names: "Moreno Arribas"
+    given-names: "Álvaro"
+    alias: "alvamo14"
 repository-code: "https://github.com/alvamo14/neurolens-ai"
 license: MIT
+keywords:
+  - brain tumor segmentation
+  - BraTS
+  - MRI
+  - SegResNet
+  - external validation
 version: 0.1.0
 date-released: "2026-12-21"

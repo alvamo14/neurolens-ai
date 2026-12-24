@@ -1,129 +1,140 @@
-# NeuroLens-AI
+<h1 align="center">🧠 NeuroLens-AI</h1>
 
-[![CI](https://github.com/alvamo14/neurolens-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/alvamo14/neurolens-ai/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![PyTorch](https://img.shields.io/badge/PyTorch-MONAI-ee4c2c)
-![License](https://img.shields.io/badge/license-MIT-green)
+<p align="center">
+Segmentación <b>3D</b> de tumores cerebrales en resonancia magnética (BraTS)<br>
+con <b>SegResNet</b> en PyTorch/MONAI, <b>validación externa</b> en otro continente y un visor 3D en el navegador.
+</p>
 
-Segmentación semántica **3D** de tumores cerebrales en resonancia magnética (BraTS 2020/2021) con **SegResNet** (MONAI/PyTorch). Entrada: 4 modalidades (FLAIR, T1ce, T1, T2). Salida: 3 regiones clínicas superpuestas.
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-blue">
+  <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-MONAI-ee4c2c">
+  <img alt="Dataset" src="https://img.shields.io/badge/dataset-BraTS%202020-informational">
+  <img alt="Dice WT" src="https://img.shields.io/badge/Dice%20WT%20(test)-0.871-brightgreen">
+  <img alt="Lint" src="https://img.shields.io/badge/lint-ruff-261230">
+  <a href="https://github.com/alvamo14/neurolens-ai/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/alvamo14/neurolens-ai/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-green">
+</p>
 
-<p align="center"><img src="docs/dashboard_segmentation.png" width="96%" alt="Dashboard de NeuroLens-AI: tres vistas, métricas y perfil del tumor"></p>
+<p align="center"><img src="docs/demo.gif" alt="Cerebro en 3D girando, con un corte que muestra las tres regiones del tumor" width="540"></p>
 
-> **Aviso médico.** Proyecto educativo y de investigación. No es un dispositivo médico y no debe usarse para diagnóstico, pronóstico ni decisiones clínicas.
+> ⚠️ **Aviso médico.** Proyecto de investigación y educativo. No es un producto sanitario, no está validado clínicamente y no debe usarse para diagnosticar ni decidir sobre pacientes.
 
-| Canal | Región | Etiquetas BraTS |
-|---|---|---|
-| 0 | WT · Whole Tumor | 1, 2, 4 |
-| 1 | TC · Tumor Core | 1, 4 |
-| 2 | ET · Enhancing Tumor | 4 |
+<p align="center"><img src="docs/ui_desktop.png" alt="Dashboard en escritorio" width="74%"> &nbsp; <img src="docs/ui_mobile.png" alt="Dashboard en móvil" width="21%"></p>
+
+<p align="center"><sub>Caso 115 del test, uno de los que mejor resuelve el modelo. La media está en <a href="#resultados">Resultados</a> y los fallos, en el <a href="docs/ERROR_ANALYSIS.md">análisis de errores</a>.</sub></p>
+
+## Qué hace
+
+- Segmenta el tumor en **tres regiones superpuestas** a partir de 4 modalidades de resonancia (FLAIR, T1ce, T1, T2) y mide su **volumen en cm³**.
+- **Validación externa** en 95 gliomas de BraTS-Africa (Nigeria), sin reentrenar y con el protocolo fijado antes de ejecutar.
+- **Tres semillas** publicadas, intervalos de confianza por paciente y análisis de dónde y por qué falla.
+- **Visor 3D propio** en WebGL2, sin librerías externas: cerebro abierto o transparente, cortes enlazados con las vistas axial, coronal y sagital.
+- Mapa de **aciertos y fallos** frente al experto y mapa de **dudas** del modelo.
+- El dashboard corre en CPU **sin PyTorch**: lee predicciones ya calculadas de 8 casos reales de test.
+
+| Región | En el visor | Qué incluye | Etiquetas BraTS |
+|---|---|---|---|
+| WT · *Whole Tumor* | Tumor completo | Todo lo afectado, incluido el edema | 1, 2, 4 |
+| TC · *Tumor Core* | Núcleo | La masa principal, sin el edema | 1, 4 |
+| ET · *Enhancing Tumor* | Capta contraste | La parte que realza con contraste | 4 |
 
 ## Resultados
 
-Test set de BraTS 2020: 56 pacientes (15 %), evaluado **una sola vez por configuración**. Media [IC95 % bootstrap por paciente] y mediana. Configuración final: promedio de 4 pasadas con flips y descarte del ET si se predicen menos de 1500 vóxeles, elegida **solo con validación**.
+Dice medio de 3 semillas de entrenamiento, con la misma configuración en ambos conjuntos:
 
-| Región | Dice (media) | Dice (mediana) | HD95 mediana (mm) | Error de volumen, mediana (cm³) |
-|---|---|---|---|---|
-| WT | 0.876 [0.846, 0.900] | 0.909 | 4.3 | 6.0 |
-| TC | 0.800 [0.736, 0.854] | 0.889 | 4.2 | 2.8 |
-| ET | 0.717 [0.638, 0.786] | 0.816 | 2.2 | 2.1 |
-
-- **Línea base** (una sola pasada, sin posproceso; la primera evaluación del test): WT 0.873, TC 0.800, ET 0.750. Las mejoras de la configuración final son **pequeñas**: WT +0.003 (IC95 % pareado [+0.001, +0.006]), TC sin cambio, y ET no concluyente ([−0.05, +0.07]).
-- **ET:** se calcula sobre los 54 pacientes con ET en el ground truth (0.717; era 0.750 en la línea base). El filtro de tamaño elimina los 2 falsos positivos sobre pacientes sin ET (contando esos casos, Dice de ET 0.727 frente a 0.723), pero también borra algún ET real muy pequeño. No elegí la configuración por el resultado del test: la regla se fijó en validación y se mantiene.
-- **HD95:** la media está dominada por pocos casos malos (WT 14.9 mm, TC 8.6 mm, ET 4.8 mm); la mediana es la cifra representativa.
-- **Volumen:** correlación de Pearson entre volumen estimado y real de 0.96 (WT), 0.89 (TC) y 0.90 (ET).
-
-**Variabilidad entre semillas.** Se entrenaron 3 semillas (42, 1 y 2) con la misma partición de pacientes y la misma configuración final, y cada una se evaluó una sola vez en test. Se reportan las tres, sin elegir la mejor. La tabla de arriba corresponde a la semilla 42.
-
-| Región | Dice, media ± desviación (3 semillas) | Por semilla (42 / 1 / 2) | HD95 mediana (mm) |
+| Región | Test BraTS 2020 (56 pacientes) | Externo BraTS-Africa (95 pacientes) | HD95 mediana, test / externo |
 |---|---|---|---|
-| WT | 0.871 ± 0.004 | 0.876 / 0.867 / 0.870 | 4.2 ± 0.6 |
-| TC | 0.808 ± 0.008 | 0.800 / 0.808 / 0.816 | 4.0 ± 0.2 |
-| ET | 0.736 ± 0.018 | 0.717 / 0.738 / 0.753 | 2.1 ± 0.1 |
+| **WT** | **0.871 ± 0.004** | **0.864 ± 0.003** | 4.2 / 4.9 mm |
+| **TC** | **0.808 ± 0.008** | **0.731 ± 0.023** | 4.0 / 7.6 mm |
+| **ET** | **0.736 ± 0.018** | **0.738 ± 0.022** | 2.1 / 3.6 mm |
 
-La desviación es entre semillas de entrenamiento sobre los mismos 56 pacientes de test; no incluye la incertidumbre por la muestra de pacientes (para eso están los IC95 % de arriba). La semilla publicada (42) es la más baja en ET.
+El error mediano de volumen en test es de 6.0 cm³ (WT), 2.8 (TC) y 2.1 (ET), con la semilla 42, que es la de los pesos incluidos.
 
-**Validación externa (BraTS-Africa, 95 gliomas, centros de Nigeria).** Mismos pesos y misma configuración, sin reentrenar; protocolo publicado antes de ejecutar. Media de 3 semillas:
+Lo que **no** funciona también se publica: fuera de BraTS 2020 el núcleo (TC) cae unos 0.08 y el volumen estimado es menos fiable, y la mejora de la configuración final sobre la línea base es pequeña (WT +0.003) o no concluyente (ET). Todo el detalle está en [`docs/RESULTS.md`](docs/RESULTS.md), [`docs/EXTERNAL_VALIDATION.md`](docs/EXTERNAL_VALIDATION.md) y [`docs/ERROR_ANALYSIS.md`](docs/ERROR_ANALYSIS.md).
 
-| Región | Dice interno | Dice externo | HD95 mediana externa (mm) |
-|---|---|---|---|
-| WT | 0.871 | 0.864 | 4.9 |
-| TC | 0.808 | 0.731 | 7.6 |
-| ET | 0.736 | 0.738 | 3.6 |
+## Visor
 
-WT y ET se mantienen; TC cae y el volumen estimado es menos fiable fuera de BraTS 2020. Detalle en [docs/EXTERNAL_VALIDATION.md](docs/EXTERNAL_VALIDATION.md).
+| Aciertos y fallos | Cortes enlazados |
+|---|---|
+| ![Cerebro transparente con los aciertos en verde y los fallos en rosa y azul](docs/ui_errors.png) | ![Cortes axial, coronal y sagital](docs/ui_slices.png) |
 
-Detalle, comparación pareada y limitaciones en [docs/RESULTS.md](docs/RESULTS.md); dónde y por qué falla el modelo, en [docs/ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md). Datos crudos en `reports/` (`metrics.json`, `metrics_baseline.json`, `val_sweep*.json`).
+- **El tumor:** dónde está y qué partes tiene. Las paredes del corte son la propia resonancia.
+- **Aciertos y fallos:** verde, acierto; rosa, marcó de más; azul, se le pasó.
+- **Dudas:** dónde cambia la predicción al voltear la imagen. Es una heurística, no una probabilidad calibrada.
 
-## Arquitectura del pipeline
+La superficie del cerebro se obtiene por umbral y se suaviza solo para visualizarla. Los volúmenes y las métricas salen siempre de las máscaras originales. Los casos incluidos son recortes alrededor del tumor, por eso algunos cerebros tienen lados planos.
+
+## Arquitectura
 
 ```mermaid
 flowchart LR
-    A[BraTS .nii/.nii.gz<br/>4 modalidades] --> B[Split por paciente<br/>70/15/15, seed fija]
-    B --> C[Train: parches 128³<br/>pos/neg + aug en GPU]
-    C --> D[SegResNet 3D<br/>DiceCE + AdamW + AMP + EMA]
-    D --> E[Pesos fp16<br/>models/]
-    B --> F[Test: 1 sola evaluación]
-    E --> F
-    F --> G[reports/metrics.json<br/>Dice, HD95, volúmenes, IC95%]
-    E --> H[samples.py<br/>casos .npz fp16]
-    H --> I[Streamlit<br/>axial · coronal · sagital]
+    A["BraTS<br/>4 modalidades"] --> B["Split por paciente<br/>70/15/15, semilla fija"]
+    B --> C["Kaggle GPU T4<br/>notebooks/train_kaggle.py<br/>parches 128³ · AMP · EMA"]
+    C --> D[("models/<br/>SegResNet fp16")]
+    B --> S["sweep.py<br/>opciones de inferencia<br/>(solo validación)"]
+    D --> S
+    S --> F["evaluate.py · external.py<br/>Dice · HD95 · volumen · IC95 %"]
+    D --> G["samples.py<br/>8 casos de test (.npz)"]
+    G --> H["app/<br/>Streamlit + WebGL2"]
 ```
 
-## Dashboard
+SegResNet 3D de 4,7 M de parámetros. Se entrena en Kaggle; los tests y la app corren en CPU. Módulos y convenciones: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
-Visor interactivo que corre en el navegador (fluido, sin recargar al mover cortes) y en CPU. Tres vistas enlazadas (axial, coronal, sagital) y tres formas de leer el resultado:
+## Rigor: cero data leakage
 
-- **Segmentación:** máscara real (relleno) frente a predicción (contorno).
-- **Errores:** acierto, falso positivo y omitido vóxel a vóxel, por región.
-- **Incertidumbre:** "niebla" donde el modelo duda, calculada repitiendo la predicción con la imagen volteada en cada eje.
-- **Perfil del tumor:** área por corte (real frente a modelo); se arrastra para recorrer el cerebro, y hay un recorrido animado del tumor.
+El split se hace **por paciente**, nunca por corte ni por parche, y se guarda en `reports/splits.json` (`tests/test_leakage.py` exige intersección vacía). Las opciones de inferencia se eligieron solo en validación, con la regla fijada de antemano. El test se evaluó una vez por configuración, y `evaluate.py` se niega a sobrescribir los resultados sin `--force`. Más en [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md).
 
-<p align="center"><img src="docs/dashboard_segmentation.png" width="49%"> <img src="docs/dashboard_uncertainty.png" width="49%"></p>
+## Inicio rápido
 
-La incertidumbre es una heurística (desviación típica entre 4 pasadas con flips), no una probabilidad calibrada. Ver [docs/RESULTS.md](docs/RESULTS.md).
-
-## Quickstart
+El repo incluye 8 casos reales de test, así que el dashboard funciona sin descargar BraTS ni instalar PyTorch:
 
 ```bash
 git clone https://github.com/alvamo14/neurolens-ai.git && cd neurolens-ai
-pip install -e ".[dev]"      # instala torch por separado si quieres CPU: ver docs/TRAINING.md
-ruff check src tests app notebooks
-pytest                       # solo datos sintéticos, sin GPU ni BraTS
-
-# Dashboard (sin modelo): caso sintético de prueba de la interfaz
-python -m neurolens.samples --synthetic
+pip install -r requirements-app.txt
 streamlit run app/streamlit_app.py
 ```
 
-Flujo completo con datos reales:
+Desarrollo completo (PyTorch, MONAI, tests):
 
-1. **Entrenar** en Kaggle (T4): pega [notebooks/train_kaggle.py](notebooks/train_kaggle.py) en una celda. Guía en [docs/TRAINING.md](docs/TRAINING.md).
-2. **Evaluar** una vez: `python -m neurolens.evaluate` → `reports/metrics.json`.
-3. **Casos demo**: `python -m neurolens.samples` → `data/sample/*.npz`.
-4. **Desplegar**: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) (Hugging Face Spaces, Streamlit Cloud).
+```bash
+pip install -e ".[dev]"
+pytest                                # 44 tests con datos sintéticos, sin GPU ni BraTS
+ruff check src tests app notebooks    # lint
+```
+
+El visor 3D necesita un navegador con WebGL2. Sin él, el resto del dashboard sigue funcionando.
 
 ## Estructura
 
 ```
-configs/config.yaml     toda la configuración (rutas, hiperparámetros, semilla)
-src/neurolens/          dataset, transforms, model, metrics, evaluate, inference, samples
-notebooks/              train_kaggle.py (script autocontenido)
-app/streamlit_app.py    dashboard multi-vista
-tests/                  leakage, métricas, modelo, inferencia, app (datos sintéticos)
-docs/                   METHODOLOGY, TRAINING, DEPLOYMENT
+configs/config.yaml        rutas, hiperparámetros, semilla y opciones de inferencia
+src/neurolens/             dataset · transforms · model · inference · sweep
+                           evaluate · external · metrics · samples · viewer
+app/                       streamlit_app.py (dashboard) · viewer.html (visor 3D y cortes)
+notebooks/train_kaggle.py  entrenamiento autocontenido (una celda de Kaggle)
+tests/                     pytest con datos sintéticos
+models/ · reports/ · data/sample/    pesos, métricas y casos de muestra
+docs/                      metodología, resultados, entrenamiento y despliegue
 ```
 
-## Rigor científico
+## Documentación
 
-- Split **por paciente** con semilla fija; IDs guardados en `reports/splits.json`; `tests/test_leakage.py` exige intersecciones vacías.
-- El test set solo se usa en `evaluate.py`, que se niega a sobrescribir `metrics.json` sin `--force`.
-- ET ausente en el ground truth se reporta aparte, sin ocultarlo en la media.
+| Documento | Contenido |
+|---|---|
+| [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) | Protocolo sin leakage, modelo, métricas y limitaciones |
+| [`docs/RESULTS.md`](docs/RESULTS.md) | Test, línea base, comparación pareada y variabilidad entre semillas |
+| [`docs/EXTERNAL_VALIDATION.md`](docs/EXTERNAL_VALIDATION.md) | Protocolo y resultados en BraTS-Africa |
+| [`docs/ERROR_ANALYSIS.md`](docs/ERROR_ANALYSIS.md) | Dónde y por qué falla el modelo |
+| [`docs/TRAINING.md`](docs/TRAINING.md) | Entrenar en Kaggle, evaluar y generar los casos de muestra |
+| [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Streamlit Community Cloud y Hugging Face Spaces |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) | Módulos, convenciones y flujo de trabajo |
 
-Detalles y limitaciones: [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
+## Limitaciones
 
-## Datos y licencia
+Una sola partición de pacientes, sin validación cruzada. La validación externa usa el preprocesado de BraTS (1 mm, sin cráneo), así que no mide el rendimiento sobre imágenes clínicas sin procesar. El modelo solo ha visto gliomas: localiza y mide el tumor, pero no lo diagnostica. Ver [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md#limitaciones).
 
-- **Código:** MIT.
-- **Datos:** BraTS tiene sus propias condiciones de uso (según la edición, licencia Creative Commons de tipo no comercial; revisa la de la versión que uses). El dataset completo **no** se incluye. Sí se incluyen 8 casos de test recortados y convertidos a `.npz` en `data/sample/`, solo para la demo: son datos derivados de BraTS y mantienen las condiciones del original. Si las condiciones no te encajan, borra esa carpeta y genera los tuyos con `python -m neurolens.samples`.
-- **Cita:** si usas estos resultados o BraTS, cita los artículos del desafío (Menze et al., IEEE TMI 2015; Bakas et al., Scientific Data 2017; Bakas et al., arXiv:1811.02629).
-- Los pesos entrenados solo han visto datos de entrenamiento de BraTS 2020.
+## Datos, licencia y citas
+
+- **Datos:** BraTS tiene sus propias condiciones de uso; revisa las de la edición que utilices. El dataset completo no se incluye. Los 8 casos de `data/sample/` son derivados de BraTS 2020 y mantienen las condiciones del original.
+- **Referencias:** BraTS (Menze et al., IEEE TMI 2015; Bakas et al., Scientific Data 2017; Bakas et al., arXiv:1811.02629). SegResNet (Myronenko, 2018), implementación de MONAI.
+- **Licencia:** código bajo [MIT](LICENSE). **Cita:** [`CITATION.cff`](CITATION.cff) (botón *Cite this repository* de GitHub).
