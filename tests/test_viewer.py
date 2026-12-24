@@ -25,7 +25,7 @@ def test_payload_layout_roundtrip() -> None:
     nx, ny, nz = p["dims"]
     v = nx * ny * nz
     buf = decode_payload(p)
-    assert buf.size == v * (4 + 1 + 1 + 3)  # 4 modalities, gt, pred, 3 uncertainty maps
+    assert buf.size == v * (4 + 1 + 1 + 3 + 1)  # 4 modalities, gt, pred, 3 unc. maps, solid
     gt = buf[4 * v : 5 * v].reshape(nx, ny, nz)
     pred = buf[5 * v : 6 * v].reshape(nx, ny, nz)
     for bit in range(3):
@@ -40,7 +40,29 @@ def test_payload_without_uncertainty_is_zero_filled() -> None:
     p = build_payload(c)
     v = int(np.prod(p["dims"]))
     assert not p["has_uncertainty"]
-    assert decode_payload(p)[6 * v :].max() == 0
+    assert decode_payload(p)[6 * v : 9 * v].max() == 0
+
+
+def test_images_keep_dark_tissue_and_mark_the_brain() -> None:
+    c = case()
+    brain = (c["image"] != 0).any(0)
+    c["image"] = np.where(brain, c["image"] - c["image"][:, brain].mean(1)[:, None, None, None], 0)
+    p = build_payload(c)
+    v = brain.size
+    flair = decode_payload(p)[:v].reshape(p["dims"])
+    assert np.array_equal(flair > 0, brain)
+    assert np.unique(flair[brain & (c["image"][0] < 0)]).size > 10  # not crushed to black
+
+
+def test_solid_masks_are_nested_and_contain_the_tumor() -> None:
+    c = case()
+    p = build_payload(c)
+    v = int(np.prod(p["dims"]))
+    bits = decode_payload(p)[9 * v :].reshape(p["dims"])
+    tissue, solid = (bits & 1).astype(bool), (bits & 2).astype(bool)
+    assert not (tissue & ~solid).any()
+    assert tissue[c["gt"][2]].all()
+    assert 0 < p["brain_surface"] < 1
 
 
 def test_html_has_strict_json_and_no_placeholder() -> None:

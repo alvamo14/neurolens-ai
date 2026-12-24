@@ -21,7 +21,7 @@ from neurolens.viewer import build_payload, render_html  # noqa: E402
 
 SAMPLE_DIR = ROOT / "data" / "sample"
 TEMPLATE = Path(__file__).with_name("viewer.html")
-VIEWER_HEIGHT = 1130
+VIEWER_HEIGHT = 1440  # initial value: the viewer then fits the frame to its content
 
 CSS = """
 <style>
@@ -46,13 +46,18 @@ def _payload(path: str) -> dict:
     return build_payload(load_sample(path))
 
 
+def _case_label(path: Path) -> str:
+    """Short name for the selector: ``BraTS20_Training_017`` -> ``Caso 017``."""
+    return path.stem.replace("BraTS20_Training_", "Caso ")
+
+
 def main() -> None:
     """Streamlit entry point."""
     st.set_page_config(page_title="NeuroLens-AI", page_icon="🧠", layout="wide")
     st.markdown(CSS, unsafe_allow_html=True)
     st.markdown(
         '<div class="nl-title"><div class="nl-logo">NeuroLens</div>'
-        "<span>Segmentación 3D de tumores cerebrales en resonancia magnética</span></div>"
+        "<span>Tumores cerebrales en 3D a partir de una resonancia</span></div>"
         '<div class="nl-warn"><b>Aviso médico</b><span>Proyecto educativo y de investigación. '
         "No es un dispositivo médico y no debe usarse para diagnóstico ni decisiones "
         "clínicas.</span></div>",
@@ -68,7 +73,7 @@ def main() -> None:
         )
         return
 
-    path = st.selectbox("Caso de muestra", files, format_func=lambda p: p.stem)
+    path = st.selectbox("Paciente", files, format_func=_case_label)
     payload = _payload(str(path))
     if payload["synthetic"]:
         st.error("Caso SINTÉTICO de demostración de la interfaz: no son datos reales.")
