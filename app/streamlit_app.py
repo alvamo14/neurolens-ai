@@ -33,10 +33,12 @@ div.nl-title .nl-logo {font-size:2.3rem; line-height:1.15; margin:0; padding:0;
   background:linear-gradient(120deg,#9db4ff,#4be3c4); -webkit-background-clip:text;
   background-clip:text; color:transparent}
 .nl-title span {color:#8b97ad; font-size:.95rem}
-.nl-warn {display:flex; gap:10px; align-items:flex-start; background:#2a1a1f; color:#ffb4c2;
-  border:1px solid #ff4d8d44; border-radius:12px; padding:9px 14px; font-size:.86rem;
-  margin:.6rem 0 1rem}
+.nl-note {color:#6f7b91; font-size:.8rem; text-align:center; margin:.2rem 0 1rem}
 iframe {border:0; border-radius:16px}
+/* the viewer sets its own height: its wrappers must follow it */
+div[data-testid="stElementContainer"]:has(iframe),
+div[data-testid="stElementContainer"] div:has(> iframe) {
+  height:auto !important; min-height:0 !important; flex:0 0 auto !important}
 </style>
 """
 
@@ -57,10 +59,8 @@ def main() -> None:
     st.markdown(CSS, unsafe_allow_html=True)
     st.markdown(
         '<div class="nl-title"><div class="nl-logo">NeuroLens</div>'
-        "<span>Tumores cerebrales en 3D a partir de una resonancia</span></div>"
-        '<div class="nl-warn"><b>Aviso médico</b><span>Proyecto educativo y de investigación. '
-        "No es un dispositivo médico y no debe usarse para diagnóstico ni decisiones "
-        "clínicas.</span></div>",
+        "<span>Tumores cerebrales en 3D a partir de una resonancia · Demo de investigación</span>"
+        "</div>",
         unsafe_allow_html=True,
     )
 
@@ -82,6 +82,11 @@ def main() -> None:
         st.iframe(html, height=VIEWER_HEIGHT)
     else:  # older Streamlit
         components.html(html, height=VIEWER_HEIGHT, scrolling=True)
+    st.markdown(
+        '<p class="nl-note">Aviso médico: proyecto educativo, no apto para diagnóstico ni '
+        "decisiones clínicas.</p>",
+        unsafe_allow_html=True,
+    )
 
 
 main()

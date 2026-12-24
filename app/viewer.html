@@ -831,7 +831,10 @@ const V3=(function(){
 })();
 
 /* ---------- keep the host iframe as tall as the content ---------- */
-function fitFrame(){ try{ const f=window.frameElement; if(f) f.style.height=Math.ceil(document.body.getBoundingClientRect().height)+"px"; }catch(e){ /* cross-origin host: the frame scrolls */ } }
+function fitFrame(){ try{ const f=window.frameElement; if(!f) return;
+  f.style.height=Math.ceil(document.body.getBoundingClientRect().height)+"px";
+  document.documentElement.style.overflow="hidden"; }  // the page scrolls, never the frame
+ catch(e){ /* cross-origin host: the frame scrolls */ } }
 new ResizeObserver(fitFrame).observe(document.body);
 
 /* ---------- boot ---------- */
