@@ -23,6 +23,8 @@ app_port: 8501
 El `Dockerfile` del repo arranca `streamlit run app/streamlit_app.py` en el puerto 8501.
 
 ## Streamlit Community Cloud
+Demo publicada: <https://neurolens2026.streamlit.app/>. Se actualiza sola con cada push a `main`.
+
 1. *New app* → repo `alvamo14/neurolens-ai`, rama `main`, archivo `app/streamlit_app.py`.
 2. Python 3.11. Streamlit Cloud instala `app/requirements.txt`, que apunta a `requirements-app.txt` (sin torch ni MONAI).
 3. El tema oscuro sale de `.streamlit/config.toml` (inclúyelo). Los `.npz` deben estar en el repo (ocupan unos MB cada uno; si superan 100 MB por fichero usa Git LFS).

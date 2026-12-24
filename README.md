@@ -13,7 +13,10 @@ con <b>SegResNet</b> en PyTorch/MONAI, <b>validación externa</b> en otro contin
   <img alt="Lint" src="https://img.shields.io/badge/lint-ruff-261230">
   <a href="https://github.com/alvamo14/neurolens-ai/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/alvamo14/neurolens-ai/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="License" src="https://img.shields.io/badge/license-MIT-green">
+  <a href="https://neurolens2026.streamlit.app/"><img alt="Demo" src="https://img.shields.io/badge/demo-en%20vivo-ff4b4b?logo=streamlit&logoColor=white"></a>
 </p>
+
+<p align="center"><b><a href="https://neurolens2026.streamlit.app/">Probar la demo en vivo →</a></b> (la primera carga puede tardar unos segundos si la app estaba dormida)</p>
 
 <p align="center"><img src="docs/demo.gif" alt="Cerebro en 3D girando, con un corte que muestra las tres regiones del tumor" width="540"></p>
 
